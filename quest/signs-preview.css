@@ -502,3 +502,49 @@ body.intro-active #previewRoot{min-height:100dvh}
   margin-top: 14px;
   justify-content: space-between;
 }
+
+/* Shared navigation follows the buttons and colours of the first block. */
+.topbar .btn,
+.page-heading > .btn,
+.lesson-top > .btn,
+.lesson-attempts > .btn,
+.kailash-tasks-content > .btn,
+.location-conversation > .btn,
+.room-card > .btn,
+.lesson-card > .btn,
+.aries-footer > .btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: center;
+}
+.page-heading:not(.location-heading) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.page-heading > .btn { margin: 0; }
+.page-heading > h1 { flex-basis: 100%; margin: 0; }
+.lesson-top { gap: 12px 20px; }
+.lesson-top > .lesson-kicker { flex: 1; text-align: right; }
+.lesson-attempts { gap: 10px 16px; }
+.lesson-attempts > .btn { font-size: .8rem; }
+.lesson-task-list .btn { min-height: 48px; padding: 12px 14px; }
+.lesson-task-list .btn > :first-child { min-width: 0; }
+.lesson-task-status { text-align: right; }
+.lesson-card > .btn { margin-top: 14px; }
+.aries-footer { gap: 12px; }
+@media (max-width: 500px) {
+  .topbar { gap: 10px; }
+  .topbar > div { flex-basis: 100%; }
+  .topbar .btn { flex: 1; }
+  .lesson-top { align-items: center; gap: 10px; }
+  .lesson-top > .lesson-kicker { font-size: .75rem; }
+  .lesson-task-list .btn { gap: 8px; padding: 10px 12px; }
+  .lesson-task-status { max-width: 85px; white-space: normal; }
+  .lesson-attempts > .btn { padding: 8px 10px; }
+  .aries-footer > .btn { flex: 1 1 160px; }
+}
