@@ -3,6 +3,7 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const speechFrames = new Map();
 const sidewaysSpeechSprites = new Map([
+  ["assets/signs/characters/indra-idle.webp", "-talk-mouth-fixed.webp"],
   ["assets/characters/mangala-pixel-512.webp", "-talk-open.webp"],
   ["assets/characters/budha-indra-style-512.webp", "-talk-open.webp"],
   ["assets/characters/guru-indra-style-512.webp", "-talk-open.webp"],

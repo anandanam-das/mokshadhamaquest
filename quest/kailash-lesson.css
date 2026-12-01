@@ -169,3 +169,37 @@
   padding: 8px 12px;
   border: 1px solid var(--border);
 }
+
+.lesson-wheel-with-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.lesson-sign-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.lesson-sign-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.lesson-sign-legend-glyph {
+  display: inline-block;
+  width: 1.35rem;
+  text-align: center;
+  font-size: 1.05rem;
+}

@@ -32,6 +32,21 @@ if(new URLSearchParams(location.search).get('restart')==='1'){saved={};localStor
 let state={entered:true,stage:['shiva','map','kailash','shiva-depths','coast','shiva-indra','indra','aries','mangala','indra-taurus','shukra','taurus','indra-gemini','budha','gemini','indra-cancer','cancer','indra-leo','leo','indra-virgo','virgo','indra-libra','libra','indra-scorpio','scorpio','indra-sagittarius','guru','sagittarius','shani','capricorn','aquarius','pisces','indra-capricorn','indra-aquarius','indra-pisces'].includes(saved.stage)?saved.stage:'shiva',bhriguFinished:(saved.bhriguFinished ?? saved.testBhriguFinished)===true,varunaFinished:(saved.varunaFinished ?? saved.testVarunaFinished)===true,indraJoined:saved.indraJoined===true,ariesRestored:saved.ariesRestored===true,taurusUnlocked:saved.taurusUnlocked===true,taurusRestored:saved.taurusRestored===true,geminiUnlocked:saved.geminiUnlocked===true,geminiRestored:saved.geminiRestored===true,cancerUnlocked:saved.cancerUnlocked===true,cancerRestored:saved.cancerRestored===true,leoUnlocked:saved.leoUnlocked===true,leoRestored:saved.leoRestored===true,virgoUnlocked:saved.virgoUnlocked===true,virgoRestored:saved.virgoRestored===true,libraUnlocked:saved.libraUnlocked===true,libraRestored:saved.libraRestored===true,scorpioUnlocked:saved.scorpioUnlocked===true,scorpioRestored:saved.scorpioRestored===true,sagittariusUnlocked:saved.sagittariusUnlocked===true,sagittariusRestored:saved.sagittariusRestored===true,capricornUnlocked:saved.capricornUnlocked===true,capricornRestored:saved.capricornRestored===true,aquariusUnlocked:saved.aquariusUnlocked===true,aquariusRestored:saved.aquariusRestored===true,piscesUnlocked:saved.piscesUnlocked===true,piscesRestored:saved.piscesRestored===true};
 state.kailashLessonStep = saved.kailashLessonStep;
 state.varunaLessonStep = saved.varunaLessonStep;
+state.ariesLessonStep = saved.ariesLessonStep;
+const varunaStepParam = local ? new URLSearchParams(location.search).get('varunaStep') : null;
+if (varunaStepParam !== null && /^\d+$/.test(varunaStepParam)) {
+  state.stage = 'coast';
+  state.bhriguFinished = true;
+  state.varunaFinished = false;
+  state.varunaLessonStep = Number(varunaStepParam);
+}
+if (local && new URLSearchParams(location.search).get('aries') === '1') {
+  state.stage = 'aries';
+  state.bhriguFinished = true;
+  state.varunaFinished = true;
+  state.indraJoined = true;
+  state.ariesRestored = false;
+}
 let revealGeneration=0;
 function setView(intro) {
   document.body.classList.toggle('intro-active',intro);
@@ -397,6 +412,10 @@ function renderMangalaRooms() {
   portrait.src='assets/characters/mangala-pixel-512.webp';
   portrait.alt='Мангала';
   ruler.append(portrait,el('p','eyebrow','Мангала'));
+  if(!state.ariesRestored){
+    const speech=el('p','teacher-speech mangala-speech','Помоги мне восстановить Зал сражений, чтобы мы могли защищать наших граждан.');
+    ruler.append(speech);
+  }
 
   const rooms=el('div','mangala-rooms');
   const aries=button('',renderAriesHall,'mangala-room'+(state.ariesRestored?'':' room-calling'));
@@ -420,7 +439,7 @@ function renderMangalaRooms() {
   rooms.append(aries,scorpio);
   root.append(header,ruler,rooms);
 }
-function renderAriesHall() {
+function renderAriesHall({ tasksOpen = true } = {}) {
   stopTyping();
   setView(false);
   root.replaceChildren();
@@ -446,12 +465,45 @@ function renderAriesHall() {
       startStory('indra-taurus');
     },'primary'));
   }else{
-    card.append(el('h2','','Испытания Овна'),button('Завершить задания (тест)',()=>{
-      state.ariesRestored=true;
-      renderAriesHall();
-    },'primary'));
+    card.append(
+      el('p','eyebrow','Испытания Овна'),
+      el('h2','','Семь планет в Зале сражений'),
+      el('p','','Разбери семь живых примеров того, как Овен действует прямо и даёт энергии выход.'),
+      button('Начать с текущего задания',()=>openAriesLesson(state.ariesLessonStep || 0, false, false),'primary')
+    );
   }
   root.append(header,scene,card);
+  if(window.ariesLesson){
+    const taskList=window.ariesLesson.createTaskList({
+      progress:state.ariesLessonStep,
+      completed:state.ariesRestored,
+      preview:local,
+      onSelect:(...options)=>openAriesLesson(...options),
+      open:tasksOpen
+    });
+    root.append(taskList);
+  }
+}
+function openAriesLesson(startAt, practice = false, returnToList = false) {
+  if(!window.ariesLesson)return;
+  stopTyping();
+  ++revealGeneration;
+  setView(false);
+  state.stage='aries';
+  save();
+  window.ariesLesson.render(root,{
+    startAt,
+    practice,
+    returnToList,
+    onTasks:()=>renderAriesHall({tasksOpen:true}),
+    onProgress:step=>{state.ariesLessonStep=step;save();},
+    onFinish:()=>{
+      state.ariesRestored=true;
+      delete state.ariesLessonStep;
+      save();
+      renderAriesHall();
+    }
+  });
 }
 function renderShukraRooms() {
   stopTyping();

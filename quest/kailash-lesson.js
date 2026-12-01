@@ -312,7 +312,17 @@
       if (Number(slider.value) === 135) ui.success('Гуру на месте. До начала Льва — 120°, внутри него ещё 15°.');
       else ui.mistake('До Льва четыре полных сектора по 30°. Затем отсчитай ещё 15°.');
     }, true));
-    ui.board.append(wheel, slider, reading, bar);
+    const wheelWrap = element('div', 'lesson-wheel-with-legend', '');
+    const legend = element('ul', 'lesson-sign-legend', '');
+    signs.forEach((name, i) => {
+      const li = document.createElement('li');
+      const glyph = element('span', 'lesson-sign-legend-glyph', glyphs[i]);
+      const label = element('span', 'lesson-sign-legend-name', name);
+      li.append(glyph, label);
+      legend.append(li);
+    });
+    wheelWrap.append(wheel, legend);
+    ui.board.append(wheelWrap, slider, reading, bar);
   }
 
   function crossBoundary(ui) {
