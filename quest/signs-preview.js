@@ -47,7 +47,6 @@ if (local && new URLSearchParams(location.search).get('aries') === '1') {
   state.bhriguFinished = true;
   state.varunaFinished = true;
   state.indraJoined = true;
-  state.ariesRestored = false;
 }
 if (previewTaurus) {
   state.stage = 'taurus';
@@ -106,6 +105,21 @@ function startStory(kind) {
   dialogue={kind,index:0,lines:scenes[kind]};
   renderStory();
   if(!dialog.open)dialog.showModal();
+}
+function continueWithIndra(kind) {
+  stopTyping();
+  ++revealGeneration;
+  state.stage=kind;
+  save();
+  root.replaceChildren();
+  startStory(kind);
+}
+function afterRestoration(room, kind) {
+  const generation=++revealGeneration;
+  setTimeout(()=>{
+    if(generation!==revealGeneration || state.stage!==room)return;
+    continueWithIndra(kind);
+  },1800);
 }
 function renderStory() {
   const line=dialogue.lines[dialogue.index];
@@ -481,12 +495,7 @@ function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
   const card=el('div','location-conversation');
   if(state.ariesRestored){
     card.append(el('h2','','Зал восстановлен'),el('p','','Защитники обители приступили к тренировкам.'));
-    if(!state.taurusUnlocked)card.append(button('Далее',()=>{
-      state.stage='indra-taurus';
-      save();
-      root.replaceChildren();
-      startStory('indra-taurus');
-    },'primary'));
+    card.append(button('Продолжить с Индрой',()=>continueWithIndra('indra-taurus'),'primary'));
   }else{
     card.append(
       el('p','eyebrow','Испытания Овна'),
@@ -525,6 +534,7 @@ function openAriesLesson(startAt, practice = false, returnToList = false) {
       delete state.ariesLessonStep;
       save();
       renderAriesHall({justRestored:true});
+      afterRestoration('aries','indra-taurus');
     }
   });
 }
@@ -594,12 +604,7 @@ function renderTaurusKitchen({tasksOpen = true, justRestored = false} = {}) {
   const card=el('div','location-conversation');
   if(state.taurusRestored){
     card.append(el('h2','','Кухня восстановлена'),el('p','','Повара снова готовят для обители.'));
-    if(!state.geminiUnlocked)card.append(button('Далее',()=>{
-      state.stage='indra-gemini';
-      save();
-      root.replaceChildren();
-      startStory('indra-gemini');
-    },'primary'));
+    card.append(button('Продолжить с Индрой',()=>continueWithIndra('indra-gemini'),'primary'));
   }else{
     card.append(
       el('p','eyebrow','Испытания Тельца'),
@@ -635,6 +640,7 @@ function openTaurusLesson(startAt, practice = false, returnToList = false) {
       delete state.taurusLessonStep;
       save();
       renderTaurusKitchen({justRestored:true});
+      afterRestoration('taurus','indra-gemini');
     }
   });
 }
