@@ -6,7 +6,8 @@ const world=window.MOKSHA_SIGNS_WORLD;
 const lessonParam = new URLSearchParams(location.search).get('lesson');
 const directLocation = !local ? null : lessonParam === 'varuna' ? 'coast' : lessonParam === 'kailash' ? 'kailash' : null;
 const previewVarunaTasks = directLocation === 'coast' && new URLSearchParams(location.search).get('all') === '1';
-let storageKey=world.storageKey + (directLocation ? ':' + directLocation + '-walkthrough' : '');
+const previewTaurus = local && new URLSearchParams(location.search).get('taurus') === '1';
+let storageKey=world.storageKey + (previewTaurus ? ':taurus-walkthrough' : directLocation ? ':' + directLocation + '-walkthrough' : '');
 if (!local) {
   document.getElementById('resetPreview').hidden = true;
   try {
@@ -33,6 +34,7 @@ let state={entered:true,stage:['shiva','map','kailash','shiva-depths','coast','s
 state.kailashLessonStep = saved.kailashLessonStep;
 state.varunaLessonStep = saved.varunaLessonStep;
 state.ariesLessonStep = saved.ariesLessonStep;
+state.taurusLessonStep = saved.taurusLessonStep;
 const varunaStepParam = local ? new URLSearchParams(location.search).get('varunaStep') : null;
 if (varunaStepParam !== null && /^\d+$/.test(varunaStepParam)) {
   state.stage = 'coast';
@@ -46,6 +48,14 @@ if (local && new URLSearchParams(location.search).get('aries') === '1') {
   state.varunaFinished = true;
   state.indraJoined = true;
   state.ariesRestored = false;
+}
+if (previewTaurus) {
+  state.stage = 'taurus';
+  state.bhriguFinished = true;
+  state.varunaFinished = true;
+  state.indraJoined = true;
+  state.ariesRestored = true;
+  state.taurusUnlocked = true;
 }
 let revealGeneration=0;
 function setView(intro) {
@@ -439,7 +449,7 @@ function renderMangalaRooms() {
   rooms.append(aries,scorpio);
   root.append(header,ruler,rooms);
 }
-function renderAriesHall({ tasksOpen = true } = {}) {
+function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
   stopTyping();
   setView(false);
   root.replaceChildren();
@@ -450,11 +460,24 @@ function renderAriesHall({ tasksOpen = true } = {}) {
   header.append(button('← К Мангале',renderMangalaRooms),el('p','eyebrow','Мангала · Овен'),el('h1','','Зал сражений'));
   const scene=el('section','location-scene aries-hall');
   const image=el('img','aries-hall-image');
-  image.src='assets/signs/locations/fine-pixel/aries-'+(state.ariesRestored?'ready':'unfinished')+'.webp';
+  image.src='assets/signs/locations/fine-pixel/aries-'+(state.ariesRestored && !justRestored?'ready':'unfinished')+'.webp';
   image.alt=state.ariesRestored?'Четыре бойца тренируются в восстановленном зале':'Тёмный недостроенный зал с лесами и горами за проёмами';
   image.width=1280;
   image.height=720;
   scene.append(image);
+  if(justRestored){
+    scene.classList.add('is-restoring');
+    const magic=el('div','aries-magic-overlay');
+    scene.append(magic);
+    setTimeout(()=>{
+      image.src='assets/signs/locations/fine-pixel/aries-ready.webp';
+      scene.classList.add('is-restored-flash');
+    },650);
+    setTimeout(()=>{
+      magic.remove();
+      scene.classList.remove('is-restoring','is-restored-flash');
+    },1650);
+  }
   const card=el('div','location-conversation');
   if(state.ariesRestored){
     card.append(el('h2','','Зал восстановлен'),el('p','','Защитники обители приступили к тренировкам.'));
@@ -501,7 +524,7 @@ function openAriesLesson(startAt, practice = false, returnToList = false) {
       state.ariesRestored=true;
       delete state.ariesLessonStep;
       save();
-      renderAriesHall();
+      renderAriesHall({justRestored:true});
     }
   });
 }
@@ -545,7 +568,7 @@ function renderShukraRooms() {
   rooms.append(taurus,libra);
   root.append(header,ruler,rooms);
 }
-function renderTaurusKitchen() {
+function renderTaurusKitchen({tasksOpen = true, justRestored = false} = {}) {
   stopTyping();
   setView(false);
   root.replaceChildren();
@@ -556,11 +579,18 @@ function renderTaurusKitchen() {
   header.append(button('← К Чертогам Шукры',renderShukraRooms),el('p','eyebrow','Шукра · Телец'),el('h1','','Божественная кухня'));
   const scene=el('section','location-scene taurus-kitchen');
   const image=el('img','aries-hall-image');
-  image.src='assets/signs/locations/fine-pixel/taurus-'+(state.taurusRestored?'ready':'ruined')+'.webp';
+  image.src='assets/signs/locations/fine-pixel/taurus-'+(state.taurusRestored && !justRestored?'ready':'ruined')+'.webp';
   image.alt=state.taurusRestored?'В восстановленной кухне работают повара':'Разрушенная кухня с погасшими очагами';
   image.width=1280;
   image.height=720;
   scene.append(image);
+  if(justRestored){
+    scene.classList.add('is-restoring');
+    const magic=el('div','aries-magic-overlay');
+    scene.append(magic);
+    setTimeout(()=>{image.src='assets/signs/locations/fine-pixel/taurus-ready.webp';},650);
+    setTimeout(()=>{magic.remove();scene.classList.remove('is-restoring');},1650);
+  }
   const card=el('div','location-conversation');
   if(state.taurusRestored){
     card.append(el('h2','','Кухня восстановлена'),el('p','','Повара снова готовят для обители.'));
@@ -571,12 +601,42 @@ function renderTaurusKitchen() {
       startStory('indra-gemini');
     },'primary'));
   }else{
-    card.append(el('h2','','Испытания Тельца'),button('Завершить задания (тест)',()=>{
-      state.taurusRestored=true;
-      renderTaurusKitchen();
-    },'primary'));
+    card.append(
+      el('p','eyebrow','Испытания Тельца'),
+      el('h2','','Семь планет на Божественной кухне'),
+      el('p','','Исследуй, как вкус, красота, ресурсы и устойчивое усилие проявляются через семь планет в Тельце.'),
+      button('Начать с текущего задания',()=>openTaurusLesson(state.taurusLessonStep || 0),'primary')
+    );
   }
   root.append(header,scene,card);
+  if(window.taurusLesson){
+    root.append(window.taurusLesson.createTaskList({
+      progress:state.taurusLessonStep,
+      completed:state.taurusRestored,
+      preview:local,
+      onSelect:(...options)=>openTaurusLesson(...options),
+      open:tasksOpen
+    }));
+  }
+}
+function openTaurusLesson(startAt, practice = false, returnToList = false) {
+  if(!window.taurusLesson)return;
+  stopTyping();
+  ++revealGeneration;
+  setView(false);
+  state.stage='taurus';
+  save();
+  window.taurusLesson.render(root,{
+    startAt,practice,returnToList,
+    onTasks:()=>renderTaurusKitchen({tasksOpen:true}),
+    onProgress:step=>{state.taurusLessonStep=step;save();},
+    onFinish:()=>{
+      state.taurusRestored=true;
+      delete state.taurusLessonStep;
+      save();
+      renderTaurusKitchen({justRestored:true});
+    }
+  });
 }
 function renderBudhaRooms() {
   stopTyping();

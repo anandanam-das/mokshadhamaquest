@@ -569,7 +569,7 @@
           next.hidden = true;
           card.append(board, status, next);
           function feedback(message) {
-            resetNotice.hidden = true;
+            if (message) resetNotice.hidden = true;
             status.textContent = message;
             status.classList.remove('lesson-correct');
           }
