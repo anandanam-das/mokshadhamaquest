@@ -7,7 +7,8 @@ const lessonParam = new URLSearchParams(location.search).get('lesson');
 const directLocation = !local ? null : lessonParam === 'varuna' ? 'coast' : lessonParam === 'kailash' ? 'kailash' : null;
 const previewVarunaTasks = directLocation === 'coast' && new URLSearchParams(location.search).get('all') === '1';
 const previewTaurus = local && new URLSearchParams(location.search).get('taurus') === '1';
-let storageKey=world.storageKey + (previewTaurus ? ':taurus-walkthrough' : directLocation ? ':' + directLocation + '-walkthrough' : '');
+const previewGemini = local && new URLSearchParams(location.search).get('gemini') === '1';
+let storageKey=world.storageKey + (previewGemini ? ':gemini-walkthrough' : previewTaurus ? ':taurus-walkthrough' : directLocation ? ':' + directLocation + '-walkthrough' : '');
 if (!local) {
   document.getElementById('resetPreview').hidden = true;
   try {
@@ -35,6 +36,7 @@ state.kailashLessonStep = saved.kailashLessonStep;
 state.varunaLessonStep = saved.varunaLessonStep;
 state.ariesLessonStep = saved.ariesLessonStep;
 state.taurusLessonStep = saved.taurusLessonStep;
+state.geminiLessonStep = saved.geminiLessonStep;
 const varunaStepParam = local ? new URLSearchParams(location.search).get('varunaStep') : null;
 if (varunaStepParam !== null && /^\d+$/.test(varunaStepParam)) {
   state.stage = 'coast';
@@ -55,6 +57,16 @@ if (previewTaurus) {
   state.indraJoined = true;
   state.ariesRestored = true;
   state.taurusUnlocked = true;
+}
+if (previewGemini) {
+  state.stage = 'gemini';
+  state.bhriguFinished = true;
+  state.varunaFinished = true;
+  state.indraJoined = true;
+  state.ariesRestored = true;
+  state.taurusUnlocked = true;
+  state.taurusRestored = true;
+  state.geminiUnlocked = true;
 }
 let revealGeneration=0;
 function setView(intro) {
@@ -685,7 +697,7 @@ function renderBudhaRooms() {
   rooms.append(gemini,virgo);
   root.append(header,ruler,rooms);
 }
-function renderGeminiHall() {
+function renderGeminiHall({tasksOpen = true, justRestored = false} = {}) {
   stopTyping();
   setView(false);
   root.replaceChildren();
@@ -696,27 +708,60 @@ function renderGeminiHall() {
   header.append(button('← К Торговой гильдии',renderBudhaRooms),el('p','eyebrow','Буддха · Близнецы'),el('h1','','Зал вестей'));
   const scene=el('section','location-scene gemini-hall');
   const image=el('img','aries-hall-image');
-  image.src='assets/signs/locations/fine-pixel/gemini-'+(state.geminiRestored?'ready':'ruined')+'.webp';
+  image.src='assets/signs/locations/fine-pixel/gemini-'+(state.geminiRestored && !justRestored?'ready':'ruined')+'.webp';
   image.alt=state.geminiRestored?'В восстановленном зале жители обмениваются вестями':'Заброшенный Зал вестей с разбитой доской объявлений';
   image.width=1280;
   image.height=720;
   scene.append(image);
+  if(justRestored){
+    scene.classList.add('is-restoring');
+    const magic=el('div','aries-magic-overlay');
+    scene.append(magic);
+    setTimeout(()=>{image.src='assets/signs/locations/fine-pixel/gemini-ready.webp';},650);
+    setTimeout(()=>{magic.remove();scene.classList.remove('is-restoring');},1650);
+  }
   const card=el('div','location-conversation');
   if(state.geminiRestored){
     card.append(el('h2','','Зал вестей восстановлен'),el('p','','Жители снова собираются здесь и обмениваются новостями.'));
-    if(!state.cancerUnlocked)card.append(button('Далее',()=>{
-      state.stage='indra-cancer';
-      save();
-      root.replaceChildren();
-      startStory('indra-cancer');
-    },'primary'));
+    card.append(button('Продолжить с Индрой',()=>continueWithIndra('indra-cancer'),'primary'));
   }else{
-    card.append(el('h2','','Испытания Близнецов'),button('Завершить задания (тест)',()=>{
-      state.geminiRestored=true;
-      renderGeminiHall();
-    },'primary'));
+    card.append(
+      el('p','eyebrow','Испытания Близнецов'),
+      el('h2','','Семь планет в Зале вестей'),
+      el('p','','Посмотри, как речь, обмен знаниями, смена точки зрения и быстрый отклик проявляются через семь планет в Близнецах.'),
+      button('Начать с текущего задания',()=>openGeminiLesson(state.geminiLessonStep || 0),'primary')
+    );
   }
   root.append(header,scene,card);
+  if(window.geminiLesson){
+    root.append(window.geminiLesson.createTaskList({
+      progress:state.geminiLessonStep,
+      completed:state.geminiRestored,
+      preview:local,
+      onSelect:(...options)=>openGeminiLesson(...options),
+      open:tasksOpen
+    }));
+  }
+}
+function openGeminiLesson(startAt, practice = false, returnToList = false) {
+  if(!window.geminiLesson)return;
+  stopTyping();
+  ++revealGeneration;
+  setView(false);
+  state.stage='gemini';
+  save();
+  window.geminiLesson.render(root,{
+    startAt,practice,returnToList,
+    onTasks:()=>renderGeminiHall({tasksOpen:true}),
+    onProgress:step=>{state.geminiLessonStep=step;save();},
+    onFinish:()=>{
+      state.geminiRestored=true;
+      delete state.geminiLessonStep;
+      save();
+      renderGeminiHall({justRestored:true});
+      afterRestoration('gemini','indra-cancer');
+    }
+  });
 }
 function renderCancerBaths() {
   stopTyping();

@@ -598,8 +598,15 @@ body.intro-active #previewRoot{min-height:100dvh}
 .taurus-timeline dd:last-child { margin-bottom: 0; }
 .taurus-coins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .lesson-feedback.lesson-correct { white-space: pre-line; }
+.location-scene.gemini-hall { max-width: 740px; margin-inline: auto; }
+.gemini-hall .aries-hall-image { transition: filter .45s ease, transform .6s ease; }
+.gemini-hall.is-restoring .aries-hall-image { filter: brightness(1.25) saturate(1.15); transform: scale(1.02); }
+.gemini-quote { margin: 14px 0; padding: 8px 0 8px 16px; border-left: 3px solid var(--accent); white-space: pre-line; line-height: 1.65; }
 @media (prefers-reduced-motion: reduce) {
   .taurus-kitchen .aries-hall-image { transition: none; }
   .taurus-kitchen .aries-magic-overlay { animation: none; }
   .taurus-kitchen.is-restoring .aries-hall-image { filter: none; transform: none; }
+  .gemini-hall .aries-hall-image { transition: none; }
+  .gemini-hall .aries-magic-overlay { animation: none; }
+  .gemini-hall.is-restoring .aries-hall-image { filter: none; transform: none; }
 }
