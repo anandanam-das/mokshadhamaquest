@@ -598,6 +598,35 @@ body.intro-active #previewRoot{min-height:100dvh}
 .taurus-timeline dd:last-child { margin-bottom: 0; }
 .taurus-coins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .lesson-feedback.lesson-correct { white-space: pre-line; }
+.course-media { margin: 0 0 14px; min-width: 0; }
+.course-media img,.course-media video { display: block; width: 100%; max-height: 460px; object-fit: contain; border-radius: 12px; background: #14283f; }
+.course-media iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 12px; }
+.course-portraits { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 14px; }
+.course-portraits .course-media { margin-bottom: 0; }
+.course-portraits img { height: 330px; object-fit: contain; }
+.course-reading { line-height: 1.65; }
+.course-reading h3 { font: 800 1.05rem/1.5 'Inter',sans-serif; margin: 20px 0 10px; }
+.course-reading h3:first-child { margin-top: 0; }
+.course-quote,.course-verse { margin: 14px 0; padding: 8px 0 8px 15px; border-left: 3px solid var(--accent); white-space: pre-line; line-height: 1.65; overflow-wrap: anywhere; }
+.course-table-wrap { overflow-x: auto; margin: 14px 0; }
+.course-table-wrap table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.course-table-wrap th,.course-table-wrap td { padding: 9px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.course-table-wrap th { background: #e7f2da; }
+.course-external-video { padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: #e9f2e6; }
+.course-load-status { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.course-load-status .btn { margin: 8px; }
+.course-preview-select { display: grid; gap: 4px; font-size: .75rem; color: var(--text); }
+.course-preview-select select { min-height: 42px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f1f9e5; color: var(--text); font: 700 .9rem 'Inter',sans-serif; }
+.location-scene.is-restoring > .aries-hall-image { filter: brightness(1.2) saturate(1.15); transition: filter .45s ease; }
+@media(max-width:500px) {
+  .course-portraits { grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: 10px; }
+  .course-portraits img { height: 245px; }
+  .course-preview-select { flex: 1; }
+  .course-preview-select select { width: 100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .location-scene.is-restoring > .aries-hall-image { filter: none; transition: none; }
+}
 .location-scene.gemini-hall { max-width: 740px; margin-inline: auto; }
 .gemini-hall .aries-hall-image { transition: filter .45s ease, transform .6s ease; }
 .gemini-hall.is-restoring .aries-hall-image { filter: brightness(1.25) saturate(1.15); transform: scale(1.02); }

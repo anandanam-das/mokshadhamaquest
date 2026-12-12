@@ -11,8 +11,9 @@
     "media": [
       {
         "type": "image",
-        "src": "assets/signs/gemini/sun-bush.webp",
-        "caption": "Джордж Буш-младший подписывает No Child Left Behind, 8 января 2002 года. Фото Пола Морса, Президентская библиотека Джорджа Буша-младшего."
+        "src": "assets/signs/portraits/george-w-bush.webp",
+        "caption": "Джордж Буш-младший · Eric Draper · Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:George-W-Bush.jpeg"
       }
     ],
     "reading": [
@@ -89,6 +90,18 @@
     "instruction": "Посмотрите обе сцены подряд. Обратите внимание на темп речи, мимику и перемены в голосе. Поймайте момент, когда серьёзный разговор вдруг становится игровым, а затем снова личным. Посмотрите, как на эти перемены откликаются собеседники.",
     "media": [
       {
+        "type": "image",
+        "src": "assets/signs/portraits/emilia-clarke.webp",
+        "caption": "Эмилия Кларк · Vengerb3rg · CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Emilia_Clarke_at_the_2023_Harper%27s_Bazaar_Women_of_the_Year_Awards.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/signs/portraits/emily-blunt.webp",
+        "caption": "Эмили Блант · Kevin Paul · CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Emily_Blunt_at_WWD_Style_Awards_2026-02.jpg"
+      },
+      {
         "type": "video",
         "src": "assets/signs/gemini/moon-emilia-clarke.mp4",
         "caption": "Эмилия Кларк — «До встречи с тобой»",
@@ -145,6 +158,12 @@
     "instruction": "Посмотрите «Пеп Гвардиола о Месси». Обратите внимание на момент, когда Гвардиола сам поворачивает голову вправо и влево, показывая, как Месси наблюдает за игрой.",
     "media": [
       {
+        "type": "image",
+        "src": "assets/signs/portraits/lionel-messi.webp",
+        "caption": "Лионель Месси · Bryan Berlin · CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+      },
+      {
         "type": "video",
         "src": "assets/signs/gemini/mars-messi.mp4",
         "caption": "Пеп Гвардиола о Месси. Ролик с русским переводом."
@@ -198,9 +217,9 @@
       }
     ],
     "breakdown": [
-      "1 — Б. Быстрое переключение внимания даёт информацию о меняющейся ситуации.",
-      "2 — А. Марс использует эту информацию, чтобы взять инициативу.",
-      "3 — В. Здесь видна вся связка: игрок замечает изменение, перестраивает решение и сразу действует."
+      "Быстрое переключение внимания даёт информацию о меняющейся ситуации.",
+      "Марс использует эту информацию, чтобы взять инициативу.",
+      "Здесь видна вся связка: игрок замечает изменение, перестраивает решение и сразу действует."
     ],
     "answersKey": "Ответы — 1Б, 2А, 3В."
   },
@@ -211,6 +230,12 @@
     ],
     "instruction": "Посмотрите отрывок из выступления «Джордж Карлин — Смягчающий язык и эвфемизмы» на русском языке. Обратите внимание на то, как Карлин сравнивает формулировки для одного понятия и переносит этот разбор из одной сферы в другую.",
     "media": [
+      {
+        "type": "image",
+        "src": "assets/signs/portraits/george-carlin.webp",
+        "caption": "Джордж Карлин · Little David Records · Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:George_Carlin_1975_(Little_David_Records)_Publicity_(cropped).jpg"
+      },
       {
         "type": "video",
         "src": "assets/signs/gemini/mercury-carlin.mp4",
@@ -265,9 +290,9 @@
       }
     ],
     "breakdown": [
-      "1 — А. Карлин сопоставляет разные названия и показывает, как меняется смысл и восприятие слов.",
-      "2 — А. Воздушный Меркурий связывает разные сферы и легко переводит анализ с одной темы на другую.",
-      "3 — А. Здесь видна работа аналитического ума Близнецов, умелая речь и склонность к острому разбору формулировок."
+      "Карлин сопоставляет разные названия и показывает, как меняется смысл и восприятие слов.",
+      "Воздушный Меркурий связывает разные сферы и легко переводит анализ с одной темы на другую.",
+      "Здесь видна работа аналитического ума Близнецов, умелая речь и склонность к острому разбору формулировок."
     ],
     "answersKey": "Ответы — 1А, 2А, 3А."
   },
@@ -280,9 +305,9 @@
     "media": [
       {
         "type": "image",
-        "src": "assets/signs/gemini/jupiter-chekhov.webp",
-        "caption": "Антон Чехов. Фотограф неизвестен. Общественное достояние.",
-        "source": "https://commons.wikimedia.org/wiki/File:1898._%D0%90%D0%BD%D1%82%D0%BE%D0%BD_%D0%A7%D0%B5%D1%85%D0%BE%D0%B2.jpg"
+        "src": "assets/signs/portraits/anton-chekhov.webp",
+        "caption": "Антон Чехов · V. Chekhovskii, Moscow · Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Anton_Chekhov_1889.jpg"
       }
     ],
     "reading": [
@@ -341,9 +366,9 @@
       }
     ],
     "breakdown": [
-      "1 — Б. В тексте сопоставлены разные позиции участников спора о смертной казни и пожизненном заключении.",
-      "2 — Б. Чехов выстраивает многоголосый диалог и оставляет осмысление аргументов читателю.",
-      "3 — А. Здесь виден юпитерианский поиск смысла, раскрытый через диалог, сопоставление позиций и слово Близнецов."
+      "В тексте сопоставлены разные позиции участников спора о смертной казни и пожизненном заключении.",
+      "Чехов выстраивает многоголосый диалог и оставляет осмысление аргументов читателю.",
+      "Здесь виден юпитерианский поиск смысла, раскрытый через диалог, сопоставление позиций и слово Близнецов."
     ],
     "answersKey": "Ответы — 1Б, 2Б, 3А."
   },
@@ -354,6 +379,12 @@
     ],
     "instruction": "Посмотрите клип «Running Up That Hill». Обратите внимание на парный танец, зеркальные движения и образ обмена местами. Как эти образы помогают увидеть отношения с двух сторон?",
     "media": [
+      {
+        "type": "image",
+        "src": "assets/signs/portraits/kate-bush.webp",
+        "caption": "Кейт Буш · Guido Harari · Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Kate_Bush_Hounds_of_Love_(1985_EMI_publicity_photo)_02_(cropped).jpg"
+      },
       {
         "type": "video",
         "src": "assets/signs/gemini/venus-kate-bush.mp4",
@@ -408,9 +439,9 @@
       }
     ],
     "breakdown": [
-      "1 — А. Обмен местами служит способом понять опыт другого изнутри.",
-      "2 — А. Зеркальность в парном танце и проход через коридор людей передают поиск контакта.",
-      "3 — А. Здесь Венера соединяется с близнецовским диалогом и сменой ракурса."
+      "Обмен местами служит способом понять опыт другого изнутри.",
+      "Зеркальность в парном танце и проход через коридор людей передают поиск контакта.",
+      "Здесь Венера соединяется с близнецовским диалогом и сменой ракурса."
     ],
     "answersKey": "Ответы — 1А, 2А, 3А."
   },
@@ -423,9 +454,9 @@
     "media": [
       {
         "type": "image",
-        "src": "assets/signs/gemini/saturn-solzhenitsyn.webp",
-        "caption": "Александр Солженицын, 14 февраля 1974 года. Bert Verhoeff / Anefo, CC0.",
-        "source": "https://commons.wikimedia.org/wiki/File:Aleksandr_Solzhenitsyn_1974.jpg"
+        "src": "assets/signs/portraits/aleksandr-solzhenitsyn.webp",
+        "caption": "Александр Солженицын · Bert Verhoeff for Anefo · CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aleksandr_Solzhenitsyn_1974crop.jpg"
       }
     ],
     "reading": [
@@ -480,9 +511,9 @@
       }
     ],
     "breakdown": [
-      "1 — А. Поиск изъятых книг, работа с множеством свидетельств и сохранение рукописи требуют большого упорства.",
-      "2 — А. Библиографические опорные точки и свидетельства отражают работу с источниками и фактами.",
-      "3 — А. Сочетание множества источников Близнецов и тяжёлого, долгого труда Сатурна."
+      "Поиск изъятых книг, работа с множеством свидетельств и сохранение рукописи требуют большого упорства.",
+      "Библиографические опорные точки и свидетельства отражают работу с источниками и фактами.",
+      "Сочетание множества источников Близнецов и тяжёлого, долгого труда Сатурна."
     ],
     "answersKey": "Ответы — 1А, 2А, 3А."
   }
@@ -554,7 +585,7 @@
         const question=card.questions[index];
         ui.board.append(element('p','lesson-kicker','Вопрос '+(index+1)+' из '+card.questions.length),element('p','lesson-prompt',question.prompt));
         let answered=false;
-        const group=choiceButtons(question.options,(selected,item)=>{
+        const group=window.MokshaSignLessons.shuffledChoices(question,(selected,item)=>{
           if(answered)return;
           choose(group,item);
           if(selected!==question.answer){ ui.mistake('Неверно. Попробуй другой вариант.'); return; }
@@ -564,7 +595,7 @@
             const next=button('Следующий вопрос',()=>showQuestion(index+1),true);
             ui.board.append(next); next.focus({preventScroll:true});
           } else {
-            ui.success(card.answersKey+'\n\n'+card.breakdown.join('\n\n'));
+            ui.success(card.breakdown.join('\n\n'));
           }
         });
         group.classList.add('lesson-answer-list');
