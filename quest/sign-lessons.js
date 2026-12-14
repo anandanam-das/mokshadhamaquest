@@ -17,15 +17,6 @@
       const video=document.createElement('video');video.src=item.src;video.controls=true;video.preload='metadata';video.playsInline=true;
       video.addEventListener('play',()=>parent.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause();}));
       figure.append(video);
-    }else if(item.type==='youtube'){
-      const launch=button('Смотреть видео',()=>{
-        parent.querySelectorAll('video').forEach(v=>v.pause());
-        const iframe=document.createElement('iframe');
-        iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(item.id)+'?autoplay=1&rel=0';
-        iframe.title=item.caption||'Видео к заданию';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.allowFullscreen=true;
-        figure.replaceChildren(iframe,caption());
-      },true);
-      figure.classList.add('course-external-video');figure.append(launch);
     }else if(item.type==='link'){
       const link=element('a','btn btn-secondary','Открыть видеоматериал');link.href=item.source;link.target='_blank';link.rel='noopener noreferrer';figure.append(link);
     }
@@ -86,7 +77,7 @@
   }
   async function load(sign){
     if(!pending.has(sign))pending.set(sign,(async()=>{
-      const response=await fetch('lessons/'+encodeURIComponent(sign)+'.json?v=1');
+      const response=await fetch('lessons/'+encodeURIComponent(sign)+'.json?v=22');
       if(!response.ok)throw new Error('Не удалось загрузить задания');
       const data=await response.json();
       if(!data.cards?.length||data.cards.some(c=>!c?.questions?.length))throw new Error('Материалы урока ещё готовятся');
