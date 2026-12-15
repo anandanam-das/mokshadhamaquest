@@ -1,4 +1,3 @@
-const jwt = require('jsonwebtoken');
 const { sendMessage } = require('../_lib/telegram');
 
 module.exports = async (req, res) => {
@@ -20,16 +19,9 @@ module.exports = async (req, res) => {
   const text = message && message.text;
 
   if (message?.chat?.type === 'private' && typeof text === 'string' && text.startsWith('/start')) {
-    const { id, first_name, username } = message.from;
-    const token = jwt.sign({ id, first_name, username }, SESSION_SECRET, { expiresIn: '10m' });
-    const loginUrl = `${SITE_URL}/api/auth/telegram-callback?token=${encodeURIComponent(token)}`;
-
     const appUrl = new URL('/quest/checking.html?from=telegram', SITE_URL).href;
-    await sendMessage(TELEGRAM_BOT_TOKEN, message.chat.id, 'Откройте MOKSHA EDUCATION в Telegram или перейдите на сайт.', {
-      inline_keyboard: [
-        [{ text: 'Открыть обитель в Telegram', web_app: { url: appUrl } }],
-        [{ text: 'Открыть сайт', url: loginUrl }],
-      ],
+    await sendMessage(TELEGRAM_BOT_TOKEN, message.chat.id, 'Нажмите кнопку ниже, чтобы войти в MOKSHA EDUCATION.', {
+      inline_keyboard: [[{ text: 'Открыть сайт', web_app: { url: appUrl } }]],
     });
   }
 

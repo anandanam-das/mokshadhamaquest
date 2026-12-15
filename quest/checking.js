@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       history.replaceState({}, '', location.pathname + (params.size ? '?' + params : ''));
     } catch {
       checkingView.querySelector('.checking-text').textContent =
-        'Не удалось открыть обитель. Вернись в чат с ботом и снова нажми «Открыть обитель в Telegram» или выбери «Открыть сайт».';
+        'Не удалось открыть обитель. Вернись в чат с ботом и снова нажми «Открыть сайт».';
       checkingView.querySelector('.checking-spinner').hidden = true;
       return;
     }

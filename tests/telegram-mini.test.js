@@ -30,7 +30,7 @@ function response() {
   };
 }
 
-test('both private bot buttons establish the same account', async t => {
+test('private bot offers only one Mini App button and signed launch establishes a session', async t => {
   const old = process.env;
   process.env = { ...old, TELEGRAM_BOT_TOKEN:'bot', TELEGRAM_WEBHOOK_SECRET:'hook',
     SESSION_SECRET:'test-key', SITE_URL:'https://example.org' };
@@ -42,13 +42,9 @@ test('both private bot buttons establish the same account', async t => {
   });
   await webhook({ method:'POST',headers:{'x-telegram-bot-api-secret-token':'hook'},
     body:{message:{chat:{type:'private',id:123},from:{id:123,first_name:'Test'},text:'/start auth'}}},response());
-  assert.equal(buttons[0][0].web_app.url,'https://example.org/quest/checking.html?from=telegram');
-  const browser = response(), mini = response();
-  callback({method:'GET',query:{token:new URL(buttons[1][0].url).searchParams.get('token')}},browser);
+  assert.deepEqual(buttons, [[{text:'Открыть сайт', web_app:{url:'https://example.org/quest/checking.html?from=telegram'}}]]);
+  const mini = response();
   callback({method:'POST',headers:{'content-type':'application/json'},body:{initData:launch()}},mini);
-  assert.equal(browser.code,302);
   assert.equal(mini.code,204);
-  for (const res of [browser,mini]) {
-    assert.equal(jwt.verify(res['Set-Cookie'].split(';')[0].split('=')[1],'test-key').id,123);
-  }
+  assert.equal(jwt.verify(mini['Set-Cookie'].split(';')[0].split('=')[1],'test-key').id,123);
 });
