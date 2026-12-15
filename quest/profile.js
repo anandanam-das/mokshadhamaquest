@@ -70,13 +70,14 @@ function signsProgress(telegramId) {
     const step = progress?.[key + 'LessonStep'];
     const complete = progress?.[flag] === true;
     const count = complete ? total : Number.isInteger(step) ? Math.max(0, Math.min(total, step)) : 0;
-    return { name, count, total, complete };
+    return { name, count, total, complete, heard: progress?.[key + 'LectureHeard'] === true };
   });
+  const heard = lessons.filter(lesson => lesson.heard).length;
   const restored = lessons.slice(2).filter(item => item.complete).length;
   const teachers = lessons.slice(0, 2).filter(item => item.complete).length;
   const done = lessons.reduce((sum, item) => sum + item.count, 0);
   const total = lessons.reduce((sum, item) => sum + item.total, 0);
-  return { indraJoined: progress?.indraJoined === true, lessons, restored, teachers, done, total, percent: Math.round(100 * done / total) };
+  return { indraJoined: progress?.indraJoined === true, lessons, heard, restored, teachers, done, total, percent: Math.round(100 * done / total) };
 }
 
 function renderSignsProgress(signs) {
@@ -84,6 +85,7 @@ function renderSignsProgress(signs) {
   document.querySelector('.cabinet-progress-subtitle').textContent = 'Природа знаков зодиака';
   document.getElementById('progressText').textContent =
     'Пройдено уроков: ' + (signs.teachers + signs.restored) + ' из ' + signs.lessons.length +
+    ' · лекций прослушано: ' + signs.heard + ' из ' + signs.lessons.length +
     ' · заданий: ' + signs.done + ' из ' + signs.total + ' (' + signs.percent + '%)';
   document.getElementById('progressFill').style.width = signs.percent + '%';
   const list = document.getElementById('planetList');
@@ -93,6 +95,11 @@ function renderSignsProgress(signs) {
     item.className = 'cabinet-planet-item' + (lesson.complete ? ' is-done' : '');
     const name = document.createElement('span');
     name.textContent = lesson.name;
+    if (lesson.heard) {
+      const heard = document.createElement('small');
+      heard.textContent = 'Лекция прослушана';
+      name.append(document.createElement('br'), heard);
+    }
     const mark = document.createElement('span');
     mark.className = 'cabinet-planet-mark';
     mark.textContent = lesson.complete ? '✓' : lesson.count + '/' + lesson.total;
@@ -119,7 +126,7 @@ function renderTattvaPath(percent, courseComplete) {
           <strong class="tattva-block-title">${block.title}</strong>
           <span class="tattva-block-subtitle">${block.subtitle}</span>
           <div class="tattva-block-progress"><div class="tattva-block-progress-fill" style="width:${signs.percent}%"></div></div>
-          <span class="tattva-block-status">Вводные уроки · ${signs.teachers}/2<br>Залы · ${signs.restored}/12<br>Задания · ${signs.done}/${signs.total} (${signs.percent}%)</span>
+          <span class="tattva-block-status">Лекции · ${signs.heard}/${signs.lessons.length}<br>Вводные уроки · ${signs.teachers}/2<br>Залы · ${signs.restored}/12<br>Задания · ${signs.done}/${signs.total} (${signs.percent}%)</span>
         </div>`;
     }
     if (block.locked || (block.id === 'graha' && state.hasPlanetsAccess === false && !courseComplete && !percent)) {

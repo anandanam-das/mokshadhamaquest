@@ -220,3 +220,27 @@
   }
   .lesson-sign-legend li { gap: 5px; }
 }
+
+.lecture-scroll {
+  margin-top: 12px;
+  padding: 15px 16px 6px;
+  background: #fff4d8;
+  border: 2px solid #e4ca91;
+  border-radius: 14px;
+  color: #56421e;
+}
+.lecture-scroll strong {
+  font: 400 .77rem/1.6 'Press Start 2P', monospace;
+}
+.lecture-scroll p { margin: 8px 0 0; font-size: .94rem; line-height: 1.45; }
+.lecture-scroll label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lecture-scroll input { margin: 0; width: 22px; height: 22px; accent-color: #467731; }
+.lecture-scroll.is-heard { background: #edf8df; color: #335627; border-color: #b6d6a1; }
+.lecture-scroll.is-heard label { cursor: default; }

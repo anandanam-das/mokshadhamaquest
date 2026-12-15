@@ -20,6 +20,8 @@ function normalize(value) {
   const data = {};
   for (const key of milestones) if (value[key] === true) data[key] = true;
   for (const [name, done, limit] of lessons) {
+    const lecture = name + 'LectureHeard';
+    if (value[lecture] === true) data[lecture] = true;
     const key = name + 'LessonStep';
     if (!data[done] && Number.isInteger(value[key]) && value[key] > 0 && value[key] <= limit) {
       data[key] = value[key];

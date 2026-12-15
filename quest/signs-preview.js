@@ -44,6 +44,9 @@ let saved;
 try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch{saved={};}
 if(local && new URLSearchParams(location.search).get('restart')==='1'){saved={};localStorage.removeItem(storageKey);history.replaceState({},'',location.pathname);}
 let state={entered:true,stage:['shiva','map','kailash','shiva-depths','coast','shiva-indra','indra','aries','mangala','indra-taurus','shukra','taurus','indra-gemini','budha','gemini','indra-cancer','cancer','indra-leo','leo','indra-virgo','virgo','indra-libra','libra','indra-scorpio','scorpio','indra-sagittarius','guru','sagittarius','shani','capricorn','aquarius','pisces','indra-capricorn','indra-aquarius','indra-pisces'].includes(saved.stage)?saved.stage:'shiva',bhriguFinished:(saved.bhriguFinished ?? saved.testBhriguFinished)===true,varunaFinished:(saved.varunaFinished ?? saved.testVarunaFinished)===true,indraJoined:saved.indraJoined===true,ariesRestored:saved.ariesRestored===true,taurusUnlocked:saved.taurusUnlocked===true,taurusRestored:saved.taurusRestored===true,geminiUnlocked:saved.geminiUnlocked===true,geminiRestored:saved.geminiRestored===true,cancerUnlocked:saved.cancerUnlocked===true,cancerRestored:saved.cancerRestored===true,leoUnlocked:saved.leoUnlocked===true,leoRestored:saved.leoRestored===true,virgoUnlocked:saved.virgoUnlocked===true,virgoRestored:saved.virgoRestored===true,libraUnlocked:saved.libraUnlocked===true,libraRestored:saved.libraRestored===true,scorpioUnlocked:saved.scorpioUnlocked===true,scorpioRestored:saved.scorpioRestored===true,sagittariusUnlocked:saved.sagittariusUnlocked===true,sagittariusRestored:saved.sagittariusRestored===true,capricornUnlocked:saved.capricornUnlocked===true,capricornRestored:saved.capricornRestored===true,aquariusUnlocked:saved.aquariusUnlocked===true,aquariusRestored:saved.aquariusRestored===true,piscesUnlocked:saved.piscesUnlocked===true,piscesRestored:saved.piscesRestored===true};
+for (const key of ['kailash', 'varuna', ...signOrder]) {
+  if (saved[key + 'LectureHeard'] === true) state[key + 'LectureHeard'] = true;
+}
 state.kailashLessonStep = saved.kailashLessonStep;
 state.varunaLessonStep = saved.varunaLessonStep;
 state.ariesLessonStep = saved.ariesLessonStep;
@@ -166,6 +169,48 @@ const courseRooms={
   libra:{name:'Весов',next:'scorpio'},scorpio:{name:'Скорпиона',next:'sagittarius'},sagittarius:{name:'Стрельца',next:'capricorn'},
   capricorn:{name:'Козерога',next:'aquarius'},aquarius:{name:'Водолея',next:'pisces'},pisces:{name:'Рыб'}
 };
+function lessonList(game, key, options) {
+  const panel = game.createTaskList(options);
+  const content = panel.querySelector('.kailash-tasks-content');
+  const flag = key + 'LectureHeard';
+  // Preserve access for pupils who started before lecture checks were added.
+  const required = !state[flag] && !options.completed && !options.progress;
+  const locked = required ? [...content.querySelectorAll('button:enabled')] : [];
+  for (const button of locked) button.disabled = true;
+  const scroll = el('section','lecture-scroll');
+  const title = el('strong', '', 'Свиток учения');
+  const instruction = el('p', '', 'Прослушай лекцию по теме урока, затем отметь её здесь.');
+  const label = el('label');
+  const box = el('input');
+  box.type = 'checkbox';
+  label.append(box, el('span', '', 'Я прослушал лекцию'));
+  scroll.append(title, instruction, label);
+  content.prepend(scroll);
+  function confirmed() {
+    box.checked = true;
+    box.disabled = true;
+    instruction.hidden = true;
+    scroll.classList.add('is-heard');
+    for (const button of locked) button.disabled = false;
+  }
+  if (state[flag]) confirmed();
+  box.addEventListener('change', () => {
+    if (!box.checked) return;
+    state[flag] = true;
+    save();
+    confirmed();
+  });
+  return panel;
+}
+
+// The hall's shortcut must respect the same gate as individual task buttons.
+function needsLecture(key) {
+  if (state[key+'LectureHeard'] || state[key+'Restored'] || state[key+'LessonStep'] > 0) return false;
+  const list = root.querySelector('.kailash-tasks');
+  if (list) showLocationTaskList(list);
+  return true;
+}
+
 function mountCourseTasks(sign,renderRoom,card){
   const info=courseRooms[sign];
   if(state[sign+'Restored']){
@@ -177,7 +222,7 @@ function mountCourseTasks(sign,renderRoom,card){
   return window.MokshaSignLessons.load(sign).then(lesson=>{
     if(state.stage!==sign||!card.isConnected)return;
     notice.remove();
-    root.append(lesson.createTaskList({progress:state[sign+'LessonStep'],completed:state[sign+'Restored'],preview:local,
+    root.append(lessonList(lesson,sign,{progress:state[sign+'LessonStep'],completed:state[sign+'Restored'],preview:local,
       onSelect:(startAt,progressFrom=0)=>openCourseLesson(sign,renderRoom,startAt,progressFrom),open:true}));
   }).catch(()=>{
     if(!card.isConnected)return;
@@ -186,6 +231,7 @@ function mountCourseTasks(sign,renderRoom,card){
   });
 }
 async function openCourseLesson(sign,renderRoom,startAt=state[sign+'LessonStep']||0,progressFrom=0){
+  if (needsLecture(sign)) return;
   stopTyping();const generation=++revealGeneration;
   try{
     const lesson=await window.MokshaSignLessons.load(sign);
@@ -463,7 +509,7 @@ function renderLocation(id,{tasksOpen=false}={}){
  copy.append(talk);
 
  root.append(heading,scene,copy);
- const taskList=lesson.game.createTaskList({
+ const taskList=lessonList(lesson.game,id==='coast'?'varuna':id,{
   progress:state[lesson.progress],
   completed:state[lesson.completed],
   preview:id==='coast' && previewVarunaTasks,
@@ -651,7 +697,7 @@ function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
   root.append(header);
   presentHall(scene,card);
   if(window.ariesLesson){
-    const taskList=window.ariesLesson.createTaskList({
+    const taskList=lessonList(window.ariesLesson,'aries',{
       progress:state.ariesLessonStep,
       completed:state.ariesRestored,
       preview:local,
@@ -662,6 +708,7 @@ function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
   }
 }
 function openAriesLesson(startAt, progressFrom = 0) {
+  if (needsLecture('aries')) return;
   if(!window.ariesLesson)return;
   stopTyping();
   ++revealGeneration;
@@ -761,7 +808,7 @@ function renderTaurusKitchen({tasksOpen = true, justRestored = false} = {}) {
   root.append(header);
   presentHall(scene,card);
   if(window.taurusLesson){
-    root.append(window.taurusLesson.createTaskList({
+    root.append(lessonList(window.taurusLesson,'taurus',{
       progress:state.taurusLessonStep,
       completed:state.taurusRestored,
       preview:local,
@@ -771,6 +818,7 @@ function renderTaurusKitchen({tasksOpen = true, justRestored = false} = {}) {
   }
 }
 function openTaurusLesson(startAt, progressFrom = 0) {
+  if (needsLecture('taurus')) return;
   if(!window.taurusLesson)return;
   stopTyping();
   ++revealGeneration;
@@ -870,7 +918,7 @@ function renderGeminiHall({tasksOpen = true, justRestored = false} = {}) {
   root.append(header);
   presentHall(scene,card);
   if(window.geminiLesson){
-    root.append(window.geminiLesson.createTaskList({
+    root.append(lessonList(window.geminiLesson,'gemini',{
       progress:state.geminiLessonStep,
       completed:state.geminiRestored,
       preview:local,
@@ -880,6 +928,7 @@ function renderGeminiHall({tasksOpen = true, justRestored = false} = {}) {
   }
 }
 function openGeminiLesson(startAt, progressFrom = 0) {
+  if (needsLecture('gemini')) return;
   if(!window.geminiLesson)return;
   stopTyping();
   ++revealGeneration;

@@ -21,7 +21,7 @@ function createSignsSync(telegramId, onUpdate) {
   function combine(base, other) {
     const result = { ...base };
     for (const [field, value] of Object.entries(other)) {
-      if (value === true && /(?:Finished|Restored|Unlocked|Joined)$/.test(field)) result[field] = true;
+      if (value === true && /(?:Finished|Restored|Unlocked|Joined|LectureHeard)$/.test(field)) result[field] = true;
       if (field.endsWith('LessonStep') && Number.isInteger(value)) {
         result[field] = Math.max(result[field] || 0, value);
       }

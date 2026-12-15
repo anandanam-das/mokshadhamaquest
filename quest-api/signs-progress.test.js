@@ -22,3 +22,15 @@ test('different lessons are combined and input is bounded', () => {
   const c = merge(b, {piscesRestored:true, geminiLessonStep:4});
   assert.ok(c.piscesRestored && c.bhriguFinished && c.geminiLessonStep===4 && c.varunaLessonStep===3);
 });
+
+test('lecture checks survive old clients and do not complete or renumber tasks', () => {
+  const saved = merge({}, {stage:'coast', bhriguFinished:true, varunaLessonStep:2});
+  const heard = merge(saved, {...saved, varunaLectureHeard:true, kailashLectureHeard:true, ariesLectureHeard:'yes', otherLectureHeard:true}, saved.revision);
+  const later = merge(heard, {...saved, varunaLessonStep:3}, saved.revision);
+  assert.equal(later.kailashLectureHeard, true);
+  assert.equal(later.varunaLectureHeard, true);
+  assert.equal(later.varunaLessonStep, 3);
+  assert.equal(later.varunaFinished, undefined);
+  assert.equal(later.ariesLectureHeard, undefined);
+  assert.equal(later.otherLectureHeard, undefined);
+});
