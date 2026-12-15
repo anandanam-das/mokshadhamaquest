@@ -12,6 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css?v=1" />
     <link rel="stylesheet" href="telegram-mini.css?v=1" />
     <script defer src="telegram-mini.js?v=3"></script>
   </head>
@@ -41,11 +42,15 @@
           </div>
           <div class="panel admin-summary-card">
             <span class="admin-summary-number" id="statCertificates">0</span>
-            <span class="admin-summary-label">сертификатов выдано</span>
+            <span class="admin-summary-label">сертификатов · Граха</span>
           </div>
           <div class="panel admin-summary-card">
             <span class="admin-summary-number" id="statAvgProgress">0%</span>
-            <span class="admin-summary-label">средний прогресс</span>
+            <span class="admin-summary-label">средний прогресс · Граха</span>
+          </div>
+          <div class="panel admin-summary-card">
+            <span class="admin-summary-number" id="statSigns">—</span>
+            <span class="admin-summary-label">с прогрессом · Раси</span>
           </div>
         </div>
 
@@ -53,14 +58,11 @@
           <table class="admin-table">
             <thead>
               <tr>
-                <th>Имя</th>
-                <th>Telegram ID</th>
-                <th>Почта</th>
-                <th>Покровитель</th>
-                <th>Уроков</th>
-                <th>Заданий</th>
-                <th>Сертификат</th>
+                <th>Участник</th>
+                <th>Граха-таттва</th>
+                <th>Раси-таттва</th>
                 <th>Регистрация</th>
+                <th>Действия</th>
               </tr>
             </thead>
             <tbody id="adminTableBody"></tbody>
@@ -73,7 +75,7 @@
     <script src="src/config.js"></script>
     <script src="questApi.js"></script>
     <script src="characters.js?v=media13"></script>
-    <script src="admin.js?v=2"></script>
+    <script src="admin.js?v=3"></script>
     <script src="nav.js"></script>
   </body>
 </html>

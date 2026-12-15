@@ -10,9 +10,33 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString('ru-RU', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
+const lessonNames = {
+  kailash: 'Кайлас', varuna: 'Побережье', aries: 'Овен', taurus: 'Телец',
+  gemini: 'Близнецы', cancer: 'Рак', leo: 'Лев', virgo: 'Дева', libra: 'Весы',
+  scorpio: 'Скорпион', sagittarius: 'Стрелец', capricorn: 'Козерог',
+  aquarius: 'Водолей', pisces: 'Рыбы',
+};
+
+function escapeText(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+function signsCell(signs) {
+  if (!signs) return 'Нет данных';
+  const rows = signs.lessons.map(item =>
+    `<div><span>${lessonNames[item.key]}</span><span>${item.heard ? '✓' : '—'} · ${item.done}/${item.total}</span></div>`
+  ).join('');
+  return `<details>
+    <summary>${signs.doneTasks || signs.heard ? 'Задания ' + signs.doneTasks + '/' + signs.totalTasks : 'Блок открыт'}</summary>
+    <div class="admin-lessons"><small>✓ — лекция отмечена · задания</small>${rows}</div>
+  </details>
+  <small>Уроки ${signs.doneLessons}/${signs.lessons.length} · Лекции ${signs.heard}/${signs.lessons.length}</small>`;
+}
+
 function updateSummary() {
   document.getElementById('statTotalUsers').textContent = adminUsers.length;
   document.getElementById('statCertificates').textContent = adminUsers.filter((u) => u.hasCertificate).length;
+  document.getElementById("statSigns").textContent = adminUsers.filter(u => u.signs?.heard || u.signs?.doneTasks).length;
   const avg = adminUsers.length
     ? Math.round(
         adminUsers.reduce((sum, u) => sum + u.doneTasks / u.totalTasks, 0) / adminUsers.length * 100
@@ -27,13 +51,9 @@ function renderViewRow(user) {
   row.dataset.telegramId = user.telegramId;
   const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || '—';
   row.innerHTML = `
-    <td>${fullName}</td>
-    <td>${user.telegramId}</td>
-    <td>${user.email || '—'}</td>
-    <td>${getCharacterTitle(user.patronPlanet)}</td>
-    <td>${user.doneLessons}/${user.totalLessons}</td>
-    <td>${user.doneTasks}/${user.totalTasks}</td>
-    <td>${user.hasCertificate ? '✓' : '—'}</td>
+    <td><strong>${escapeText(fullName)}</strong><small>Telegram ID · ${escapeText(user.telegramId)}</small>${escapeText(user.email || '—')}</td>
+    <td>Задания ${user.doneTasks}/${user.totalTasks}<small>Уроки ${user.doneLessons}/${user.totalLessons} · ${escapeText(getCharacterTitle(user.patronPlanet))}</small><small>Сертификат ${user.hasCertificate ? '✓' : '—'}</small></td>
+    <td>${signsCell(user.signs)}</td>
     <td>${formatDate(user.createdAt)}</td>
     <td class="admin-table-actions">
       <button type="button" class="admin-row-btn" data-action="edit">✏️ Изменить</button>
@@ -69,18 +89,15 @@ function renderEditRow(user) {
   ).join('');
 
   row.innerHTML = `
-    <td><input type="text" class="admin-edit-input" data-field="firstName" value="${user.firstName || ''}" placeholder="Имя" /></td>
-    <td>${user.telegramId}</td>
-    <td><input type="email" class="admin-edit-input" data-field="email" value="${user.email || ''}" placeholder="Почта" /></td>
+    <td><input type="text" class="admin-edit-input" data-field="firstName" value="${escapeText(user.firstName || '')}" placeholder="Имя" />
+    <input type="email" class="admin-edit-input" data-field="email" value="${escapeText(user.email || '')}" placeholder="Почта" /></td>
     <td>
       <select class="admin-edit-input" data-field="patronPlanet">
         <option value="">—</option>
         ${patronOptions}
       </select>
     </td>
-    <td>${user.doneLessons}/${user.totalLessons}</td>
-    <td>${user.doneTasks}/${user.totalTasks}</td>
-    <td>${user.hasCertificate ? '✓' : '—'}</td>
+    <td>${signsCell(user.signs)}</td>
     <td>${formatDate(user.createdAt)}</td>
     <td class="admin-table-actions">
       <button type="button" class="admin-row-btn" data-action="save">💾 Сохранить</button>

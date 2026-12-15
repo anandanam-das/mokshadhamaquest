@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { merge } = require('./signs-progress');
+const { merge, summarizeSigns } = require('./signs-progress');
 
 test('legacy device upload, new device, stale write and replay', () => {
   const saved = merge({}, { stage: 'aries', indraJoined: true, ariesLessonStep: 2, task_progress: {} });
@@ -33,4 +33,16 @@ test('lecture checks survive old clients and do not complete or renumber tasks',
   assert.equal(later.varunaFinished, undefined);
   assert.equal(later.ariesLectureHeard, undefined);
   assert.equal(later.otherLectureHeard, undefined);
+});
+
+test('admin overview distinguishes empty records, lectures, steps and restorations', () => {
+  assert.equal(summarizeSigns({}), null);
+  assert.equal(summarizeSigns({stage: 'shiva'}).doneTasks, 0);
+  const result = summarizeSigns({bhriguFinished: true, kailashLessonStep: 3,
+    varunaLessonStep: 2, ariesRestored: true, ariesLectureHeard: true});
+  assert.equal(result.lessons.length, 14);
+  assert.equal(result.totalTasks, 101);
+  assert.equal(result.doneTasks, 21);
+  assert.equal(result.doneLessons, 2);
+  assert.equal(result.heard, 1);
 });

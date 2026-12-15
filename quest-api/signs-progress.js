@@ -79,4 +79,22 @@ async function saveSigns(pool, req, res) {
   }
 }
 
-module.exports = { merge, saveSigns };
+function summarizeSigns(value) {
+  const progress = normalize(value || {});
+  if (!value?.stage && !Object.keys(progress).length) return null;
+  const items = lessons.map(([key, flag, total]) => ({
+    key, total,
+    heard: !!progress[key + 'LectureHeard'],
+    complete: !!progress[flag],
+    done: progress[flag] ? total : progress[key + 'LessonStep'] || 0,
+  }));
+  return {
+    lessons: items,
+    heard: items.filter(item => item.heard).length,
+    doneLessons: items.filter(item => item.complete).length,
+    doneTasks: items.reduce((sum, item) => sum + item.done, 0),
+    totalTasks: items.reduce((sum, item) => sum + item.total, 0),
+  };
+}
+
+module.exports = { merge, saveSigns, summarizeSigns };

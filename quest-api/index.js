@@ -1,6 +1,6 @@
 require('dotenv').config();
 const crypto = require('crypto');
-const { saveSigns } = require('./signs-progress');
+const { saveSigns, summarizeSigns } = require('./signs-progress');
 const express = require('express');
 const cors = require('cors');
 const { pool } = require('./db');
@@ -311,7 +311,7 @@ app.get(
   ah(async (req, res) => {
     const { rows: users } = await pool.query(
       `SELECT u.telegram_id, u.email, u.first_name, u.last_name, u.patron_planet,
-              u.task_progress, u.created_at, u.updated_at,
+              u.task_progress, u.signs_progress, u.created_at, u.updated_at,
               c.id AS certificate_id, c.issued_at AS certificate_issued_at
        FROM users u
        LEFT JOIN certificates c ON c.telegram_id = u.telegram_id
@@ -349,6 +349,7 @@ app.get(
         firstName: u.first_name,
         lastName: u.last_name,
         patronPlanet: u.patron_planet,
+        signs: summarizeSigns(u.signs_progress),
         donePlanets,
         totalPlanets: REQUIRED_PLANETS.length,
         doneLessons,
