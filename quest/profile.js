@@ -76,7 +76,7 @@ function signsProgress(telegramId) {
   const teachers = lessons.slice(0, 2).filter(item => item.complete).length;
   const done = lessons.reduce((sum, item) => sum + item.count, 0);
   const total = lessons.reduce((sum, item) => sum + item.total, 0);
-  return { lessons, restored, teachers, done, total, percent: Math.round(100 * done / total) };
+  return { indraJoined: progress?.indraJoined === true, lessons, restored, teachers, done, total, percent: Math.round(100 * done / total) };
 }
 
 function renderSignsProgress(signs) {
@@ -326,11 +326,18 @@ function renderEmailPanel(profile) {
 function renderCurrentCharacter(state) {
   const block = document.getElementById('currentCharacterBlock');
   if (state.activeBlock === 'signs') {
-    block.innerHTML = `
+    const { indraJoined } = signsProgress(state.telegramId);
+    block.innerHTML = indraJoined ? `
       <img src="assets/signs/characters/indra-idle.webp" alt="Индра" />
       <div>
         <strong>Индра</strong> — Царь Небес<br />
-        <span class="cabinet-progress-text">В «Раси-таттве» тебя всегда сопровождает Индра.</span>
+        <span class="cabinet-progress-text">Индра помогает тебе восстанавливать обитель.</span>
+      </div>
+    ` : `
+      <img src="assets/prologue/shiva.webp" alt="Шива" />
+      <div>
+        <strong>Шива</strong> — твой проводник<br />
+        <span class="cabinet-progress-text">Шива сопровождает тебя до встречи с Индрой.</span>
       </div>
     `;
     return;

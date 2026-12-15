@@ -89,12 +89,12 @@ if(local){
   select.addEventListener('change',()=>{location.href='signs-preview.html?sign='+encodeURIComponent(select.value);});
   label.append(select);document.querySelector('.topbar').insertBefore(label,document.getElementById('resetPreview'));
 }
-const companion = window.createIndraCompanion(storageKey, () => state.stage);
+const companion = window.createSignsCompanion(storageKey, () => state);
 let revealGeneration=0;
 function setView(intro) {
   document.body.classList.toggle('intro-active',intro);
   document.querySelector('.topbar').hidden=intro;
-  companion.show(!intro && state.indraJoined);
+  companion.show(!intro);
 }
 let dialogue=null,returnFocus=null,typeTimer=null,finishTyping=null;
 let stopStorySpeech = () => {};

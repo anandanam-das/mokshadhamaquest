@@ -1,6 +1,6 @@
 'use strict';
 
-window.createIndraCompanion = function (storageKey, stage) {
+window.createSignsCompanion = function (storageKey, getState) {
   const widget = document.getElementById('indraWidget');
   const portrait = document.getElementById('indraCompanion');
   const bubble = document.getElementById('indraSpeech');
@@ -11,6 +11,27 @@ window.createIndraCompanion = function (storageKey, stage) {
   let visible = false;
   let timer;
   let stop = () => {};
+
+  function shivaLines({ stage, bhriguFinished }) {
+    if (stage === 'kailash') return [
+      'Представь, что ты стоишь на вершине Кайласа. Где на небесном круге ты отметишь начало отсчёта?',
+      'Закрой глаза и мысленно пройди круг от Овна до Рыб. Какие знаки ты встретишь по пути?',
+      'Если собьёшься, вспомни, сколько градусов в одном знаке. Так ты снова найдёшь своё место на круге.',
+    ];
+    if (stage === 'coast') return [
+      'Прислушайся к прибою. Какую стихию ты узнаёшь в самой волне, а какую — в ветре, что её поднимает?',
+      'Вспомни три знака одной стихии. Что у них общего? А чем они отличаются друг от друга?',
+      'Варуна открыл тебе природу стихий. Попробуй заметить их проявления в том, что окружает тебя прямо сейчас.',
+    ];
+    return bhriguFinished ? [
+      'С вершины ты увидел небесный круг. Теперь спустись к океану. Там тебя ждёт Варуна.',
+      'Видишь, как мерцает побережье? Иди туда. Я буду рядом.',
+    ] : [
+      'Видишь вершину Кайласа? Коснись её. Там тебя ждёт Бхригу Муни.',
+      'Я рядом. Когда захочешь спросить меня о пути, просто коснись меня.',
+      'Чтобы понять, как устроена обитель, сперва взгляни на неё с высоты. Начни с Кайласа.',
+    ];
+  }
 
   const thoughts = [
     'Даже Царю Небес порой приходится выслушать всех, прежде чем принять решение. Прочти каждый вариант.',
@@ -71,11 +92,23 @@ window.createIndraCompanion = function (storageKey, stage) {
     dismiss();
     widget.hidden = !visible || collapsed;
     reopen.hidden = !visible || !collapsed;
-    if (visible && !portrait.hasAttribute('src')) {
-      portrait.src = reopen.querySelector('img').src = 'assets/signs/characters/indra-idle.webp';
+    if (!visible) return;
+    const indra = getState().indraJoined;
+    const src = indra ? 'assets/signs/characters/indra-idle.webp' : 'assets/prologue/shiva.webp';
+    if (portrait.getAttribute('src') !== src) {
+      portrait.src = reopen.querySelector('img').src = src;
+      portrait.alt = indra ? 'Индра' : 'Шива';
+      widget.setAttribute('aria-label', portrait.alt);
+      talk.setAttribute('aria-label', indra ? 'Поговорить с Индрой' : 'Поговорить с Шивой');
+      document.getElementById('indraHide').setAttribute('aria-label', indra ? 'Свернуть Индру' : 'Свернуть Шиву');
+      reopen.setAttribute('aria-label', indra ? 'Развернуть Индру' : 'Развернуть Шиву');
     }
   }
-  talk.addEventListener('click', () => say(stage() === 'map' ? mapLines : thoughts));
+  talk.addEventListener('click', () => {
+    const state = getState();
+    if (!state.indraJoined) say(shivaLines(state));
+    else say(state.stage === 'map' ? mapLines : thoughts);
+  });
   bubble.addEventListener('click', dismiss);
   document.getElementById('indraHide').addEventListener('click', () => {
     collapsed = true;
@@ -93,7 +126,18 @@ window.createIndraCompanion = function (storageKey, stage) {
   return {
     show,
     celebrate(index) {
-      const line = signs[stage()];
+      const { stage, indraJoined } = getState();
+      if (!indraJoined) {
+        say(stage === 'kailash' ? [
+          'Верно! С каждым шагом небесный круг становится тебе знакомее.',
+          'Ещё один шаг к вершине. Запомни, что помогло тебе найти ответ.',
+        ] : [
+          'Верно! Ты уже различаешь то, что скрыто под поверхностью.',
+          'Хорошая работа! Попробуй теперь объяснить свой ответ Варуне своими словами.',
+        ]);
+        return;
+      }
+      const line = signs[stage];
       if (line && index % 3 === 0 && lastLine !== line) say([line]);
       else say(line ? praise : ['Отлично! Даже знакомая тропа открывается по-новому.', 'Хорошая работа! Знание крепнет с каждым повторением.']);
     },
