@@ -119,8 +119,7 @@ function renderTattvaPath(percent, courseComplete) {
           <strong class="tattva-block-title">${block.title}</strong>
           <span class="tattva-block-subtitle">${block.subtitle}</span>
           <div class="tattva-block-progress"><div class="tattva-block-progress-fill" style="width:${signs.percent}%"></div></div>
-          <span class="tattva-block-status">Вводные уроки · ${signs.teachers}/2<br>Залы · ${signs.restored}/12</span>
-          <small>Прогресс в этом браузере</small>
+          <span class="tattva-block-status">Вводные уроки · ${signs.teachers}/2<br>Залы · ${signs.restored}/12<br>Задания · ${signs.done}/${signs.total} (${signs.percent}%)</span>
         </div>`;
     }
     if (block.locked || (block.id === 'graha' && state.hasPlanetsAccess === false && !courseComplete && !percent)) {
@@ -438,6 +437,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
   }
+  let progressState = state;
+  if (!isLocalDevHost() && state.hasSignsAccess) {
+    const sync = createSignsSync(state.telegramId, () => {
+      const result = renderProgress(progressState);
+      renderTattvaPath(result.percent, result.courseComplete);
+      if (state.activeBlock === 'signs') renderCurrentCharacter(state);
+    });
+    sync.sync();
+  }
   const currentBlock = state.activeBlock === 'signs' ? 'signs' : 'planets';
   document.querySelectorAll('[data-return-to-course]').forEach(link => {
     link.href = currentBlock === 'signs' ? 'signs-preview.html' : 'village.html';
@@ -466,6 +474,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           taskProgress: Object.keys(profile.task_progress || {}).length ? profile.task_progress : state.taskProgress,
           stepProgress: Object.keys(profile.step_progress || {}).length ? profile.step_progress : state.stepProgress,
         };
+        progressState = serverState;
         const result = renderProgress(serverState);
         renderTattvaPath(result.percent, result.courseComplete);
         renderCertificatePanel(result.courseComplete, profile);

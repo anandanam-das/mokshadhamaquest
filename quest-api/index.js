@@ -1,5 +1,6 @@
 require('dotenv').config();
 const crypto = require('crypto');
+const { saveSigns } = require('./signs-progress');
 const express = require('express');
 const cors = require('cors');
 const { pool } = require('./db');
@@ -70,6 +71,8 @@ app.use(
 // process on an unhandled rejection, which took the API down under the
 // restart:unless-stopped loop the first time this was tested).
 const ah = (fn) => (req, res, next) => fn(req, res, next).catch(next);
+
+app.post('/api/signs-progress', requireAuth, ah((req, res) => saveSigns(pool, req, res)));
 
 app.get('/health', (req, res) => res.json({ ok: true }));
 

@@ -34,6 +34,12 @@ if (!local) {
   }
 }
 if (getUserState().telegramId) setUserState({ activeBlock: 'signs' });
+const signsSync = local ? null : createSignsSync(getUserState().telegramId);
+if (signsSync) {
+  root.textContent = 'Загружаем твой путь…';
+  await signsSync.sync();
+  root.textContent = '';
+}
 let saved;
 try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch{saved={};}
 if(local && new URLSearchParams(location.search).get('restart')==='1'){saved={};localStorage.removeItem(storageKey);history.replaceState({},'',location.pathname);}
@@ -109,7 +115,10 @@ function typeText(node,text,done,speaker,options){
  typeTimer=setInterval(()=>{i+=2;node.textContent=text.slice(0,i);if(i>=text.length)finish();},28);
 }
 const dialog=document.getElementById('storyDialog');
-function save(){localStorage.setItem(storageKey,JSON.stringify(state));}
+function save(){
+  if (signsSync) signsSync.save(state);
+  else localStorage.setItem(storageKey,JSON.stringify(state));
+}
 function button(text,fn,className='',immediate=false){const b=document.createElement('button');b.textContent=text;b.className='btn '+(className==='primary'?'btn-primary':className||'btn-secondary');if(immediate){b.addEventListener('click',fn);return b;}return window.MokshaLessons.bindNavigation(b,fn);}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
 function startStory(kind) {

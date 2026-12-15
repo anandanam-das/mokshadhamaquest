@@ -1,0 +1,80 @@
+'use strict';
+
+const signs = 'aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn aquarius pisces'.split(' ');
+const stages = new Set([
+  'shiva', 'map', 'kailash', 'shiva-depths', 'coast', 'shiva-indra', 'indra',
+  'mangala', 'shukra', 'budha', 'guru', 'shani', ...signs,
+  ...signs.slice(1).map(sign => 'indra-' + sign),
+]);
+const milestones = [
+  'bhriguFinished', 'varunaFinished', 'indraJoined',
+  ...signs.slice(1).map(sign => sign + 'Unlocked'),
+  ...signs.map(sign => sign + 'Restored'),
+];
+const lessons = [
+  ['kailash', 'bhriguFinished', 12], ['varuna', 'varunaFinished', 5],
+  ...signs.map(sign => [sign, sign + 'Restored', 7]),
+];
+
+function normalize(value) {
+  const data = {};
+  for (const key of milestones) if (value[key] === true) data[key] = true;
+  for (const [name, done, limit] of lessons) {
+    const key = name + 'LessonStep';
+    if (!data[done] && Number.isInteger(value[key]) && value[key] > 0 && value[key] <= limit) {
+      data[key] = value[key];
+    }
+  }
+  return data;
+}
+
+// Only a current client can move the resume point. Older devices can
+// still contribute newly completed work, never undo a later milestone.
+function merge(current, incoming, revision) {
+  const previous = normalize(current);
+  const next = normalize(incoming);
+  const merged = { ...previous, ...next };
+  for (const [name, done] of lessons) {
+    const key = name + 'LessonStep';
+    if (merged[done]) delete merged[key];
+    else if (previous[key]) merged[key] = Math.max(previous[key], next[key] || 0);
+  }
+  const covers = data => Object.keys(merged).every(k => merged[k] === data[k]);
+  const version = current.revision || 0;
+  const stage = stages.has(incoming.stage) && covers(next) &&
+    (!current.stage || !covers(previous) || revision === version)
+    ? incoming.stage : current.stage || 'shiva';
+  if (stage === current.stage && covers(previous)) return current;
+  return { ...merged, stage, revision: version + 1 };
+}
+
+async function saveSigns(pool, req, res) {
+  const { telegramId, progress, revision } = req.body || {};
+  if (String(telegramId) !== req.telegramId) return res.sendStatus(403);
+  if (!progress || typeof progress !== 'object' || Array.isArray(progress)) return res.sendStatus(400);
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows } = await client.query(
+      'SELECT signs_progress FROM users WHERE telegram_id = $1 FOR UPDATE', [req.telegramId]);
+    if (!rows.length) {
+      await client.query('ROLLBACK');
+      return res.sendStatus(404);
+    }
+    const current = rows[0].signs_progress;
+    const result = merge(current, progress, revision);
+    if (result !== current) {
+      await client.query('UPDATE users SET signs_progress = $2, updated_at = NOW() WHERE telegram_id = $1',
+        [req.telegramId, result]);
+    }
+    await client.query('COMMIT');
+    res.json(result);
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+module.exports = { merge, saveSigns };
