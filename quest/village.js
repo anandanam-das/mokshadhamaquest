@@ -314,12 +314,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   patronSpeechBubble.addEventListener('click', hidePatronSpeech);
 
+  const companionKey = USER_STATE_KEY + ':collapsed:' + state.telegramId;
+  if (localStorage.getItem(companionKey) === 'yes') hidePatronWidget();
   patronHideBtn.addEventListener('click', () => {
+    localStorage.setItem(companionKey, 'yes');
     hidePatronSpeech();
     hidePatronWidget();
   });
 
-  patronReopenBtn.addEventListener('click', showPatronWidget);
+  patronReopenBtn.addEventListener('click', () => {
+    localStorage.removeItem(companionKey);
+    showPatronWidget();
+  });
 
   const patronId = state.character.patronPlanet;
 

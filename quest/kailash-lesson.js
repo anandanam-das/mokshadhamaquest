@@ -574,7 +574,7 @@
       return panel;
     };
 
-    const render = function (root, { onTasks, onFinish, onProgress, startAt, practice, returnToList }) {
+    const render = function (root, { onTasks, onFinish, onProgress, onSuccess, startAt, practice, returnToList }) {
       let index = validProgress(startAt);
       async function returnToTasks() {
         await onTasks();
@@ -623,10 +623,7 @@
               onFinish();
               return;
             }
-            if (!practice) {
-              index++;
-              onProgress(index);
-            }
+            if (!practice) index++;
             if (returnToList) return returnToTasks();
             else render();
           }, true);
@@ -655,6 +652,9 @@
               board.inert = true;
               next.hidden = false;
               next.focus({ preventScroll: true });
+              // Save before the student opens the cabinet or leaves the result screen.
+              if (!practice) onProgress(index + 1);
+              onSuccess?.(index);
             },
           };
           if (stage.play) stage.play(ui);

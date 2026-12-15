@@ -57,17 +57,55 @@ function signsProgress(telegramId) {
   try {
     progress = JSON.parse(localStorage.getItem(window.MOKSHA_SIGNS_WORLD.storageKey + ':' + telegramId));
   } catch { /* Invalid local data should not block the cabinet. */ }
-  const rooms = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
-  const restored = rooms.filter(key => progress?.[key + 'Restored'] === true).length;
-  const teachers = Number(progress?.bhriguFinished === true) + Number(progress?.varunaFinished === true);
-  return { restored, teachers, percent: Math.round(100 * (restored + teachers) / (rooms.length + 2)) };
+  const rooms = {
+    aries: 'Овен', taurus: 'Телец', gemini: 'Близнецы', cancer: 'Рак',
+    leo: 'Лев', virgo: 'Дева', libra: 'Весы', scorpio: 'Скорпион',
+    sagittarius: 'Стрелец', capricorn: 'Козерог', aquarius: 'Водолей', pisces: 'Рыбы',
+  };
+  const lessons = [
+    ['kailash', 'Кайлас · Бхригу Муни', 12, 'bhriguFinished'],
+    ['varuna', 'Побережье · Варуна', 5, 'varunaFinished'],
+    ...Object.entries(rooms).map(([key, name]) => [key, name, 7, key + 'Restored']),
+  ].map(([key, name, total, flag]) => {
+    const step = progress?.[key + 'LessonStep'];
+    const complete = progress?.[flag] === true;
+    const count = complete ? total : Number.isInteger(step) ? Math.max(0, Math.min(total, step)) : 0;
+    return { name, count, total, complete };
+  });
+  const restored = lessons.slice(2).filter(item => item.complete).length;
+  const teachers = lessons.slice(0, 2).filter(item => item.complete).length;
+  const done = lessons.reduce((sum, item) => sum + item.count, 0);
+  const total = lessons.reduce((sum, item) => sum + item.total, 0);
+  return { lessons, restored, teachers, done, total, percent: Math.round(100 * done / total) };
+}
+
+function renderSignsProgress(signs) {
+  document.getElementById('progressPanelTitle').textContent = 'Раси-таттва';
+  document.querySelector('.cabinet-progress-subtitle').textContent = 'Природа знаков зодиака';
+  document.getElementById('progressText').textContent =
+    'Пройдено уроков: ' + (signs.teachers + signs.restored) + ' из ' + signs.lessons.length +
+    ' · заданий: ' + signs.done + ' из ' + signs.total + ' (' + signs.percent + '%)';
+  document.getElementById('progressFill').style.width = signs.percent + '%';
+  const list = document.getElementById('planetList');
+  list.replaceChildren();
+  for (const lesson of signs.lessons) {
+    const item = document.createElement('li');
+    item.className = 'cabinet-planet-item' + (lesson.complete ? ' is-done' : '');
+    const name = document.createElement('span');
+    name.textContent = lesson.name;
+    const mark = document.createElement('span');
+    mark.className = 'cabinet-planet-mark';
+    mark.textContent = lesson.complete ? '✓' : lesson.count + '/' + lesson.total;
+    item.append(name, mark);
+    list.append(item);
+  }
 }
 
 function renderTattvaPath(percent, courseComplete) {
   const state = getUserState();
   const container = document.getElementById('tattvaPath');
   container.innerHTML = TATTVA_BLOCKS.map((block) => {
-    if (block.id === 'rashi' && state.hasSignsAccess) {
+    if (block.id === 'rashi' && (state.hasSignsAccess || state.activeBlock === 'signs')) {
       const signs = signsProgress(state.telegramId);
       return `
         <div class="tattva-block is-active">
@@ -119,7 +157,9 @@ function renderTattvaPath(percent, courseComplete) {
 function renderProgress(state) {
   const progressText = document.getElementById('progressText');
   const progressFill = document.getElementById('progressFill');
-  const planetList = document.getElementById('planetList');
+  // Keep the first block totals for the overview and its certificate.
+  const signsActive = state.activeBlock === 'signs';
+  const planetList = signsActive ? document.createDocumentFragment() : document.getElementById('planetList');
 
   const totalTasks =
     CABINET_INTRO_TASK_IDS.length + CABINET_UNLOCK_ORDER.length * CABINET_PLANET_TASK_IDS.length + CABINET_EXAM_ROUND_IDS.length;
@@ -178,7 +218,8 @@ function renderProgress(state) {
   // "Пройдено уроков" застревало на 10 из 11 даже при 100% заданий.
   const doneLessons =
     donePlanets + (introDone === CABINET_INTRO_TASK_IDS.length ? 1 : 0) + (examComplete ? 1 : 0);
-  progressText.textContent = `Пройдено уроков: ${doneLessons} из ${GRAHA_TATTVA_LESSON_COUNT} · заданий: ${doneTasks} из ${totalTasks} (${percent}%)`;
+  if (signsActive) renderSignsProgress(signsProgress(state.telegramId));
+  else progressText.textContent = `Пройдено уроков: ${doneLessons} из ${GRAHA_TATTVA_LESSON_COUNT} · заданий: ${doneTasks} из ${totalTasks} (${percent}%)`;
 
   return { courseComplete: allPlanetsDone && examComplete, percent };
 }
@@ -377,11 +418,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('planetsCourseLink').hidden = !hasPlanetsAccess;
       document.getElementById('signsCourseLink').hidden = !hasSignsAccess;
       status.textContent = access.unavailableBlocks?.length ? 'Участие в одном из чатов сейчас не удалось проверить.' : '';
-      if (!hasPlanetsAccess && !Object.keys(state.taskProgress || {}).length) {
-        document.querySelector('.cabinet-progress-panel').hidden = true;
-        document.querySelector('.cabinet-character-panel').style.gridColumn = '1 / -1';
-        document.getElementById('certificatePanel').hidden = true;
-      }
     } catch (error) {
       if (error.status === 401) location.replace('login.html');
       status.textContent = 'Не удалось проверить доступ. Обнови страницу.';
@@ -396,10 +432,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById(currentBlock === 'signs' ? 'signsCourseLink' : 'planetsCourseLink')
     .setAttribute('aria-current', 'true');
 
+  document.getElementById('certificatePanel').hidden = currentBlock === 'signs';
   const greeting = document.getElementById('cabinetGreeting');
   const { courseComplete, percent } = renderProgress(state);
   renderTattvaPath(percent, courseComplete);
   renderCurrentCharacter(state);
+  document.querySelector('.cabinet-layout').hidden = false;
   renderCertificatePanel(courseComplete);
 
   fetchQuestProfile()

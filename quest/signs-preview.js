@@ -89,15 +89,12 @@ if(local){
   select.addEventListener('change',()=>{location.href='signs-preview.html?sign='+encodeURIComponent(select.value);});
   label.append(select);document.querySelector('.topbar').insertBefore(label,document.getElementById('resetPreview'));
 }
+const companion = window.createIndraCompanion(storageKey, () => state.stage);
 let revealGeneration=0;
 function setView(intro) {
   document.body.classList.toggle('intro-active',intro);
   document.querySelector('.topbar').hidden=intro;
-  const companion=document.getElementById('indraCompanion');
-  companion.hidden=intro || !state.indraJoined;
-  if (!companion.hidden && !companion.hasAttribute('src')) {
-    companion.src='assets/signs/characters/indra-idle.webp';
-  }
+  companion.show(!intro && state.indraJoined);
 }
 let dialogue=null,returnFocus=null,typeTimer=null,finishTyping=null;
 let stopStorySpeech = () => {};
@@ -186,6 +183,7 @@ async function openCourseLesson(sign,renderRoom,startAt=state[sign+'LessonStep']
     if(generation!==revealGeneration||state.stage!==sign)return;
     setView(false);save();
     lesson.render(root,{startAt,practice,returnToList,onTasks:()=>showHallTasks(renderRoom),
+      onSuccess:companion.celebrate,
       onProgress:step=>{state[sign+'LessonStep']=step;save();},
       onFinish:()=>{
         state[sign+'Restored']=true;delete state[sign+'LessonStep'];save();renderRoom();
@@ -489,6 +487,7 @@ function openLocationLesson(id,startAt,practice=false,returnToList=false) {
   onTasks:()=>{
    renderLocation(id,{tasksOpen:true});
   },
+  onSuccess:companion.celebrate,
   onProgress:step=>{state[lesson.progress]=step;save();},
   onFinish:()=>{
    state[lesson.completed]=true;
@@ -665,6 +664,7 @@ function openAriesLesson(startAt, practice = false, returnToList = false) {
     practice,
     returnToList,
     onTasks:()=>showHallTasks(renderAriesHall),
+    onSuccess:companion.celebrate,
     onProgress:step=>{state.ariesLessonStep=step;save();},
     onFinish:()=>{
       state.ariesRestored=true;
@@ -772,6 +772,7 @@ function openTaurusLesson(startAt, practice = false, returnToList = false) {
   window.taurusLesson.render(root,{
     startAt,practice,returnToList,
     onTasks:()=>showHallTasks(renderTaurusKitchen),
+    onSuccess:companion.celebrate,
     onProgress:step=>{state.taurusLessonStep=step;save();},
     onFinish:()=>{
       state.taurusRestored=true;
@@ -880,6 +881,7 @@ function openGeminiLesson(startAt, practice = false, returnToList = false) {
   window.geminiLesson.render(root,{
     startAt,practice,returnToList,
     onTasks:()=>showHallTasks(renderGeminiHall),
+    onSuccess:companion.celebrate,
     onProgress:step=>{state.geminiLessonStep=step;save();},
     onFinish:()=>{
       state.geminiRestored=true;
