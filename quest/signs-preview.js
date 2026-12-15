@@ -178,20 +178,20 @@ function mountCourseTasks(sign,renderRoom,card){
     if(state.stage!==sign||!card.isConnected)return;
     notice.remove();
     root.append(lesson.createTaskList({progress:state[sign+'LessonStep'],completed:state[sign+'Restored'],preview:local,
-      onSelect:(startAt,practice=false,returnToList=false)=>openCourseLesson(sign,renderRoom,startAt,practice,returnToList),open:true}));
+      onSelect:(startAt,progressFrom=0)=>openCourseLesson(sign,renderRoom,startAt,progressFrom),open:true}));
   }).catch(()=>{
     if(!card.isConnected)return;
     notice.textContent='Не удалось загрузить задания. Проверь соединение и попробуй ещё раз.';
     notice.append(button('Повторить',()=>{notice.remove();mountCourseTasks(sign,renderRoom,card);}));
   });
 }
-async function openCourseLesson(sign,renderRoom,startAt=state[sign+'LessonStep']||0,practice=false,returnToList=false){
+async function openCourseLesson(sign,renderRoom,startAt=state[sign+'LessonStep']||0,progressFrom=0){
   stopTyping();const generation=++revealGeneration;
   try{
     const lesson=await window.MokshaSignLessons.load(sign);
     if(generation!==revealGeneration||state.stage!==sign)return;
     setView(false);save();
-    lesson.render(root,{startAt,practice,returnToList,onTasks:()=>showHallTasks(renderRoom),
+    lesson.render(root,{startAt,progressFrom,onTasks:()=>showHallTasks(renderRoom),
       onSuccess:companion.celebrate,
       onProgress:step=>{state[sign+'LessonStep']=step;save();},
       onFinish:()=>{
@@ -484,7 +484,7 @@ function showLocationTaskList(list) {
  list.querySelector('summary').focus({preventScroll:true});
  list.scrollIntoView({block:'start',behavior:motionBehavior()});
 }
-function openLocationLesson(id,startAt,practice=false,returnToList=false) {
+function openLocationLesson(id,startAt,progressFrom=0) {
  const lesson=locationLessons[id];
  stopTyping();
  ++revealGeneration;
@@ -492,7 +492,7 @@ function openLocationLesson(id,startAt,practice=false,returnToList=false) {
  state.stage=id;
  save();
  lesson.game.render(root,{
-  startAt, practice, returnToList,
+  startAt, progressFrom,
   onTasks:()=>{
    renderLocation(id,{tasksOpen:true});
   },
@@ -645,7 +645,7 @@ function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
       el('p','eyebrow','Испытания Овна'),
       el('h2','','Семь планет в Зале сражений'),
       el('p','','Разбери семь живых примеров того, как Овен действует прямо и даёт энергии выход.'),
-      button('Начать с текущего задания',()=>openAriesLesson(state.ariesLessonStep || 0, false, false),'primary')
+      button('Начать с текущего задания',()=>openAriesLesson(state.ariesLessonStep || 0),'primary')
     );
   }
   root.append(header);
@@ -661,7 +661,7 @@ function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
     root.append(taskList);
   }
 }
-function openAriesLesson(startAt, practice = false, returnToList = false) {
+function openAriesLesson(startAt, progressFrom = 0) {
   if(!window.ariesLesson)return;
   stopTyping();
   ++revealGeneration;
@@ -670,8 +670,7 @@ function openAriesLesson(startAt, practice = false, returnToList = false) {
   save();
   window.ariesLesson.render(root,{
     startAt,
-    practice,
-    returnToList,
+    progressFrom,
     onTasks:()=>showHallTasks(renderAriesHall),
     onSuccess:companion.celebrate,
     onProgress:step=>{state.ariesLessonStep=step;save();},
@@ -771,7 +770,7 @@ function renderTaurusKitchen({tasksOpen = true, justRestored = false} = {}) {
     }));
   }
 }
-function openTaurusLesson(startAt, practice = false, returnToList = false) {
+function openTaurusLesson(startAt, progressFrom = 0) {
   if(!window.taurusLesson)return;
   stopTyping();
   ++revealGeneration;
@@ -779,7 +778,7 @@ function openTaurusLesson(startAt, practice = false, returnToList = false) {
   state.stage='taurus';
   save();
   window.taurusLesson.render(root,{
-    startAt,practice,returnToList,
+    startAt,progressFrom,
     onTasks:()=>showHallTasks(renderTaurusKitchen),
     onSuccess:companion.celebrate,
     onProgress:step=>{state.taurusLessonStep=step;save();},
@@ -880,7 +879,7 @@ function renderGeminiHall({tasksOpen = true, justRestored = false} = {}) {
     }));
   }
 }
-function openGeminiLesson(startAt, practice = false, returnToList = false) {
+function openGeminiLesson(startAt, progressFrom = 0) {
   if(!window.geminiLesson)return;
   stopTyping();
   ++revealGeneration;
@@ -888,7 +887,7 @@ function openGeminiLesson(startAt, practice = false, returnToList = false) {
   state.stage='gemini';
   save();
   window.geminiLesson.render(root,{
-    startAt,practice,returnToList,
+    startAt,progressFrom,
     onTasks:()=>showHallTasks(renderGeminiHall),
     onSuccess:companion.celebrate,
     onProgress:step=>{state.geminiLessonStep=step;save();},

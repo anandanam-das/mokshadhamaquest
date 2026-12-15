@@ -597,7 +597,9 @@
         const done = index < available;
         const next = index === available;
         const status = done ? 'Пройдено' : next ? 'Текущее' : preview ? 'Пробное' : 'Закрыто';
-        const entry = navigationButton('', () => onSelect(index, !next, true), next);
+        // Replays count again only once the learner reaches the current task.
+        const progressFrom = completed || index > available ? Infinity : available;
+        const entry = navigationButton('', () => onSelect(index, progressFrom), next);
         entry.disabled = !done && !next && !preview;
         entry.append(element('strong', '', (index + 1) + '. ' + step.title), element('span', 'lesson-task-status', status));
         item.append(entry);
@@ -605,15 +607,15 @@
       });
       if (available < steps.length) {
         const label = available === 0 ? 'Пройти урок по порядку' : 'Продолжить урок по порядку';
-        content.append(navigationButton(label, () => onSelect(available, false), true));
+        content.append(navigationButton(label, () => onSelect(available, available), true));
       }
-      if (available === steps.length && !completed) content.append(navigationButton('Завершить урок', () => onSelect(available, false), true));
+      if (available === steps.length && !completed) content.append(navigationButton('Завершить урок', () => onSelect(available, available), true));
       content.append(list);
       panel.append(content);
       return panel;
     };
 
-    const render = function (root, { onTasks, onFinish, onProgress, onSuccess, startAt, practice, returnToList }) {
+    const render = function (root, { onTasks, onFinish, onProgress, onSuccess, startAt, progressFrom = 0 }) {
       let index = validProgress(startAt);
       async function returnToTasks() {
         await onTasks();
@@ -655,16 +657,13 @@
           if (notice) heading.setAttribute('aria-describedby', 'lesson-reset-notice');
           resetNotice.id = 'lesson-reset-notice';
           card.append(resetNotice);
-          const canFinish = index === steps.length - 1 && !practice;
-          const nextLabel = canFinish ? 'Завершить урок' : returnToList ? 'К заданиям' : 'Далее';
+          const last = index === steps.length - 1;
+          const replayOnly = progressFrom === Infinity;
+          const nextLabel = !last ? 'Далее' : replayOnly ? 'К заданиям' : 'Завершить урок';
           const next = navigationButton(nextLabel, () => {
-            if (canFinish) {
-              onFinish();
-              return;
-            }
-            if (!practice) index++;
-            if (returnToList) return returnToTasks();
-            else render();
+            if (last) return replayOnly ? returnToTasks() : onFinish();
+            index++;
+            render();
           }, true);
           next.hidden = true;
           card.append(board, status, next);
@@ -693,7 +692,7 @@
               next.hidden = false;
               next.focus({ preventScroll: true });
               // Save before the student opens the cabinet or leaves the result screen.
-              if (!practice) onProgress(index + 1);
+              if (index >= progressFrom) onProgress(index + 1);
               onSuccess?.(index);
             },
           };
