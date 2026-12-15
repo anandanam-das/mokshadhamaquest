@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=cabinet-blocks1" />
     <link rel="stylesheet" href="planet-motion.css?v=1" />
   </head>
   <body>
@@ -35,8 +35,10 @@
         <div class="panel" id="courseAccessPanel" hidden>
           <h3>Доступные блоки</h3>
           <p id="courseAccessStatus" role="status"></p>
-          <a class="btn btn-secondary" id="planetsCourseLink" href="checking.html?block=planets" hidden>Граха-таттва · Планеты</a>
-          <a class="btn btn-secondary" id="signsCourseLink" href="checking.html?block=signs" hidden>Раси-таттва · Знаки зодиака</a>
+          <div class="cabinet-course-links">
+            <a class="btn btn-secondary" id="planetsCourseLink" href="checking.html?block=planets" hidden>Граха-таттва · Планеты</a>
+            <a class="btn btn-secondary" id="signsCourseLink" href="checking.html?block=signs" hidden>Раси-таттва · Знаки зодиака</a>
+          </div>
         </div>
 
         <div class="panel tattva-path-panel">
