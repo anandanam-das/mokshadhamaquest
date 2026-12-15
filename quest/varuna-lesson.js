@@ -23,7 +23,7 @@
             }
             [...ui.board.children].forEach(node => { node.inert = true; });
             ui.note(message);
-            const next = button('Следующий раунд', () => { round++; ui.note(''); show(); }, true);
+            const next = window.MokshaLessons.navigationButton('Следующий раунд', () => { round++; ui.note(''); show(); }, true);
             ui.board.append(next);
             next.focus({ preventScroll: true });
           },

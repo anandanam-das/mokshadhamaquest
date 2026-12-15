@@ -781,17 +781,22 @@ body.intro-active #previewRoot{min-height:100dvh}
 .lesson-board:focus { outline: none; }
 #previewRoot .btn:is(.btn-primary,.btn-secondary):enabled,
 #storyNext:enabled {
-  transition: transform 150ms ease-out, box-shadow 150ms ease-out, filter 150ms ease-out;
+  touch-action: manipulation;
+  transition: transform 190ms cubic-bezier(.2,.8,.3,1.35), box-shadow 180ms ease-out, filter 180ms ease-out;
 }
 #previewRoot .btn.btn-secondary:enabled { box-shadow: 0 3px 0 #33562732; }
 #previewRoot .btn:is(.btn-primary,.btn-secondary):enabled:is(:active,.is-pressed),
-#storyNext:enabled:active {
-  transform: translateY(2px) scale(.991);
+#storyNext:enabled:is(:active,.is-pressed) {
+  transform: translateY(3px) scale(.978);
   box-shadow: 0 1px 0 #33562738, inset 0 2px 3px #24462224;
-  filter: brightness(.94);
-  transition-duration: 55ms;
+  filter: brightness(.89);
+  transition-duration: 75ms;
+  transition-timing-function: ease-out;
 }
 @media (prefers-reduced-motion: no-preference) {
+  #previewRoot .lesson-controls .btn.btn-secondary:enabled:not(:active,.is-pressed) {
+    box-shadow: 0 4px 0 #33562755;
+  }
   ::view-transition-old(root) { animation: sign-leave 135ms ease-out both; }
   ::view-transition-new(root) { animation: sign-enter 210ms ease-out both; }
   @keyframes sign-leave { to { opacity: 0; } }

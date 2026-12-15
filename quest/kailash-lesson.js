@@ -30,47 +30,74 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let switching = false;
 
-  // Only navigation changes screens. Answers, media and game controls stay immediate.
+  const touchLayout = matchMedia('(pointer: coarse), (max-width: 850px)');
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  function reveal(node) {
+    if (!node || reducedMotion.matches) return;
+    node.animate([{opacity:0, translate:'0 7px'}, {opacity:1, translate:'0 0'}],
+      {duration:240, easing:'cubic-bezier(.2,.7,.25,1)'});
+  }
+
+  // A tap can be shorter than one paint on a phone. Keep the key down
+  // through the first frames even when the action replaces its contents.
+  document.addEventListener('click', event => {
+    const key = event.target.closest?.('#previewRoot button.btn:enabled, #storyNext');
+    if (!key || !event.isTrusted || reducedMotion.matches) return;
+    if (switching) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    key.classList.add('is-pressed');
+    setTimeout(() => key.classList.remove('is-pressed'), 155);
+  }, true);
+
   function bindNavigation(node, action) {
-    node.addEventListener('click', event => {
+    node.addEventListener('click', async event => {
       if (switching) return;
       const board = node.closest('.lesson-board');
       const root = document.getElementById('previewRoot');
       const previous = root?.firstElementChild;
       const update = async () => {
-        try {
-          await action(event);
-          if (board?.isConnected) {
-            const top = board.getBoundingClientRect().top;
-            if (top < 0 || top > innerHeight * 0.45) {
-              board.scrollIntoView({ block: 'start', behavior: 'instant' });
-            }
-            board.tabIndex = -1;
-            board.focus({preventScroll:true});
-          } else if (previous && !previous.isConnected && root.firstElementChild &&
-                     !root.querySelector('.kailash-tasks:focus-within')) {
-            window.scrollTo({top:0,behavior:'instant'});
+        await action(event);
+        if (board?.isConnected) {
+          const top = board.getBoundingClientRect().top;
+          if (top < 0 || top > innerHeight * 0.45) {
+            board.scrollIntoView({ block: 'start', behavior: 'instant' });
           }
-        } finally {
-          node.classList.remove('is-pressed');
-          switching = false;
+          board.tabIndex = -1;
+          board.focus({preventScroll:true});
+        } else if (previous && !previous.isConnected && root.firstElementChild &&
+                   !root.querySelector('.kailash-tasks:focus-within')) {
+          const page = root.firstElementChild;
+          if (page.getBoundingClientRect().top < 0) {
+            page.scrollIntoView({block:'start', behavior:'instant'});
+          }
         }
       };
       if (!event.isTrusted || reducedMotion.matches) return update();
       switching = true;
-      node.classList.add('is-pressed');
-      // Let the depressed button paint before the outgoing screen is captured.
-      setTimeout(() => {
-        if (!node.isConnected) { switching = false; return; }
-        if (document.startViewTransition) {
-          document.startViewTransition(update);
+      let leaving;
+      try {
+        await wait(130);
+        if (!node.isConnected) return;
+        if (document.startViewTransition && !touchLayout.matches) {
+          await document.startViewTransition(update).finished;
         } else {
-          update().then(() => {
-            const target = board?.isConnected ? board : root;
-            target?.animate([{opacity:.55},{opacity:1}],{duration:170,easing:'ease-out'});
-          });
+          // Fade only the changing content, keeping the companion in place.
+          const target = board?.closest('.lesson-card') || root;
+          leaving = target.animate([{opacity:1}, {opacity:0}],
+            {duration:105, easing:'ease-in', fill:'forwards'});
+          await leaving.finished;
+          await update();
+          leaving.cancel();
+          reveal(target.isConnected ? target : root);
         }
-      }, 80);
+      } finally {
+        leaving?.cancel();
+        switching = false;
+      }
     });
     return node;
   }
@@ -133,7 +160,19 @@
   function choiceButtons(options, select) {
     const group = controls();
     options.forEach((label, i) => {
-      const item = button(label, () => select(i, item));
+      const item = button(label, async event => {
+        if (!event.isTrusted || reducedMotion.matches) return select(i, item);
+        const board = group.closest('.lesson-board');
+        switching = true;
+        try {
+          await wait(125);
+          if (!item.isConnected) return;
+          select(i, item);
+          if (!group.isConnected && board?.isConnected) reveal(board);
+        } finally {
+          switching = false;
+        }
+      });
       item.setAttribute('aria-pressed', 'false');
       group.append(item);
     });
@@ -632,6 +671,7 @@
           function feedback(message) {
             if (message) resetNotice.hidden = true;
             status.textContent = message;
+            if (message) reveal(status);
             status.classList.remove('lesson-correct');
           }
           const ui = {
