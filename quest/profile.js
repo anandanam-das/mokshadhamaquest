@@ -99,6 +99,12 @@ function renderSignsProgress(signs) {
     item.append(name, mark);
     list.append(item);
   }
+  for (const title of ['Уроки Ганеши', 'Экзамен Дурги']) {
+    const item = document.createElement('li');
+    item.className = 'cabinet-planet-item';
+    item.textContent = title;
+    list.append(item);
+  }
 }
 
 function renderTattvaPath(percent, courseComplete) {
