@@ -112,7 +112,7 @@
 .lesson-task-status { flex-shrink: 0; font-size: .75rem; }
 
 .lesson-minute-answer { display: grid; gap: 4px; font-size: .85rem; font-weight: 700; }
-.lesson-minute-answer input { width: 105px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; font: inherit; background: #fff; color: var(--text); }
+.lesson-minute-answer input { width: 105px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; font: inherit; font-size: max(16px, 1rem); background: #fff; color: var(--text); }
 .lesson-board form { align-items: end; }
 .lesson-boundary-result { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .wheel-degree { text-anchor: middle; dominant-baseline: central; fill: #c5e4ee; font-size: 10px; }
