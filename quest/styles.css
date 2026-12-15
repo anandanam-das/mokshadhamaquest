@@ -1,4 +1,7 @@
 ﻿:root {
+  --quest-sky:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 14%),
+    linear-gradient(180deg, #86d4ff 0%, #8fdbba 22%, #6ac4b2 45%, #3795be 72%, #2d7cb0 100%);
   --bg: #c2e7ff;
   --bg-light: #fffdf0;
   --panel: rgba(255, 255, 255, 0.9);
@@ -21,8 +24,7 @@ body {
   color: var(--text);
   background-color: #bce7ff;
   background-image:
-    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 14%),
-    linear-gradient(180deg, #86d4ff 0%, #8fdbba 22%, #6ac4b2 45%, #3795be 72%, #2d7cb0 100%),
+    var(--quest-sky),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 4px, transparent 4px 8px),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 6px);
   background-repeat: no-repeat, no-repeat, repeat, repeat;
@@ -38,6 +40,32 @@ body {
   background-size: 16px 16px;
   pointer-events: none;
   opacity: 0.35;
+}
+
+/* Keep the sky independent of lesson length and the mobile browser toolbar. */
+@media (pointer: coarse), (max-width: 850px) {
+  html {
+    --quest-grid: linear-gradient(#ffffff0d 1px, transparent 1px),
+                  linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+    background-color: #2d7cb0;
+    background-image: var(--quest-grid);
+    background-size: 16px 16px;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background: transparent;
+    min-height: 100dvh;
+  }
+
+  .pixel-overlay {
+    z-index: -1;
+    opacity: 1;
+    min-height: 100vh;
+    min-height: 100lvh;
+    background-image: var(--quest-grid), var(--quest-sky);
+    background-size: 16px 16px, 16px 16px, 100% 100%, 100% 100%;
+  }
 }
 
 a {
