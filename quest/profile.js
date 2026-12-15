@@ -278,6 +278,16 @@ function renderEmailPanel(profile) {
 
 function renderCurrentCharacter(state) {
   const block = document.getElementById('currentCharacterBlock');
+  if (state.activeBlock === 'signs') {
+    block.innerHTML = `
+      <img src="assets/signs/characters/indra-idle.webp" alt="Индра" />
+      <div>
+        <strong>Индра</strong> — Царь Небес<br />
+        <span class="cabinet-progress-text">В «Раси-таттве» тебя всегда сопровождает Индра.</span>
+      </div>
+    `;
+    return;
+  }
   const character = state.character ? getCharacterById(state.character.patronPlanet) : null;
   if (!character) {
     block.innerHTML = '<p>Покровитель ещё не выбран.</p>';
@@ -368,7 +378,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('signsCourseLink').hidden = !hasSignsAccess;
       status.textContent = access.unavailableBlocks?.length ? 'Участие в одном из чатов сейчас не удалось проверить.' : '';
       if (!hasPlanetsAccess && !Object.keys(state.taskProgress || {}).length) {
-        document.querySelector('.cabinet-layout').hidden = true;
+        document.querySelector('.cabinet-progress-panel').hidden = true;
+        document.querySelector('.cabinet-character-panel').style.gridColumn = '1 / -1';
         document.getElementById('certificatePanel').hidden = true;
       }
     } catch (error) {
@@ -416,7 +427,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       greeting.textContent = 'Твой прогресс и покровитель';
     });
 
+  if (currentBlock === 'signs') return;
   const changeBtn = document.getElementById('changeCharacterBtn');
+  changeBtn.hidden = false;
   const grid = document.getElementById('characterGrid');
   const preview = document.getElementById('characterPreview');
 
