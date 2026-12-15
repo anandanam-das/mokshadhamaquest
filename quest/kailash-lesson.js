@@ -286,8 +286,7 @@
 
   function calibrate(ui) {
     let minutes = 0;
-    let precision = false;
-    const prompt = element('p', 'lesson-prompt', 'Поверни внутреннее кольцо по ходу знаков. Совмести начало Весов на нём со светящейся отметкой Читры.');
+    const prompt = element('p', 'lesson-prompt', 'Поверни внутреннее кольцо по ходу знаков. Совмести начало Весов ◆ со звездой Читра ✦. По журналу Бхригу угол должен быть 24°13′. Для точной настройки нажимай −1′ или +1′.');
     const wheel = dial();
     scale(wheel, 155);
     const inner = svg('g', { class: 'wheel-inner' });
@@ -300,55 +299,34 @@
     marker(wheel, 0, 0, 'Лахири', 'wheel-caption');
     const slider = document.createElement('input');
     slider.type = 'range';
-    slider.max = 45;
+    slider.max = 45 * 60;
     slider.step = 1;
     slider.value = 0;
-    slider.setAttribute('aria-label', 'Поворот внутреннего кольца в градусах');
+    slider.setAttribute('aria-label', 'Поворот внутреннего кольца в угловых минутах');
     const reading = element('output', 'lesson-reading', '');
     const feedback = controls();
     const minus = button('−1′', () => update(minutes - 1));
     const plus = button('+1′', () => update(minutes + 1));
-    const minuteSlider = document.createElement('input');
-    minuteSlider.type = 'range';
-    minuteSlider.min = 0;
-    minuteSlider.max = 59;
-    minuteSlider.step = 1;
-    minuteSlider.setAttribute('aria-label', 'Минуты поворота внутреннего кольца');
     const fineControls = element('div', 'lesson-fine-controls', '');
-    const minuteLabel = element('label', '', 'Минуты внутри градуса');
-    minuteLabel.append(minuteSlider);
-    fineControls.append(minuteLabel, minus, plus);
-    fineControls.hidden = true;
+    fineControls.append(minus, reading, plus);
     function formatted(value) {
       return Math.floor(value / 60) + '°' + String(value % 60).padStart(2, '0') + '′';
     }
     function update(value) {
-      minutes = Math.max(0, Math.min(2700, Math.round(value)));
-      slider.value = Math.floor(minutes / 60);
-      minuteSlider.value = minutes % 60;
+      minutes = Math.max(0, Math.min(Number(slider.max), Math.round(value)));
+      slider.value = minutes;
+      slider.setAttribute('aria-valuetext', formatted(minutes));
       inner.setAttribute('transform', 'rotate(' + minutes / 60 + ' 180 180)');
-      reading.value = 'Дуга между нулями · ' + formatted(minutes);
+      reading.value = formatted(minutes);
     }
     const check = button('Проверить настройку', () => {
-      if (!precision) {
-        if (Math.abs(minutes - sampleOffset) > 60) {
-          ui.mistake('Поверни внутренний ромб ◆ к звезде ✦. В первом раунде достаточно точности до градуса.');
-          return;
-        }
-        precision = true;
-        prompt.textContent = 'По журналу Бхригу учебная айанамша Лахири — 24°13′. Доведи прибор до этой отметки кнопками −1′ и +1′.';
-        fineControls.hidden = false;
-        ui.note('Кольца почти совмещены. Теперь нужна точность до минуты.');
-        return;
-      }
       if (minutes !== sampleOffset) {
-        ui.mistake(minutes < sampleOffset ? 'Добавь ещё несколько минут.' : 'Уменьши угол на несколько минут.');
+        ui.mistake(minutes < sampleOffset ? 'Угол пока мал. Поверни кольцо ещё немного по ходу знаков.' : 'Угол слишком велик. Поверни кольцо немного назад.');
         return;
       }
       ui.success('Прибор настроен. Айанамша — угловой разрыв между двумя нулями Овна. Прецессия постепенно меняет этот разрыв.');
     }, true);
-    slider.addEventListener('input', () => update(Number(slider.value) * 60 + minutes % 60));
-    minuteSlider.addEventListener('input', () => update(Math.floor(minutes / 60) * 60 + Number(minuteSlider.value)));
+    slider.addEventListener('input', () => update(Number(slider.value)));
     // Drag the ring directly; the slider and minute buttons offer the same controls.
     let dragStart = null;
     function pointerAngle(event) {
@@ -366,15 +344,14 @@
     wheel.addEventListener('pointermove', event => {
       if (dragStart?.id !== event.pointerId) return;
       const change = (pointerAngle(event) - dragStart.angle + 540) % 360 - 180;
-      const angle = dragStart.minutes / 60 + change;
-      update((precision ? angle : Math.round(angle)) * 60);
+      update(dragStart.minutes + change * 60);
     });
     wheel.addEventListener('lostpointercapture', event => {
       if (dragStart?.id === event.pointerId) dragStart = null;
     });
     feedback.append(check);
     update(0);
-    ui.board.append(prompt, wheel, element('p', 'lesson-reading', 'Внешнее кольцо — тропическое · внутреннее — сидерическое'), slider, fineControls, reading, feedback);
+    ui.board.append(prompt, wheel, element('p', 'lesson-reading', 'Внешнее кольцо — тропическое · внутреннее — сидерическое'), slider, fineControls, feedback);
   }
 
   function placeGuru(ui) {
