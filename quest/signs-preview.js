@@ -59,7 +59,8 @@ if (varunaStepParam !== null && /^\d+$/.test(varunaStepParam)) {
   state.varunaFinished = false;
   state.varunaLessonStep = Number(varunaStepParam);
 }
-if (local && new URLSearchParams(location.search).get('aries') === '1') {
+const previewAries = local && new URLSearchParams(location.search).get('aries') === '1';
+if (previewAries) {
   state.stage = 'aries';
   state.bhriguFinished = true;
   state.varunaFinished = true;
@@ -356,10 +357,10 @@ async function renderMap(reveal=false){
  const layout=el('div','map-only');layout.append(map);root.append(heading,layout);
  for(const [id,pos] of Object.entries(world.layout)){
   const building=planetBuildings[id];
-  const previousRoom=id==='mangala'&&state.taurusUnlocked ? renderMangalaRooms
-    : id==='shukra'&&state.geminiUnlocked ? renderShukraRooms
-    : id==='budha'&&state.cancerUnlocked ? renderBudhaRooms
-    : id==='chandra'&&state.leoUnlocked ? renderCancerBaths
+  const previousRoom=id==='mangala'&&state.ariesRestored ? renderMangalaRooms
+    : id==='shukra'&&state.taurusRestored ? renderShukraRooms
+    : id==='budha'&&state.geminiRestored ? renderBudhaRooms
+    : id==='chandra'&&state.cancerRestored ? renderCancerBaths
     : id==='surya'&&state.leoRestored ? renderLeoHall
     : id==='guru'&&state.sagittariusRestored ? renderGuruRooms
     : id==='shani'&&state.capricornUnlocked ? renderShaniRooms : null;
@@ -371,7 +372,8 @@ async function renderMap(reveal=false){
   addMapLabel(node,img.alt);
   map.append(node);
  }
- const target=state.piscesUnlocked?'pisces':state.aquariusUnlocked?'aquarius':state.capricornUnlocked?'capricorn':state.sagittariusUnlocked?'sagittarius':state.scorpioUnlocked?'scorpio':state.libraUnlocked?'libra':state.virgoUnlocked?'virgo':state.leoUnlocked?'leo':state.cancerUnlocked?'cancer':state.geminiUnlocked?'gemini':state.taurusUnlocked?'taurus':state.indraJoined?'aries':state.bhriguFinished?'coast':'kailash';
+ const target=!state.bhriguFinished ? 'kailash' : !state.varunaFinished ? 'coast'
+   : signOrder.find(sign=>!state[sign+'Restored']);
  const markerClass={pisces:' sagittarius-call',aquarius:' shani-call',capricorn:' shani-call',sagittarius:' sagittarius-call',scorpio:' aries-call',libra:' taurus-call',virgo:' gemini-call',leo:' leo-call',cancer:' cancer-call',gemini:' gemini-call',taurus:' taurus-call',aries:' aries-call',coast:' coast-call',kailash:''};
  const markerLabel={pisces:planetBuildings.guru.name,aquarius:planetBuildings.shani.name,capricorn:planetBuildings.shani.name,sagittarius:planetBuildings.guru.name,scorpio:world.mangalaBuildingName,libra:planetBuildings.shukra.name,virgo:planetBuildings.budha.name,leo:planetBuildings.surya.name,cancer:world.chandraBuildingName,gemini:planetBuildings.budha.name,taurus:planetBuildings.shukra.name,aries:world.mangalaBuildingName,coast:'Побережье',kailash:'Кайлас'};
  for(const id of ['kailash','coast']){
@@ -382,8 +384,14 @@ async function renderMap(reveal=false){
   addMapLabel(revisit,markerLabel[id]);
   map.append(revisit);
  }
- if(state.piscesRestored || (state.aquariusRestored&&!state.piscesUnlocked) || (state.capricornRestored&&!state.aquariusUnlocked) || (state.sagittariusRestored&&!state.capricornUnlocked) || (state.scorpioRestored && !state.sagittariusUnlocked) || (state.libraRestored && !state.scorpioUnlocked) || (state.virgoRestored && !state.libraUnlocked) || (state.leoRestored && !state.virgoUnlocked))return;
+ if(!target)return;
  const marker=button('',()=>{
+  if(target==='coast' && pendingDepths){
+   pendingDepths=false;
+   return startStory('shiva-depths');
+  }
+  if(target==='aries' && !state.indraJoined)return startStory(saved.stage==='indra'?'indra':'shiva-indra');
+  if(signOrder.indexOf(target)>0 && !state[target+'Unlocked'])return continueWithIndra('indra-'+target);
   if(target==='aries'||target==='scorpio')renderMangalaRooms();
   else if(target==='taurus'||target==='libra')renderShukraRooms();
   else if(target==='gemini'||target==='virgo')renderBudhaRooms();
@@ -1301,5 +1309,9 @@ function renderLateHall(id) {
   return mountCourseTasks(id,()=>renderLateHall(id),card);
 }
 
+// Resume the lesson only when the student chooses it on the map.
+const previewRoute=directLocation||previewSign||previewAries||previewTaurus||previewGemini||varunaStepParam!==null;
+let pendingDepths=state.stage==='shiva-depths';
+if(!previewRoute && state.stage!=='shiva')state.stage='map';
 if(directLocation)renderLocation(directLocation,{tasksOpen:true});else render();
 })();
