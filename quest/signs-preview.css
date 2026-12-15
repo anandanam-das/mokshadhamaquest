@@ -394,10 +394,16 @@ body.intro-active #previewRoot{min-height:100dvh}
   }
 }
 
-@media (max-width: 550px) {
-  .location-scene:has(.location-speech:not([hidden])) { min-height: 290px; }
+.location-scene > .location-landscape {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
 
-  .location-scene:has(.location-speech:not([hidden])) .teacher-figure {
+@media (max-width: 550px) {
+  .location-scene:is(.kailash, .coast) { min-height: 290px; }
+
+  .location-scene:is(.kailash, .coast) .teacher-figure {
     left: 69%;
     bottom: 2%;
   }
@@ -413,7 +419,7 @@ body.intro-active #previewRoot{min-height:100dvh}
     line-height: 1.38;
   }
 
-  .coast:has(.location-speech:not([hidden])) .teacher-figure {
+  .location-scene.coast .teacher-figure {
     height: 66%;
     bottom: 1%;
   }
@@ -423,8 +429,8 @@ body.intro-active #previewRoot{min-height:100dvh}
 }
 
 @media (max-width: 350px) {
-  .location-scene:has(.location-speech:not([hidden])) { min-height: 310px; }
-  .coast:has(.location-speech:not([hidden])) { min-height: 340px; }
+  .location-scene.kailash { min-height: 310px; }
+  .location-scene.coast { min-height: 340px; }
 }
 
 .location-heading {
