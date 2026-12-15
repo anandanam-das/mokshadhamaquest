@@ -24,8 +24,12 @@ module.exports = async (req, res) => {
     const token = jwt.sign({ id, first_name, username }, SESSION_SECRET, { expiresIn: '10m' });
     const loginUrl = `${SITE_URL}/api/auth/telegram-callback?token=${encodeURIComponent(token)}`;
 
-    await sendMessage(TELEGRAM_BOT_TOKEN, message.chat.id, 'Нажмите кнопку ниже, чтобы войти на сайт MOKSHA Quest:', {
-      inline_keyboard: [[{ text: 'Открыть сайт', url: loginUrl }]],
+    const appUrl = new URL('/quest/checking.html?from=telegram', SITE_URL).href;
+    await sendMessage(TELEGRAM_BOT_TOKEN, message.chat.id, 'Откройте MOKSHA EDUCATION в Telegram или перейдите на сайт.', {
+      inline_keyboard: [
+        [{ text: 'Открыть обитель в Telegram', web_app: { url: appUrl } }],
+        [{ text: 'Открыть сайт', url: loginUrl }],
+      ],
     });
   }
 

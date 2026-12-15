@@ -1,0 +1,24 @@
+html[data-telegram-mini] {
+  --mini-head: max(env(safe-area-inset-top, 0px), var(--mini-top, 0px));
+  --mini-foot: max(env(safe-area-inset-bottom, 0px), var(--mini-bottom, 0px));
+  scroll-padding-top: var(--mini-head);
+  scroll-padding-bottom: var(--mini-foot);
+  overscroll-behavior-y: none;
+}
+
+html[data-telegram-mini] body {
+  padding: var(--mini-head) max(env(safe-area-inset-right, 0px), var(--mini-right, 0px))
+           var(--mini-foot) max(env(safe-area-inset-left, 0px), var(--mini-left, 0px));
+}
+
+html[data-telegram-mini] :is(.patron-widget, .patron-widget-reopen, #indraWidget, #indraReopen) {
+  bottom: max(12px, var(--mini-foot));
+  right: max(14px, var(--mini-right, 0px));
+}
+
+html[data-telegram-mini] .image-lightbox-close { top: calc(var(--mini-head) + 10px); }
+html[data-telegram-mini] #storyDialog {
+  inset-block: var(--mini-head) var(--mini-foot);
+  max-height: calc(100dvh - var(--mini-head) - var(--mini-foot) - 24px);
+  overflow-y: auto;
+}

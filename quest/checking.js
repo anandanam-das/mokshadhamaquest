@@ -24,6 +24,26 @@ document.addEventListener('DOMContentLoaded', async () => {
   // в state.js) доступ считается всегда выданным, без обращения к
   // серверу. На проде этот блок не выполняется, реальная проверка не
   // меняется.
+  if (params.get('from') === 'telegram') {
+    try {
+      const app = await window.mokshaMiniReady;
+      if (!app?.initData) throw Error('missing_launch');
+      const result = await fetch('/api/auth/telegram-callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData: app.initData }),
+      });
+      if (!result.ok) throw Error('login_failed');
+      sessionStorage.removeItem(QUEST_TOKEN_KEY);
+      params.delete('from');
+      history.replaceState({}, '', location.pathname + (params.size ? '?' + params : ''));
+    } catch {
+      checkingView.querySelector('.checking-text').textContent =
+        'Не удалось открыть обитель. Вернись в чат с ботом и снова нажми «Открыть обитель в Telegram» или выбери «Открыть сайт».';
+      checkingView.querySelector('.checking-spinner').hidden = true;
+      return;
+    }
+  }
   let access;
   if (isLocalDevHost()) {
     access = {
