@@ -71,7 +71,7 @@
           answered=true;group.inert=true;
           if(index+1<card.questions.length){
             ui.note(q.explanation?'Верно! '+q.explanation:'Верно!');
-            const next=window.MokshaLessons.navigationButton('Следующий вопрос',()=>question(index+1),true);ui.board.append(next);next.focus({preventScroll:true});
+            const next=window.MokshaLessons.navigationButton('Следующий вопрос',()=>question(index+1),true);ui.board.append(next);ui.focusNext(next);
           }else ui.success(readableFeedback(card)||'Все вопросы задания пройдены.');
         });
         group.classList.add('lesson-answer-list');ui.board.append(group,window.MokshaLessons.navigationButton('← Вернуться к материалу',material));

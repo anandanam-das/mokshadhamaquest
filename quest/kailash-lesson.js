@@ -644,7 +644,34 @@
           }, true);
           next.hidden = true;
           card.append(board, status, next);
+          function focusNext(control) {
+            control.focus({ preventScroll: true });
+            requestAnimationFrame(() => {
+              if (!control.isConnected || control.hidden) return;
+              const viewport = window.visualViewport;
+              const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
+              // Intermediate rounds place the button above the explanation.
+              const buttonRect = control.getBoundingClientRect();
+              const end = Math.max(buttonRect.bottom,
+                status.getBoundingClientRect().bottom);
+              let limit = bottom - 24;
+              if (touchLayout.matches) {
+                const guide = document.querySelector('#indraWidget:not([hidden])');
+                const bubble = guide?.querySelector('#indraSpeech:not([hidden])');
+                const obstacle = bubble || guide || document.querySelector('#indraReopen:not([hidden])');
+                if (obstacle) limit = Math.min(limit, obstacle.getBoundingClientRect().top - 24);
+              }
+              // Keep the action visible even if a long explanation follows it.
+              const distance = Math.ceil(Math.min(end - limit, buttonRect.top - (viewport?.offsetTop || 0) - 24));
+              if (distance <= 0) return;
+              // Leave room below the final card for the floating companion.
+              const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+              if (distance > remaining) page.style.paddingBottom = Math.ceil(distance - remaining) + 'px';
+              window.scrollBy({ top: distance, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+            });
+          }
           function feedback(message) {
+            page.style.paddingBottom = '';
             if (message) resetNotice.hidden = true;
             status.textContent = message;
             if (message) reveal(status);
@@ -653,6 +680,7 @@
           const ui = {
             board,
             note: feedback,
+            focusNext,
             mistake(message) {
               mistakes++;
               if (mistakes === maxMistakes) {
@@ -667,7 +695,7 @@
               status.classList.add('lesson-correct');
               board.inert = true;
               next.hidden = false;
-              next.focus({ preventScroll: true });
+              focusNext(next);
               // Save before the student opens the cabinet or leaves the result screen.
               if (index >= progressFrom) onProgress(index + 1);
               onSuccess?.(index);

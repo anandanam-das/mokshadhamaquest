@@ -25,7 +25,7 @@
             ui.note(message);
             const next = window.MokshaLessons.navigationButton('Следующий раунд', () => { round++; ui.note(''); show(); }, true);
             ui.board.append(next);
-            next.focus({ preventScroll: true });
+            ui.focusNext(next);
           },
         });
       }

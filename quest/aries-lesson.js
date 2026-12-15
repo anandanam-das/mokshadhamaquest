@@ -497,7 +497,7 @@
                 ui.note(q.explanation ? 'Верно! '+q.explanation : 'Верно!');
                 const nextBtn = window.MokshaLessons.navigationButton('Следующий вопрос', () => renderQuestion(qi + 1), true);
                 ui.board.append(nextBtn);
-                nextBtn.focus({ preventScroll: true });
+                ui.focusNext(nextBtn);
               } else {
                 const breakdown = card.breakdown.join('\n\n');
                 ui.success(breakdown);

@@ -672,7 +672,7 @@
           if(index<card.questions.length-1){
             ui.note(question.explanation ? 'Верно! '+question.explanation : 'Верно!');
             const next=window.MokshaLessons.navigationButton('Следующий вопрос',()=>showQuestion(index+1),true);
-            ui.board.append(next); next.focus({preventScroll:true});
+            ui.board.append(next); ui.focusNext(next);
           } else {
             ui.success(card.breakdown.join('\n\n'));
           }
