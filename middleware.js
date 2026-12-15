@@ -60,23 +60,22 @@ export default async function middleware(request) {
     return redirectNoStore(checking);
   }
 
-  if (block === 'planets') {
-    try {
-      const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID } = process.env;
-      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHANNEL_ID) throw new Error('Telegram is not configured');
-      // The signed grant identifies the block, but chat membership can change before it expires.
-      const member = await getChatMemberStatus(TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID, session.id);
-      if (!isActiveMember(member)) return redirectNoStore(checking);
-    } catch {
-      return new Response('Не удалось проверить участие в Telegram-чате. Обнови страницу через несколько секунд.', {
-        status: 503,
-        headers: {
-          'Content-Type': 'text/plain; charset=utf-8',
-          'Cache-Control': 'private, no-store, must-revalidate',
-          'Retry-After': '5',
-        },
-      });
-    }
+  try {
+    const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID, TELEGRAM_SIGNS_CHANNEL_ID } = process.env;
+    const chatId = block === 'signs' ? TELEGRAM_SIGNS_CHANNEL_ID : TELEGRAM_CHANNEL_ID;
+    if (!TELEGRAM_BOT_TOKEN || !chatId) throw new Error('Telegram is not configured');
+    // The signed grant identifies the block, but chat membership can change before it expires.
+    const member = await getChatMemberStatus(TELEGRAM_BOT_TOKEN, chatId, session.id);
+    if (!isActiveMember(member)) return redirectNoStore(checking);
+  } catch {
+    return new Response('Не удалось проверить участие в Telegram-чате. Обнови страницу через несколько секунд.', {
+      status: 503,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'private, no-store, must-revalidate',
+        'Retry-After': '5',
+      },
+    });
   }
 }
 

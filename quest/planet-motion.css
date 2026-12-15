@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: planet-leave 135ms ease-out both; }
+  ::view-transition-new(root) { animation: planet-enter 210ms ease-out both; }
+  @keyframes planet-leave { to { opacity: 0; } }
+  @keyframes planet-enter { from { opacity: 0; } }
+
+  :is(.btn, .engine-rewatch-btn, .task-item:not(.locked)):not(:disabled) {
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out, filter 150ms ease-out;
+  }
+  :is(.btn, .engine-rewatch-btn, .task-item:not(.locked)):not(:disabled):is(:active, .is-pressed) {
+    transform: translateY(2px) scale(.991);
+    box-shadow: 0 1px 0 #33562738, inset 0 2px 3px #24462224;
+    filter: brightness(.94);
+    transition-duration: 55ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover { transition: none; transform: none; }
+}
+.task-content-panel, .course-detail-panel { scroll-margin-top: 18px; }

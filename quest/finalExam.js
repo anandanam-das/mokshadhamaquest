@@ -370,7 +370,7 @@ function renderFinalExam(stage, kind, onDone) {
       feedback.textContent='Верно. '+explanation;
       button.remove();
       const n=el('button',index===rounds.length-1?'Завершить испытание':'Следующий раунд','btn btn-primary');n.type='button';
-      n.onclick=next;stage.append(n);
+      window.bindPlanetNavigation(n, next);stage.append(n);
     };
     stage.append(feedback,button);
   }

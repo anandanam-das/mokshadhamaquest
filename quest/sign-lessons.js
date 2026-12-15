@@ -3,6 +3,10 @@
   const {create,element,button,choiceButtons,choose}=window.MokshaLessons;
   const pending=new Map();
   const labels='АБВГДЕ';
+  function questionLabel(card, index){
+    const topic=card.title.split('·')[0].trim().replace('в Льве','во Льве');
+    return topic+' · Вопрос '+(index+1)+' из '+card.questions.length;
+  }
   function shuffledChoices(question,onChoose){
     const choices=question.options.map((text,index)=>({text:text.replace(/^[АБВГДABC][.)]\s*/,''),index}));
     for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
@@ -39,7 +43,7 @@
         card.media.filter(m=>m.type==='image').forEach(m=>appendMedia(portraits,m));
         if(portraits.childElementCount)ui.board.append(portraits);
         (card.intro||[]).forEach(p=>ui.board.append(element('p','lesson-prompt',p)));
-        ui.board.append(element('p','lesson-record',card.instruction));
+        ui.board.append(observation(card));
         card.media.filter(m=>m.type!=='image').forEach(m=>appendMedia(ui.board,m));
         const reading=element('section','aries-reading course-reading','');
         (card.reading||[]).forEach(block=>{
@@ -52,32 +56,32 @@
           const tag=block.type==='h3'?'h3':['quote','verse'].includes(block.type)?'blockquote':'p';
           reading.append(element(tag,block.type==='verse'?'course-verse':block.type==='quote'?'course-quote':'',block.text));
         });
-        if(reading.childElementCount)ui.board.append(reading);
-        ui.board.append(button('Перейти к тесту',()=>question(0),true));
+        if(reading.childElementCount)ui.board.append(materialBlock(card,reading));
+        ui.board.append(interpretation(card),window.MokshaLessons.navigationButton('Перейти к тесту',()=>question(0),true));
       }
       function question(index){
         ui.board.replaceChildren();ui.note('');
         const q=card.questions[index];
-        ui.board.append(element('p','lesson-kicker',`Вопрос ${index+1} из ${card.questions.length}`),element('p','lesson-prompt',q.prompt));
+        ui.board.append(element('p','lesson-kicker',questionLabel(card,index)),element('p','lesson-prompt',q.prompt));
         let answered=false;
         const group=shuffledChoices(q,(sourceIndex,item)=>{
           if(answered)return;
           choose(group,item);
-          if(sourceIndex!==q.answer){ui.mistake('Неверно. Вернись к материалу или попробуй другой вариант.');return;}
+          if(sourceIndex!==q.answer){ui.mistake(q.hint ? 'Неверно. '+q.hint : 'Неверно. Вернись к материалу или попробуй другой вариант.');return;}
           answered=true;group.inert=true;
           if(index+1<card.questions.length){
             ui.note(q.explanation?'Верно! '+q.explanation:'Верно!');
-            const next=button('Следующий вопрос',()=>question(index+1),true);ui.board.append(next);next.focus({preventScroll:true});
+            const next=window.MokshaLessons.navigationButton('Следующий вопрос',()=>question(index+1),true);ui.board.append(next);next.focus({preventScroll:true});
           }else ui.success(readableFeedback(card)||'Все вопросы задания пройдены.');
         });
-        group.classList.add('lesson-answer-list');ui.board.append(group,button('← Вернуться к материалу',material));
+        group.classList.add('lesson-answer-list');ui.board.append(group,window.MokshaLessons.navigationButton('← Вернуться к материалу',material));
       }
       material();
     }};
   }
   async function load(sign){
     if(!pending.has(sign))pending.set(sign,(async()=>{
-      const response=await fetch('lessons/'+encodeURIComponent(sign)+'.json?v=22');
+      const response=await fetch('lessons/'+encodeURIComponent(sign)+'.json?v=28');
       if(!response.ok)throw new Error('Не удалось загрузить задания');
       const data=await response.json();
       if(!data.cards?.length||data.cards.some(c=>!c?.questions?.length))throw new Error('Материалы урока ещё готовятся');
@@ -86,5 +90,22 @@
     })().catch(error=>{pending.delete(sign);throw error;}));
     return pending.get(sign);
   }
-  window.MokshaSignLessons={load,shuffledChoices};
+
+  function observation(card){
+    const box=element('section','lesson-record sign-observation','');
+    box.append(element('h3','',card.focus),element('p','',card.instruction));
+    return box;
+  }
+  function materialBlock(card,reading){
+    if(!card.readingLabel)return reading;
+    const more=element('details','sign-source','');
+    more.append(element('summary','',card.readingLabel),reading);
+    return more;
+  }
+  function interpretation(card){
+    const box=element('section','aries-reading sign-interpretation','');
+    box.append(element('h3','',card.title.split(' · ')[0]),element('p','',card.meaning));
+    return box;
+  }
+  window.MokshaSignLessons={observation,materialBlock,interpretation,load,shuffledChoices,questionLabel};
 })();

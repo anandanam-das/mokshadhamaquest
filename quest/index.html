@@ -7,6 +7,10 @@
     <script src="state.js"></script>
     <script>
       (function redirectToCurrentStep() {
+        if (!isLocalDevHost()) {
+          window.location.replace('checking.html');
+          return;
+        }
         var state = getUserState();
         var next = 'login.html';
         if (state.telegramId) {

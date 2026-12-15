@@ -27,6 +27,60 @@
     return node;
   }
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let switching = false;
+
+  // Only navigation changes screens. Answers, media and game controls stay immediate.
+  function bindNavigation(node, action) {
+    node.addEventListener('click', event => {
+      if (switching) return;
+      const board = node.closest('.lesson-board');
+      const root = document.getElementById('previewRoot');
+      const previous = root?.firstElementChild;
+      const update = async () => {
+        try {
+          await action(event);
+          if (board?.isConnected) {
+            const top = board.getBoundingClientRect().top;
+            if (top < 0 || top > innerHeight * 0.45) {
+              board.scrollIntoView({ block: 'start', behavior: 'instant' });
+            }
+            board.tabIndex = -1;
+            board.focus({preventScroll:true});
+          } else if (previous && !previous.isConnected && root.firstElementChild &&
+                     !root.querySelector('.kailash-tasks:focus-within')) {
+            window.scrollTo({top:0,behavior:'instant'});
+          }
+        } finally {
+          node.classList.remove('is-pressed');
+          switching = false;
+        }
+      };
+      if (!event.isTrusted || reducedMotion.matches) return update();
+      switching = true;
+      node.classList.add('is-pressed');
+      // Let the depressed button paint before the outgoing screen is captured.
+      setTimeout(() => {
+        if (!node.isConnected) { switching = false; return; }
+        if (document.startViewTransition) {
+          document.startViewTransition(update);
+        } else {
+          update().then(() => {
+            const target = board?.isConnected ? board : root;
+            target?.animate([{opacity:.55},{opacity:1}],{duration:170,easing:'ease-out'});
+          });
+        }
+      }, 80);
+    });
+    return node;
+  }
+
+  function navigationButton(text, action, primary = false) {
+    const node = element('button', 'btn ' + (primary ? 'btn-primary' : 'btn-secondary'), text);
+    node.type = 'button';
+    return bindNavigation(node, action);
+  }
+
   function button(text, action, primary = false) {
     const node = element('button', 'btn ' + (primary ? 'btn-primary' : 'btn-secondary'), text);
     node.type = 'button';
@@ -504,7 +558,7 @@
         const done = index < available;
         const next = index === available;
         const status = done ? 'Пройдено' : next ? 'Текущее' : preview ? 'Пробное' : 'Закрыто';
-        const entry = button('', () => onSelect(index, !next, true), next);
+        const entry = navigationButton('', () => onSelect(index, !next, true), next);
         entry.disabled = !done && !next && !preview;
         entry.append(element('strong', '', (index + 1) + '. ' + step.title), element('span', 'lesson-task-status', status));
         item.append(entry);
@@ -512,9 +566,9 @@
       });
       if (available < steps.length) {
         const label = available === 0 ? 'Пройти урок по порядку' : 'Продолжить урок по порядку';
-        content.append(button(label, () => onSelect(available, false), true));
+        content.append(navigationButton(label, () => onSelect(available, false), true));
       }
-      if (available === steps.length && !completed) content.append(button('Завершить урок', () => onSelect(available, false), true));
+      if (available === steps.length && !completed) content.append(navigationButton('Завершить урок', () => onSelect(available, false), true));
       content.append(list);
       panel.append(content);
       return panel;
@@ -522,10 +576,20 @@
 
     const render = function (root, { onTasks, onFinish, onProgress, startAt, practice, returnToList }) {
       let index = validProgress(startAt);
+      async function returnToTasks() {
+        await onTasks();
+        const panel = root.querySelector('.kailash-tasks');
+        if (!panel) return;
+        panel.open = true;
+        const item = panel.querySelectorAll('.lesson-task-list button')[index];
+        const target = item && !item.disabled ? item : panel.querySelector('summary');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center',behavior:'instant'});
+      }
       function render(notice = '') {
         const page = element('section', 'kailash-lesson', '');
         const header = element('div', 'lesson-top', '');
-        header.append(button('← К заданиям', onTasks), element('span', 'lesson-kicker', location));
+        header.append(navigationButton('← К заданиям', returnToTasks), element('span', 'lesson-kicker', location));
         const stage = steps[index];
         const heading = element('h1', 'lesson-heading', stage ? stage.title : finishTitle);
         heading.tabIndex = -1;
@@ -533,12 +597,12 @@
         page.append(header, heading, card);
         root.replaceChildren(page);
         if (!stage) {
-          card.append(element('p', 'lesson-prompt', finishText), button('Завершить урок', onFinish, true));
+          card.append(element('p', 'lesson-prompt', finishText), navigationButton('Завершить урок', onFinish, true));
         } else {
           let mistakes = 0;
           const tools = element('div', 'lesson-attempts', '');
           const counter = element('span', '', 'Ошибки: 0 из ' + maxMistakes);
-          tools.append(counter, button('Начать задание заново', () => render('Задание начато заново.')));
+          tools.append(counter, navigationButton('Начать задание заново', () => render('Задание начато заново.')));
           const progress = document.createElement('progress');
           progress.max = steps.length;
           progress.value = index + 1;
@@ -554,7 +618,7 @@
           card.append(resetNotice);
           const canFinish = index === steps.length - 1 && !practice;
           const nextLabel = canFinish ? 'Завершить урок' : returnToList ? 'К заданиям' : 'Далее';
-          const next = button(nextLabel, () => {
+          const next = navigationButton(nextLabel, () => {
             if (canFinish) {
               onFinish();
               return;
@@ -563,7 +627,7 @@
               index++;
               onProgress(index);
             }
-            if (returnToList) onTasks();
+            if (returnToList) return returnToTasks();
             else render();
           }, true);
           next.hidden = true;
@@ -597,14 +661,14 @@
           else question(stage, ui);
         }
         heading.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
+        if (notice) page.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
       }
       render();
     };
     return { createTaskList, render };
   }
 
-  window.MokshaLessons = { create, element, button, choiceButtons, choose };
+  window.MokshaLessons = { create, element, button, choiceButtons, choose, bindNavigation, navigationButton };
   window.kailashLesson = create({
     steps: kailashSteps,
     location: 'Кайлас · урок 1',

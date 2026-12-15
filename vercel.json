@@ -1,6 +1,22 @@
 {
   "headers": [
     {
+      "source": "/quest/signs-preview.html",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-store, must-revalidate" }]
+    },
+    {
+      "source": "/quest/checking.html",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-store, must-revalidate" }]
+    },
+    {
+      "source": "/quest/profile.html",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-store, must-revalidate" }]
+    },
+    {
+      "source": "/quest/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-store, must-revalidate" }]
+    },
+    {
       "source": "/quest/village.html",
       "headers": [{ "key": "Cache-Control", "value": "private, no-store, must-revalidate" }]
     },

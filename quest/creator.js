@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.section-subheading').textContent = 'Предпросмотр нового Кету';
     return;
   }
-  createHeroBtn.addEventListener('click', () => {
+  window.bindPlanetNavigation(createHeroBtn, () => {
     const character = getCharacter();
     const state = setUserState({ character: { patronPlanet: character.id } });
     // Best-effort — if quest-api is unreachable, the choice still works

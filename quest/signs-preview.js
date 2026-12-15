@@ -12,8 +12,8 @@ const signOrder=['aries','taurus','gemini','cancer','leo','virgo','libra','scorp
 const requestedSign=new URLSearchParams(location.search).get('sign');
 const previewSign = local && signOrder.includes(requestedSign) ? requestedSign : null;
 let storageKey=world.storageKey + (previewSign ? ':'+previewSign+'-walkthrough' : previewGemini ? ':gemini-walkthrough' : previewTaurus ? ':taurus-walkthrough' : directLocation ? ':' + directLocation + '-walkthrough' : '');
+document.getElementById('resetPreview').hidden = !local;
 if (!local) {
-  document.getElementById('resetPreview').hidden = true;
   try {
     const access = await checkSubscription();
     if (!access.hasSignsAccess) {
@@ -23,7 +23,10 @@ if (!local) {
     storageKey = world.storageKey + ':' + access.telegramId;
     document.getElementById('onlinePreviewLabel').hidden = false;
     document.getElementById('signsCabinetLink').hidden = false;
-    document.getElementById('resetPreview').hidden = false;
+    if (String(getUserState().telegramId) !== String(access.telegramId)) {
+      location.replace('checking.html?block=signs');
+      return;
+    }
   } catch (error) {
     if (error.status === 401) location.replace('login.html');
     else root.textContent = 'Не удалось проверить доступ. Обнови страницу или попробуй позже.';
@@ -33,7 +36,7 @@ if (!local) {
 if (getUserState().telegramId) setUserState({ activeBlock: 'signs' });
 let saved;
 try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch{saved={};}
-if(new URLSearchParams(location.search).get('restart')==='1'){saved={};localStorage.removeItem(storageKey);history.replaceState({},'',location.pathname);}
+if(local && new URLSearchParams(location.search).get('restart')==='1'){saved={};localStorage.removeItem(storageKey);history.replaceState({},'',location.pathname);}
 let state={entered:true,stage:['shiva','map','kailash','shiva-depths','coast','shiva-indra','indra','aries','mangala','indra-taurus','shukra','taurus','indra-gemini','budha','gemini','indra-cancer','cancer','indra-leo','leo','indra-virgo','virgo','indra-libra','libra','indra-scorpio','scorpio','indra-sagittarius','guru','sagittarius','shani','capricorn','aquarius','pisces','indra-capricorn','indra-aquarius','indra-pisces'].includes(saved.stage)?saved.stage:'shiva',bhriguFinished:(saved.bhriguFinished ?? saved.testBhriguFinished)===true,varunaFinished:(saved.varunaFinished ?? saved.testVarunaFinished)===true,indraJoined:saved.indraJoined===true,ariesRestored:saved.ariesRestored===true,taurusUnlocked:saved.taurusUnlocked===true,taurusRestored:saved.taurusRestored===true,geminiUnlocked:saved.geminiUnlocked===true,geminiRestored:saved.geminiRestored===true,cancerUnlocked:saved.cancerUnlocked===true,cancerRestored:saved.cancerRestored===true,leoUnlocked:saved.leoUnlocked===true,leoRestored:saved.leoRestored===true,virgoUnlocked:saved.virgoUnlocked===true,virgoRestored:saved.virgoRestored===true,libraUnlocked:saved.libraUnlocked===true,libraRestored:saved.libraRestored===true,scorpioUnlocked:saved.scorpioUnlocked===true,scorpioRestored:saved.scorpioRestored===true,sagittariusUnlocked:saved.sagittariusUnlocked===true,sagittariusRestored:saved.sagittariusRestored===true,capricornUnlocked:saved.capricornUnlocked===true,capricornRestored:saved.capricornRestored===true,aquariusUnlocked:saved.aquariusUnlocked===true,aquariusRestored:saved.aquariusRestored===true,piscesUnlocked:saved.piscesUnlocked===true,piscesRestored:saved.piscesRestored===true};
 state.kailashLessonStep = saved.kailashLessonStep;
 state.varunaLessonStep = saved.varunaLessonStep;
@@ -110,7 +113,7 @@ function typeText(node,text,done,speaker,options){
 }
 const dialog=document.getElementById('storyDialog');
 function save(){localStorage.setItem(storageKey,JSON.stringify(state));}
-function button(text,fn,className=''){const b=document.createElement('button');b.textContent=text;b.className='btn '+(className==='primary'?'btn-primary':className||'btn-secondary');b.addEventListener('click',fn);return b;}
+function button(text,fn,className='',immediate=false){const b=document.createElement('button');b.textContent=text;b.className='btn '+(className==='primary'?'btn-primary':className||'btn-secondary');if(immediate){b.addEventListener('click',fn);return b;}return window.MokshaLessons.bindNavigation(b,fn);}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
 function startStory(kind) {
   setView(true);
@@ -165,7 +168,7 @@ function mountCourseTasks(sign,renderRoom,card){
     else card.append(button('Вернуться в обитель',()=>{state.stage='map';save();renderMap();},'primary'));
   }
   const notice=el('p','course-load-status','Загружаем список заданий…');notice.setAttribute('role','status');card.append(notice);
-  window.MokshaSignLessons.load(sign).then(lesson=>{
+  return window.MokshaSignLessons.load(sign).then(lesson=>{
     if(state.stage!==sign||!card.isConnected)return;
     notice.remove();
     root.append(lesson.createTaskList({progress:state[sign+'LessonStep'],completed:state[sign+'Restored'],preview:local,
@@ -182,7 +185,7 @@ async function openCourseLesson(sign,renderRoom,startAt=state[sign+'LessonStep']
     const lesson=await window.MokshaSignLessons.load(sign);
     if(generation!==revealGeneration||state.stage!==sign)return;
     setView(false);save();
-    lesson.render(root,{startAt,practice,returnToList,onTasks:renderRoom,
+    lesson.render(root,{startAt,practice,returnToList,onTasks:()=>showHallTasks(renderRoom),
       onProgress:step=>{state[sign+'LessonStep']=step;save();},
       onFinish:()=>{
         state[sign+'Restored']=true;delete state[sign+'LessonStep'];save();renderRoom();
@@ -252,8 +255,8 @@ document.getElementById('storyNext').addEventListener('click',()=>{
   renderMap(kind==='shiva');
 });
 dialog.addEventListener('cancel',event=>event.preventDefault());
-dialog.addEventListener('close',()=>{stopTyping();if(returnFocus?.isConnected)returnFocus.focus();});
-document.getElementById('resetPreview').addEventListener('click',()=>{if(dialog.open)dialog.close();state={entered:true,stage:'shiva'};localStorage.removeItem(storageKey);if(previewSign||previewTaurus||previewGemini){location.reload();return;}if(directLocation)renderLocation(directLocation,{tasksOpen:true});else render();});
+dialog.addEventListener('close',()=>{stopTyping();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});
+if(local)document.getElementById('resetPreview').addEventListener('click',()=>{if(dialog.open)dialog.close();state={entered:true,stage:'shiva'};localStorage.removeItem(storageKey);if(previewSign||previewTaurus||previewGemini){location.reload();return;}if(directLocation)renderLocation(directLocation,{tasksOpen:true});else render();});
 function render(){
  stopTyping();root.replaceChildren();
  if(state.stage==='kailash')renderLocation('kailash');
@@ -293,7 +296,7 @@ function addMapLabel(node, name) {
 }
 async function renderMap(reveal=false){
  const generation=++revealGeneration;
- stopTyping();setView(false);root.replaceChildren();window.scrollTo(0,0);
+ stopTyping();setView(false);root.replaceChildren();
  const map=el('div','world-map');map.setAttribute('aria-label','Карта обители второго блока');
  const heading=el('div','section-heading signs-map-heading');
  heading.append(el('h2','','MOKSHA DHAMA QUEST'),el('p','section-subheading','Раси-таттва · блок 2'));
@@ -407,7 +410,7 @@ function animateLandscape(scene, kailash) {
   scene.insertBefore(overlay, teacher);
 }
 function renderLocation(id,{tasksOpen=false}={}){
- ++revealGeneration;setView(false);stopTyping();root.replaceChildren();window.scrollTo(0,0);
+ ++revealGeneration;setView(false);stopTyping();root.replaceChildren();
  const kailash=id==='kailash';
  const heading=el('div','page-heading location-heading');heading.append(button('← К обители',()=>{state.stage='map';save();renderMap();}),el('p','eyebrow',kailash?'Небесные высоты':'Вселенские воды'),el('h1','',kailash?'Кайлас':'Побережье'));
  const scene=el('section','location-scene '+id);scene.setAttribute('aria-label',kailash?'Место встречи с Бхригу Муни':'Место встречи с Варуной');
@@ -443,13 +446,13 @@ function renderLocation(id,{tasksOpen=false}={}){
   index++;talk.textContent='Показать весь текст';
   if(speech.hidden){
    speech.hidden=false;
-   scene.scrollIntoView({block:'nearest'});
+   scene.scrollIntoView({block:'nearest',behavior:motionBehavior()});
   }
   typeText(speech,lines[Math.min(index,lines.length-1)],()=>{
    if(index<lines.length-1)talk.textContent='Далее';
    else talk.textContent='К заданиям';
   },scene.querySelector('.teacher-figure img'),{ layered: true });
- },'primary');
+ },'primary',true);
  copy.append(talk);
 
  root.append(heading,scene,copy);
@@ -468,10 +471,11 @@ const locationLessons={
  kailash:{game:window.kailashLesson,progress:'kailashLessonStep',completed:'bhriguFinished',next:'shiva-depths'},
  coast:{game:window.varunaLesson,progress:'varunaLessonStep',completed:'varunaFinished',next:'shiva-indra'},
 };
+function motionBehavior(){return matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';}
 function showLocationTaskList(list) {
  list.open=true;
  list.querySelector('summary').focus({preventScroll:true});
- list.scrollIntoView({block:'start'});
+ list.scrollIntoView({block:'start',behavior:motionBehavior()});
 }
 function openLocationLesson(id,startAt,practice=false,returnToList=false) {
  const lesson=locationLessons[id];
@@ -484,7 +488,6 @@ function openLocationLesson(id,startAt,practice=false,returnToList=false) {
   startAt, practice, returnToList,
   onTasks:()=>{
    renderLocation(id,{tasksOpen:true});
-   showLocationTaskList(root.querySelector('.kailash-tasks'));
   },
   onProgress:step=>{state[lesson.progress]=step;save();},
   onFinish:()=>{
@@ -501,7 +504,7 @@ function renderMangalaRooms() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='mangala';
   save();
 
@@ -518,8 +521,9 @@ function renderMangalaRooms() {
   portrait.alt='Мангала';
   ruler.append(portrait,el('p','eyebrow','Мангала'));
   if(!state.ariesRestored){
-    const speech=el('p','teacher-speech mangala-speech','Помоги мне восстановить Зал сражений, чтобы мы могли защищать наших граждан.');
+    const speech=el('p','teacher-speech mangala-speech');
     ruler.append(speech);
+    typeText(speech,'Помоги мне восстановить Зал сражений, чтобы мы могли защищать наших граждан.',null,portrait);
   }
 
   const rooms=el('div','mangala-rooms');
@@ -544,11 +548,62 @@ function renderMangalaRooms() {
   rooms.append(aries,scorpio);
   root.append(header,ruler,rooms);
 }
+const hallHosts = {
+  aries: ['Мангала','mangala-pixel','Помоги мне восстановить Зал сражений. Воинам нужно место, где они смогут тренироваться вместе и учиться защищать обитель.'],
+  taurus: ['Шукра','shukra-pixel','Помоги мне восстановить Божественную кухню. Разожжём очаги, наполним кладовые и приготовим угощение для всей обители!'],
+  gemini: ['Буддха','budha-indra-style','Помоги мне восстановить Зал вестей. Вернём на место доску объявлений и расставим скамьи, чтобы каждому нашлось место за беседой.'],
+  cancer: ['Чандра','chandra-indra-style','Помоги мне восстановить Купальни Сомы. Наполним купели тёплой водой, украсим их цветами и подадим Сому уставшим путникам.'],
+  leo: ['Сурья','surya-pixel','Помоги мне восстановить Тронный зал. Жители ждут у дверей Ратуши. Я хочу выслушать каждого и помочь им выбрать верный путь.'],
+  virgo: ['Буддха','budha-indra-style','Помоги мне восстановить Палату ремёсел. Сперва разберём рукописи и чертежи, потом приведём в порядок инструменты в мастерской.'],
+  libra: ['Шукра','shukra-pixel','Помоги мне восстановить Зал искусств. Музыканты уже настраивают инструменты, а нам ещё нужно привести в порядок сцену и встретить гостей!'],
+  scorpio: ['Мангала','mangala-pixel','Помоги мне восстановить Горнило преображения. Здесь мы встретимся с тем, что прячем даже от самих себя, и научимся превращать горечь в любовь.'],
+  sagittarius: ['Гуру','guru-indra-style',world.guruAltarRequest],
+  capricorn: ['Шани','shani-pixel'],
+  aquarius: ['Шани','shani-pixel'],
+  pisces: ['Гуру','guru-indra-style'],
+};
+
+let returningToTasks=false;
+function showHallTasks(renderRoom){
+  returningToTasks=true;
+  try { return renderRoom(); }
+  finally { returningToTasks=false; }
+}
+function presentHall(scene,card){
+  const sign=state.stage;
+  if(!state[sign+'Restored']){
+    const [name,sprite,request]=hallHosts[sign];
+    const text=request || lateRooms[sign].request;
+    const host=el('div','hall-host');
+    const portrait=el('img');
+    portrait.alt=name;
+    portrait.src='assets/characters/'+sprite+'-512.webp';
+    const bubble=el('button','hall-speech');
+    bubble.type='button';
+    const line=el('span');
+    const spacer=el('span','',text);
+    spacer.setAttribute('aria-hidden','true');
+    bubble.append(spacer,line);
+    host.append(portrait,bubble);
+    root.append(host);
+    const speak=()=>{
+      bubble.setAttribute('aria-label',name+'. '+text+' Показать весь текст');
+      typeText(line,text,()=>bubble.setAttribute('aria-label',name+'. '+text+' Повторить реплику'),portrait);
+    };
+    bubble.addEventListener('click',()=>finishTyping ? finishTyping() : speak());
+    if(returningToTasks){
+      line.textContent=text;
+      bubble.setAttribute('aria-label',name+'. '+text+' Повторить реплику');
+    }else speak();
+  }
+  root.append(scene,card);
+}
+
 function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='aries';
   save();
   const header=el('div','page-heading');
@@ -585,7 +640,8 @@ function renderAriesHall({ tasksOpen = true, justRestored = false } = {}) {
       button('Начать с текущего задания',()=>openAriesLesson(state.ariesLessonStep || 0, false, false),'primary')
     );
   }
-  root.append(header,scene,card);
+  root.append(header);
+  presentHall(scene,card);
   if(window.ariesLesson){
     const taskList=window.ariesLesson.createTaskList({
       progress:state.ariesLessonStep,
@@ -608,7 +664,7 @@ function openAriesLesson(startAt, practice = false, returnToList = false) {
     startAt,
     practice,
     returnToList,
-    onTasks:()=>renderAriesHall({tasksOpen:true}),
+    onTasks:()=>showHallTasks(renderAriesHall),
     onProgress:step=>{state.ariesLessonStep=step;save();},
     onFinish:()=>{
       state.ariesRestored=true;
@@ -623,7 +679,7 @@ function renderShukraRooms() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='shukra';
   save();
   const header=el('div','page-heading');
@@ -663,7 +719,7 @@ function renderTaurusKitchen({tasksOpen = true, justRestored = false} = {}) {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='taurus';
   save();
   const header=el('div','page-heading');
@@ -694,7 +750,8 @@ function renderTaurusKitchen({tasksOpen = true, justRestored = false} = {}) {
       button('Начать с текущего задания',()=>openTaurusLesson(state.taurusLessonStep || 0),'primary')
     );
   }
-  root.append(header,scene,card);
+  root.append(header);
+  presentHall(scene,card);
   if(window.taurusLesson){
     root.append(window.taurusLesson.createTaskList({
       progress:state.taurusLessonStep,
@@ -714,7 +771,7 @@ function openTaurusLesson(startAt, practice = false, returnToList = false) {
   save();
   window.taurusLesson.render(root,{
     startAt,practice,returnToList,
-    onTasks:()=>renderTaurusKitchen({tasksOpen:true}),
+    onTasks:()=>showHallTasks(renderTaurusKitchen),
     onProgress:step=>{state.taurusLessonStep=step;save();},
     onFinish:()=>{
       state.taurusRestored=true;
@@ -729,7 +786,7 @@ function renderBudhaRooms() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='budha';
   save();
 
@@ -770,7 +827,7 @@ function renderGeminiHall({tasksOpen = true, justRestored = false} = {}) {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='gemini';
   save();
   const header=el('div','page-heading');
@@ -801,7 +858,8 @@ function renderGeminiHall({tasksOpen = true, justRestored = false} = {}) {
       button('Начать с текущего задания',()=>openGeminiLesson(state.geminiLessonStep || 0),'primary')
     );
   }
-  root.append(header,scene,card);
+  root.append(header);
+  presentHall(scene,card);
   if(window.geminiLesson){
     root.append(window.geminiLesson.createTaskList({
       progress:state.geminiLessonStep,
@@ -821,7 +879,7 @@ function openGeminiLesson(startAt, practice = false, returnToList = false) {
   save();
   window.geminiLesson.render(root,{
     startAt,practice,returnToList,
-    onTasks:()=>renderGeminiHall({tasksOpen:true}),
+    onTasks:()=>showHallTasks(renderGeminiHall),
     onProgress:step=>{state.geminiLessonStep=step;save();},
     onFinish:()=>{
       state.geminiRestored=true;
@@ -836,7 +894,7 @@ function renderCancerBaths() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='cancer';
   save();
 
@@ -847,14 +905,7 @@ function renderCancerBaths() {
     renderMap();
   }),el('p','eyebrow','Чандра · Рак'),el('h1','','Купальни Сомы'));
   root.append(header);
-  if(!state.cancerRestored){
-    const ruler=el('div','mangala-ruler');
-    const portrait=el('img');
-    portrait.src='assets/characters/chandra-indra-style-512.webp';
-    portrait.alt='Чандра';
-    ruler.append(portrait);
-    root.append(ruler);
-  }
+
 
   const scene=el('section','location-scene cancer-baths');
   const image=el('img','aries-hall-image');
@@ -875,14 +926,14 @@ function renderCancerBaths() {
   }else{
     card.append(el('h2','','Испытания Рака'),button('Начать задания',()=>openCourseLesson('cancer',renderCancerBaths),'primary'));
   }
-  root.append(scene,card);
-  mountCourseTasks('cancer',renderCancerBaths,card);
+  presentHall(scene,card);
+  return mountCourseTasks('cancer',renderCancerBaths,card);
 }
 function renderLeoHall() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='leo';
   save();
 
@@ -894,14 +945,7 @@ function renderLeoHall() {
   }),el('p','eyebrow','Сурья · Лев'),el('h1','','Тронный зал Ратуши'));
   root.append(header);
 
-  if(!state.leoRestored){
-    const ruler=el('div','mangala-ruler');
-    const portrait=el('img');
-    portrait.src='assets/characters/surya-pixel-512.webp';
-    portrait.alt='Сурья';
-    ruler.append(portrait);
-    root.append(ruler);
-  }
+
 
   const scene=el('section','location-scene');
   const image=el('img','aries-hall-image');
@@ -922,8 +966,8 @@ function renderLeoHall() {
   }else{
     card.append(el('h2','','Испытания Льва'),button('Начать задания',()=>openCourseLesson('leo',renderLeoHall),'primary'));
   }
-  root.append(scene,card);
-  mountCourseTasks('leo',renderLeoHall,card);
+  presentHall(scene,card);
+  return mountCourseTasks('leo',renderLeoHall,card);
 }
 
 function virgoHallImage() {
@@ -934,7 +978,7 @@ function renderVirgoHall() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='virgo';
   save();
 
@@ -959,8 +1003,9 @@ function renderVirgoHall() {
   }else{
     card.append(el('h2','','Испытания Девы'),button('Начать задания',()=>openCourseLesson('virgo',renderVirgoHall),'primary'));
   }
-  root.append(header,scene,card);
-  mountCourseTasks('virgo',renderVirgoHall,card);
+  root.append(header);
+  presentHall(scene,card);
+  return mountCourseTasks('virgo',renderVirgoHall,card);
 }
 
 function libraHallImage() {
@@ -971,7 +1016,7 @@ function renderLibraHall() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='libra';
   save();
 
@@ -996,8 +1041,9 @@ function renderLibraHall() {
   }else{
     card.append(el('h2','','Испытания Весов'),button('Начать задания',()=>openCourseLesson('libra',renderLibraHall),'primary'));
   }
-  root.append(header,scene,card);
-  mountCourseTasks('libra',renderLibraHall,card);
+  root.append(header);
+  presentHall(scene,card);
+  return mountCourseTasks('libra',renderLibraHall,card);
 }
 
 function scorpioHallImage() {
@@ -1008,7 +1054,7 @@ function renderScorpioHall() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='scorpio';
   save();
 
@@ -1033,8 +1079,9 @@ function renderScorpioHall() {
   }else{
     card.append(el('h2','','Испытания Скорпиона'),button('Начать задания',()=>openCourseLesson('scorpio',renderScorpioHall),'primary'));
   }
-  root.append(header,scene,card);
-  mountCourseTasks('scorpio',renderScorpioHall,card);
+  root.append(header);
+  presentHall(scene,card);
+  return mountCourseTasks('scorpio',renderScorpioHall,card);
 }
 
 function sagittariusHallImage() {
@@ -1045,7 +1092,7 @@ function renderGuruRooms() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='guru';
   save();
 
@@ -1071,7 +1118,7 @@ function renderSagittariusHall() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='sagittarius';
   save();
 
@@ -1089,10 +1136,11 @@ function renderSagittariusHall() {
     card.append(el('h2','','Алтарь Тримурти восстановлен'),el('p','','Изваяния Брахмы, Вишну и Шивы снова на алтаре. Свет из Горнила поднимается к чаше.'));
     appendNextRoom(card,'capricorn');
   }else{
-    card.append(el('h2','','Восстанови алтарь Тримурти'),el('p','','Гуру: «'+world.guruAltarRequest+'»'),button('Начать задания',()=>openCourseLesson('sagittarius',renderSagittariusHall),'primary'));
+    card.append(el('h2','','Восстанови алтарь Тримурти'),button('Начать задания',()=>openCourseLesson('sagittarius',renderSagittariusHall),'primary'));
   }
-  root.append(header,scene,card);
-  mountCourseTasks('sagittarius',renderSagittariusHall,card);
+  root.append(header);
+  presentHall(scene,card);
+  return mountCourseTasks('sagittarius',renderSagittariusHall,card);
 }
 
 const lateRooms = {
@@ -1148,7 +1196,7 @@ function renderShaniRooms() {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage='shani';
   save();
   const header=el('div','page-heading');
@@ -1167,7 +1215,7 @@ function renderLateHall(id) {
   stopTyping();
   setView(false);
   root.replaceChildren();
-  window.scrollTo(0,0);
+
   state.stage=id;
   save();
   const room=lateRooms[id];
@@ -1187,10 +1235,11 @@ function renderLateHall(id) {
     card.append(el('h2','',room.restoredTitle),el('p','',room.restored));
     if(room.next)appendNextRoom(card,room.next);
   }else{
-    card.append(el('h2','',room.test),el('p','',room.ruler+': «'+room.request+'»'),button('Начать задания',()=>openCourseLesson(id,()=>renderLateHall(id)),'primary'));
+    card.append(el('h2','',room.test),button('Начать задания',()=>openCourseLesson(id,()=>renderLateHall(id)),'primary'));
   }
-  root.append(header,scene,card);
-  mountCourseTasks(id,()=>renderLateHall(id),card);
+  root.append(header);
+  presentHall(scene,card);
+  return mountCourseTasks(id,()=>renderLateHall(id),card);
 }
 
 if(directLocation)renderLocation(directLocation,{tasksOpen:true});else render();

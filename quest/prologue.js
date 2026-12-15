@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nextBtn.textContent = index === prologueScenes.length - 1 ? 'Начать путь' : 'Далее';
   };
 
-  nextBtn.addEventListener('click', () => {
+  window.bindPlanetNavigation(nextBtn, () => {
     if (index < prologueScenes.length - 1) {
       index += 1;
       render();

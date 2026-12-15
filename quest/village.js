@@ -1330,7 +1330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.type = 'button';
     btn.className = 'btn btn-secondary task-practice-btn';
     btn.textContent = '↺ Потренироваться ещё раз';
-    btn.addEventListener('click', () => {
+    window.bindPlanetNavigation(btn, () => {
       renderTaskContentPanel(lessonKey, task, true);
     });
     container.appendChild(btn);
@@ -1572,7 +1572,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     container.append(hint, warning, nextBtn);
-    nextBtn.addEventListener('click', onDone);
+    window.bindPlanetNavigation(nextBtn, onDone);
   };
 
   // Плеер: video — iframe для youtube/vimeo, иначе обычный <video>; audio —
@@ -1705,7 +1705,7 @@ document.addEventListener('DOMContentLoaded', () => {
       continueBtn.type = 'button';
       continueBtn.className = 'btn btn-primary';
       continueBtn.textContent = mediaKind === 'video' ? 'Я посмотрел, дальше' : 'Я послушал, дальше';
-      continueBtn.addEventListener('click', () => showStepA(clip));
+      window.bindPlanetNavigation(continueBtn, () => showStepA(clip));
       stage.appendChild(continueBtn);
     };
 
@@ -1718,7 +1718,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.type = 'button';
       btn.className = 'engine-rewatch-btn';
       btn.textContent = mediaKind === 'video' ? '↺ Пересмотреть отрывок' : '↺ Переслушать отрывок';
-      btn.addEventListener('click', () => showClip());
+      window.bindPlanetNavigation(btn, () => showClip());
       container.appendChild(btn);
     };
 
@@ -1732,7 +1732,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.type = 'button';
       btn.className = 'engine-rewatch-btn';
       btn.textContent = '← Назад';
-      btn.addEventListener('click', onClick);
+      window.bindPlanetNavigation(btn, onClick);
       container.appendChild(btn);
     };
 
@@ -1920,7 +1920,7 @@ document.addEventListener('DOMContentLoaded', () => {
       rewatchBtn.type = 'button';
       rewatchBtn.className = 'engine-rewatch-btn';
       rewatchBtn.textContent = '↺ Посмотреть картинку ещё раз';
-      rewatchBtn.addEventListener('click', () => showCard());
+      window.bindPlanetNavigation(rewatchBtn, () => showCard());
       stage.appendChild(rewatchBtn);
 
       renderDetailsReveal(
@@ -2130,7 +2130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nextBtn.type = 'button';
             nextBtn.className = 'btn btn-primary engine-details-next';
             nextBtn.textContent = index === questions.length - 1 ? 'Завершить' : 'Дальше';
-            nextBtn.addEventListener('click', () => {
+            window.bindPlanetNavigation(nextBtn, () => {
               index += 1;
               if (index < questions.length) {
                 setTaskStepState(lessonKey, task.id, { order: questions.map((q) => q.id), index });
@@ -3190,7 +3190,7 @@ document.addEventListener('DOMContentLoaded', () => {
       startBtn.type = 'button';
       startBtn.className = 'btn btn-primary';
       startBtn.textContent = 'Начать';
-      startBtn.addEventListener('click', () => showRound(0));
+      window.bindPlanetNavigation(startBtn, () => showRound(0));
       stage.appendChild(startBtn);
     };
 
@@ -3257,7 +3257,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nextBtn.className = 'btn btn-primary engine-details-next';
       nextBtn.hidden = true;
       nextBtn.textContent = roundIdx === REL_NODES_ROUNDS.length - 1 ? 'Завершить' : 'Далее';
-      nextBtn.addEventListener('click', () => showRound(roundIdx + 1));
+      window.bindPlanetNavigation(nextBtn, () => showRound(roundIdx + 1));
 
       options.forEach((opt) => {
         const btn = document.createElement('button');
@@ -3444,14 +3444,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.className = 'btn btn-primary';
       const isLast = stepIdx === GRADUATION_STEPS.length - 1;
       btn.textContent = isLast ? 'Перейти в личный кабинет' : 'Далее';
-      btn.addEventListener('click', () => {
+      window.bindPlanetNavigation(btn, () => {
         if (isLast) {
           window.location.href = finalPreview ? 'profile.html?dev=final' : 'profile.html';
         } else {
           stepIdx += 1;
           showStep();
         }
-      });
+      }, card);
       card.appendChild(btn);
     };
 
@@ -3487,11 +3487,10 @@ document.addEventListener('DOMContentLoaded', () => {
       item.append(icon, meta);
 
       if (status !== 'locked') {
-        item.addEventListener('click', () => {
+        window.bindPlanetNavigation(item, () => {
           relActiveRoundIndex = i;
           renderRelExamList();
           renderRelRoundContent(i);
-          taskContentPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
 
@@ -3539,7 +3538,7 @@ document.addEventListener('DOMContentLoaded', () => {
       retryBtn.type = 'button';
       retryBtn.className = 'btn btn-secondary';
       retryBtn.textContent = 'Пройти ещё раз';
-      retryBtn.addEventListener('click', () => renderRelRoundContent(i, true));
+      window.bindPlanetNavigation(retryBtn, () => renderRelRoundContent(i, true));
       doneWrap.appendChild(retryBtn);
 
       if (isLastRound && allDone) {
@@ -3547,7 +3546,7 @@ document.addEventListener('DOMContentLoaded', () => {
         backBtn.type = 'button';
         backBtn.className = 'btn btn-primary';
         backBtn.textContent = 'Закончить экзамен';
-        backBtn.addEventListener('click', () => {
+        window.bindPlanetNavigation(backBtn, () => {
           showGraduationCeremony(() => {
             exitRelationshipsTask();
             currentLessonKey = null;
@@ -3569,7 +3568,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if(i<REL_ROUNDS.length-1 && getRelRoundStatus(i+1,getTaskProgress('relationships'))!=='locked'){
         const next=document.createElement('button');next.type='button';next.className='btn btn-primary';
         next.textContent=i===5?'Начать общий экзамен':'Следующее испытание';
-        next.onclick=()=>{relActiveRoundIndex=i+1;renderRelRoundContent(i+1);};doneWrap.appendChild(next);
+        window.bindPlanetNavigation(next, () => { relActiveRoundIndex=i+1; renderRelRoundContent(i+1); });
+        doneWrap.appendChild(next);
       }
       taskContentPanel.appendChild(doneWrap);
       renderRelExamList();
@@ -3628,7 +3628,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderRelExamList();
     taskContentPanel.innerHTML = '<p class="task-content-placeholder">Выбери раунд из списка выше, чтобы начать.</p>';
-    taskContentPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   // --- Правая колонка: только список заданий. Содержимое выбранного —
@@ -3670,7 +3669,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.type = 'button';
       btn.className = 'btn btn-primary';
       btn.textContent = 'Я посмотрел лекцию, готов приступать к практике';
-      btn.addEventListener('click', () => {
+      window.bindPlanetNavigation(btn, () => {
         completeTask(lessonKey, task.id);
         reactToTaskComplete(lessonKey);
         rerenderCurrentLesson();
@@ -3707,7 +3706,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.type = 'button';
       btn.className = 'btn btn-secondary';
       btn.textContent = 'Отметить выполненным';
-      btn.addEventListener('click', () => {
+      window.bindPlanetNavigation(btn, () => {
         completeTask(lessonKey, task.id);
         reactToTaskComplete(lessonKey);
         rerenderCurrentLesson();
@@ -3752,15 +3751,10 @@ document.addEventListener('DOMContentLoaded', () => {
       item.append(icon, meta);
 
       if (task.status !== 'locked') {
-        item.addEventListener('click', () => {
+        window.bindPlanetNavigation(item, () => {
           activeTaskId = task.id;
           renderLessonPanel(lessonKey, heading, rawTasks);
           renderTaskContentPanel(lessonKey, tasks.find((t) => t.id === activeTaskId));
-          // На мобильном список заданий длинный — после выбора самого
-          // задания панель с открывшимся контентом может быть ниже экрана,
-          // и незаметно, что вообще что-то произошло. Слегка подскролливаем
-          // к ней, чтобы сразу было видно открывшееся задание.
-          taskContentPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
 
@@ -4020,7 +4014,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (status !== 'pending') {
-      interactive.addEventListener('click', () => openBuildingLesson(character));
+      window.bindPlanetNavigation(interactive, () => openBuildingLesson(character), detailRoot);
     }
 
     // Подпись по умолчанию скрыта (см. placeBuildingLabel) и появляется
@@ -4071,7 +4065,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
 
     if (status !== 'pending') {
-      el.addEventListener('click', () => openBuildingLesson(character));
+      window.bindPlanetNavigation(el, () => openBuildingLesson(character), detailRoot);
     }
 
     el.addEventListener('mouseenter', () => showBuildingLabel(character.id));
@@ -4191,10 +4185,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // заново в buildVillageStage — так что туман/облака на карте (см.
   // renderClouds) никак на неё не влияют, при любом их состоянии.
   const shivaExamBadge = document.getElementById('shivaExamBadge');
-  shivaExamBadge.addEventListener('click', () => {
+  window.bindPlanetNavigation(shivaExamBadge, () => {
     selectBuilding(null);
     openRelationshipsExam();
-  });
+  }, detailRoot);
 
   const updateShivaExamBadge = () => {
     shivaExamBadge.hidden = !UNLOCK_ORDER.every((id) => isPlanetFullyDone(id));

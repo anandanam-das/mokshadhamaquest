@@ -13,24 +13,24 @@
   {
     "name": "Деми Мур",
     "src": "assets/signs/portraits/demi-moore.webp",
-    "caption": "Деми Мур · Gabriel Hutchinson · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Demi_Moore_at_the_2026_Cannes_Film_Festival_(cropped).jpg",
+    "caption": "Деми Мур",
+    "source": "https://www.pinterest.com/pin/703898616739015429/",
     "page": "https://en.wikipedia.org/wiki/Demi_Moore",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/82/Demi_Moore_at_the_2026_Cannes_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Gabriel Hutchinson"
+    "original": "https://www.pinterest.com/pin/703898616739015429/",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Мухаммед Али",
     "src": "assets/signs/portraits/muhammad-ali.webp",
-    "caption": "Мухаммед Али · Ira Rosenberg · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg",
+    "caption": "Мухаммед Али",
+    "source": "https://www.afisha.ru/people/muhammed-ali-433407/",
     "page": "https://en.wikipedia.org/wiki/Muhammad_Ali",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/89/Muhammad_Ali_NYWTS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://s5.afisha.ru/mediastorage/bd/93/28715792e19b4a2685a6e16193bd.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Ira Rosenberg"
+    "author": ""
   },
   {
     "name": "Артур Конан Дойл",
@@ -57,13 +57,13 @@
   {
     "name": "Алла Пугачёва",
     "src": "assets/signs/portraits/alla-pugacheva.webp",
-    "caption": "Алла Пугачёва · DedaSasha · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BB%D0%B0_%D0%9F%D1%83%D0%B3%D0%B0%D1%87%D0%B5%D0%B2%D0%B0_%D0%BD%D0%B0_%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5_%D0%A1%D0%BB%D0%BE%D0%B2%D0%BE_%D0%9D%D0%BE%D0%B2%D0%BE_(cropped).jpg",
+    "caption": "Алла Пугачёва",
+    "source": "https://www.last.fm/music/Alla%2BPugacheva/The%2BBest%2BSongs",
     "page": "https://en.wikipedia.org/wiki/Alla_Pugacheva",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/6/66/%D0%90%D0%BB%D0%BB%D0%B0_%D0%9F%D1%83%D0%B3%D0%B0%D1%87%D0%B5%D0%B2%D0%B0_%D0%BD%D0%B0_%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5_%D0%A1%D0%BB%D0%BE%D0%B2%D0%BE_%D0%9D%D0%BE%D0%B2%D0%BE_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "DedaSasha"
+    "original": "https://lastfm.freetls.fastly.net/i/u/ar0/f1a40602b7de1afa2553670af5604f9d.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Ким Ир Сен",
@@ -101,35 +101,35 @@
   {
     "name": "Арнольд Шварценеггер",
     "src": "assets/signs/portraits/arnold-schwarzenegger.webp",
-    "caption": "Арнольд Шварценеггер · Bernhard Holub · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg",
+    "caption": "Арнольд Шварценеггер",
+    "source": "https://www.pinterest.com/pin/arnold-schwarzenegger--15410823720192011/",
     "page": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Bernhard Holub"
+    "original": "https://i.pinimg.com/originals/08/41/1c/08411c5526d01b12a414962f899d1ff5.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Иван Абрамов",
     "src": "assets/signs/portraits/ivan-abramov-comedian.webp",
-    "caption": "Иван Абрамов · Okras · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Иван_Абрамов_на_VK_Fest_2023_в_СПб.jpg",
+    "caption": "Иван Абрамов",
+    "source": "",
     "page": "https://ru.wikipedia.org/wiki/%D0%90%D0%B1%D1%80%D0%B0%D0%BC%D0%BE%D0%B2,_%D0%98%D0%B2%D0%B0%D0%BD_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D0%B8%D1%87",
     "original": "",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Okras"
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Максим Галкин",
     "src": "assets/signs/portraits/maxim-galkin.webp",
-    "caption": "Максим Галкин · Alexander Khanin · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC_%D0%93%D0%B0%D0%BB%D0%BA%D0%B8%D0%BD._%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC_(cropped).jpg",
+    "caption": "Максим Галкин",
+    "source": "https://tsn.ua/glamur/maksim-galkin-na-koncerti-zaspivav-ukrayinskoyu-i-doviv-rosiyan-do-isteriki-2435758.html",
     "page": "https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D0%BB%D0%BA%D0%B8%D0%BD,_%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ea/%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC_%D0%93%D0%B0%D0%BB%D0%BA%D0%B8%D0%BD._%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC_%28cropped%29.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Alexander Khanin"
+    "original": "https://img.tsn.ua/cached/566/tsn-3d89b48abea265f94b95dc0c555f69d9/thumbs/1200x630/e9/5b/3c30df30b2f1707f7cbc753b19925be9.jpeg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Александр Пушкин",
@@ -145,13 +145,13 @@
   {
     "name": "AURORA",
     "src": "assets/signs/portraits/aurora-singer.webp",
-    "caption": "AURORA · Birgit Fostervold · CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:AURORA,_Ravnedalen_Live_festival,_Kristiansand,_Norway_(53867200364)_(cropped).jpg",
+    "caption": "AURORA",
+    "source": "https://shapes.inc/fandom/aurora-singer/characters",
     "page": "https://en.wikipedia.org/wiki/Aurora_(singer)",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/6/65/AURORA%2C_Ravnedalen_Live_festival%2C_Kristiansand%2C_Norway_%2853867200364%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "author": "Birgit Fostervold"
+    "original": "https://sxhodsrixg8meuri.public.blob.vercel-storage.com/fandom-lore/characters/aurora-singer/aurora-aksnes-d6265262b6df.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Илон Маск",
@@ -266,13 +266,13 @@
   {
     "name": "Моника Беллуччи",
     "src": "assets/signs/portraits/monica-bellucci.webp",
-    "caption": "Моника Беллуччи · Walid Farouk · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Monica_Bellucci_at_%22Kettic%C3%A8%22_photocall_during_the_79th_Locarno_Film_Festival_2_(cropped).jpg",
+    "caption": "Моника Беллуччи",
+    "source": "https://swimsuit.si.com/swimsuit/model/monica-bellucci-through-years",
     "page": "https://en.wikipedia.org/wiki/Monica_Bellucci",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/Monica_Bellucci_at_%22Kettic%C3%A8%22_photocall_during_the_79th_Locarno_Film_Festival_2_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Walid Farouk"
+    "original": "https://swimsuit.si.com/.image/t_share/MTY5MjQzNDE0NzQ3MDk2MzUz/monica-bellucci-2jpg.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Зинедин Зидан",
@@ -288,18 +288,18 @@
   {
     "name": "Робин Уильямс",
     "src": "assets/signs/portraits/robin-williams.webp",
-    "caption": "Робин Уильямс · Kingkongphoto & www.celebrity-photos.com from Laurel, Maryland, USA · CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Robin_Williams_1996_(cropped)_2.jpg",
+    "caption": "Робин Уильямс",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Robin_Williams",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Robin_Williams_1996_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel, Maryland, USA"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Сергей Есенин",
     "src": "assets/signs/portraits/sergei-yesenin.webp",
-    "caption": "Сергей Есенин · UnknownUnknown · Public domain",
+    "caption": "Сергей Есенин",
     "source": "https://commons.wikimedia.org/wiki/File:Esenin_Moscow_1922.jpg",
     "page": "https://en.wikipedia.org/wiki/Sergei_Yesenin",
     "original": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Esenin_Moscow_1922.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
@@ -343,68 +343,68 @@
   {
     "name": "Джулия Робертс",
     "src": "assets/signs/portraits/julia-roberts.webp",
-    "caption": "Джулия Робертс · Colleen Sturtevant · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Julia_Roberts_2025.jpg",
+    "caption": "Джулия Робертс",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Julia_Roberts",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Julia_Roberts_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Colleen Sturtevant"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Рокки Марчиано",
     "src": "assets/signs/portraits/rocky-marciano.webp",
-    "caption": "Рокки Марчиано · Associated Press · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Rocky_Marciano_(cropped).jpg",
+    "caption": "Рокки Марчиано",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Rocky_Marciano",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Rocky_Marciano_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "",
+    "license": "",
     "licenseUrl": "",
-    "author": "Associated Press"
+    "author": ""
   },
   {
     "name": "Адам Сэндлер",
     "src": "assets/signs/portraits/adam-sandler.webp",
-    "caption": "Адам Сэндлер · Bryan Berlin · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jackie_Sandler_Adam_Sandler_Jay_Kelly-36_(3x4).jpg",
+    "caption": "Адам Сэндлер",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Adam_Sandler",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Jackie_Sandler_Adam_Sandler_Jay_Kelly-36_%283x4%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Bryan Berlin"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Михаил Пришвин",
     "src": "assets/signs/portraits/mikhail-prishvin.webp",
-    "caption": "Михаил Пришвин · USSR Post · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:1973_CPA_4215.jpg",
+    "caption": "Михаил Пришвин",
+    "source": "https://www.livelib.ru/group/464/post/115081-150-let-so-dnya-rozhdeniya-mihaila-prishvina",
     "page": "https://en.wikipedia.org/wiki/Mikhail_Prishvin",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d9/1973_CPA_4215.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://u.livelib.ru/album/1005984455/l/yfk25b6m/o-l.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "USSR Post"
+    "author": ""
   },
   {
     "name": "Гвен Стефани",
     "src": "assets/signs/portraits/gwen-stefani.webp",
-    "caption": "Гвен Стефани · Pete Souza · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Barack_Obama_and_Gwen_Stefani_State_Dinner_performance_(cropped)_(cropped).jpg",
+    "caption": "Гвен Стефани",
+    "source": "https://jamienelsonphoto.blogspot.com/2017/06/gwen-stefani-portraits-cd-artwork-new.html",
     "page": "https://en.wikipedia.org/wiki/Gwen_Stefani",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/7/79/Barack_Obama_and_Gwen_Stefani_State_Dinner_performance_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://4.bp.blogspot.com/-m5WQ0aUI3ig/WTiG8AJ9umI/AAAAAAAAI70/SAInspQZAxMLsTetVCYFPWZgFBePVJ0lQCLcB/s1600/gwen-stefani-portrait-nude-lipstick-celebrity-photographer-jamie-nelson.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Pete Souza"
+    "author": ""
   },
   {
     "name": "Бьянка Джаггер",
     "src": "assets/signs/portraits/bianca-jagger.webp",
-    "caption": "Бьянка Джаггер · See Li from London, UK · CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bianca_Jagger_2014.jpg",
+    "caption": "Бьянка Джаггер",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Bianca_Jagger",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/Bianca_Jagger_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "author": "See Li from London, UK"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Махатма Ганди",
@@ -420,35 +420,35 @@
   {
     "name": "Энн Хэтэуэй",
     "src": "assets/signs/portraits/anne-hathaway.webp",
-    "caption": "Энн Хэтэуэй · PhilipRomano · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:AnneHathaway-byPhilipRomano-Crop.jpg",
+    "caption": "Энн Хэтэуэй",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Anne_Hathaway",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a5/AnneHathaway-byPhilipRomano-Crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "PhilipRomano"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Геннадий Головкин",
     "src": "assets/signs/portraits/gennady-golovkin.webp",
-    "caption": "Геннадий Головкин · Box Azteca · CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Gennady_Golovkin_(KAZ)_2017.png",
+    "caption": "Геннадий Головкин",
+    "source": "https://www.espn.com/espn/feature/story/_/page/enterpriseGGG/gennady-golovkin-waited-years-career-defining-fight-canelo-alvarez",
     "page": "https://en.wikipedia.org/wiki/Gennady_Golovkin",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Gennady_Golovkin_%28KAZ%29_2017.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "author": "Box Azteca"
+    "original": "https://a.espncdn.com/photo/2017/0906/r254608_1600x800cc.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Билл Гейтс",
     "src": "assets/signs/portraits/bill-gates.webp",
-    "caption": "Билл Гейтс · Bogdan Hoyaux / European Union · CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg",
+    "caption": "Билл Гейтс",
+    "source": "https://www.seudinheiro.com/2020/economia/bill-gates-lideres-coronavirus/",
     "page": "https://en.wikipedia.org/wiki/Bill_Gates",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "author": "Bogdan Hoyaux / European Union"
+    "original": "https://www.seudinheiro.com/uploads/2019/08/shutterstock_1070620838.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Михаил Лермонтов",
@@ -464,24 +464,24 @@
   {
     "name": "Джасмин Рот",
     "src": "assets/signs/portraits/jasmine-roth.webp",
-    "caption": "Джасмин Рот · официальный сайт Jasmine Roth",
-    "source": "https://www.jasmine-roth.com/pages/about",
+    "caption": "Джасмин Рот",
+    "source": "https://people.com/jasmine-roth-is-pregnant-expecting-third-baby-with-husband-brett-exclusive-11974082",
     "page": "https://en.wikipedia.org/wiki/Jasmine_Roth",
-    "original": "",
+    "original": "https://people.com/thmb/l3Ra18xhg_TXGsqOoRCjjvviQRo%3D/4000x0/filters%3Ano_upscale%28%29%3Amax_bytes%28150000%29%3Astrip_icc%28%29%3Afocal%28574x0%3A576x2%29%3Aformat%28webp%29/jasmine-roth-pregnancy-4-051326-b1233cea87ae434e9f97f25805fe584e.jpg",
     "license": "",
     "licenseUrl": "",
-    "author": ""
+    "author": "Gabriella Santos"
   },
   {
     "name": "Никита Хрущёв",
     "src": "assets/signs/portraits/nikita-khrushchev.webp",
-    "caption": "Никита Хрущёв · TASS · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_(cropped).jpg",
+    "caption": "Никита Хрущёв",
+    "source": "https://wiadomosci.onet.pl/swiat/mykola-riabczuk-rosjanie-poszli-na-calosc-i-to-byla-dla-mnie-niespodzianka/ml5qsjf",
     "page": "https://en.wikipedia.org/wiki/Nikita_Khrushchev",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/4/4d/1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://cdn.wiadomosci.onet.pl/1/bNqk9lBaHR0cHM6Ly9vY2RuLmV1L3B1bHNjbXMvTURBXy9kNGYzMDQxODY5M2RkNWY5MWRiZTM4ZGMxM2FhZTMyZi5qcGeRkwXNBK7NBkDeAAKhMAehMQQ",
+    "license": "",
     "licenseUrl": "",
-    "author": "TASS"
+    "author": ""
   },
   {
     "name": "Теодор Рузвельт",
@@ -497,13 +497,13 @@
   {
     "name": "Леди Гага",
     "src": "assets/signs/portraits/lady-gaga.webp",
-    "caption": "Леди Гага · Carlos M. Vazquez II · CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lady_Gaga_at_Joe_Biden%27s_inauguration_(cropped_5).jpg",
+    "caption": "Леди Гага",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Lady_Gaga",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Lady_Gaga_at_Joe_Biden%27s_inauguration_%28cropped_5%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "author": "Carlos M. Vazquez II"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Алёна Савченко",
@@ -530,24 +530,24 @@
   {
     "name": "Тейлор Томлинсон",
     "src": "assets/signs/portraits/taylor-tomlinson.webp",
-    "caption": "Тейлор Томлинсон · Neal Brennan · CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Taylor_Tomlinson_on_The_Blocks_Podcast.png",
+    "caption": "Тейлор Томлинсон",
+    "source": "https://www.standupdates.com/comedians/taylor-tomlinson",
     "page": "https://en.wikipedia.org/wiki/Taylor_Tomlinson",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/3/38/Taylor_Tomlinson_on_The_Blocks_Podcast.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "author": "Neal Brennan"
+    "original": "https://s1.ticketm.net/dam/a/6e2/74b2b000-d29c-480b-b172-f40cfc3de6e2_SOURCE",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Лев Толстой",
     "src": "assets/signs/portraits/leo-tolstoy.webp",
-    "caption": "Лев Толстой · Sergei Prokudin-Gorskii · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Leo_Tolstoy_1908_Portrait_(3x4_cropped).jpg",
+    "caption": "Лев Толстой",
+    "source": "https://history.ru/read/articles/geniy-protiv-priznaniya-ili-kak-lev-tolstoy-ot-nobelevki-otkazalsya",
     "page": "https://en.wikipedia.org/wiki/Leo_Tolstoy",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/b/be/Leo_Tolstoy_1908_Portrait_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://history.ru/images/articles/27/oWONMMhlY2bNQJpGtH59ZmnC3HFfOaICiTECUBR5.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Sergei Prokudin-Gorskii"
+    "author": ""
   },
   {
     "name": "Нелли Фуртадо",
@@ -574,13 +574,13 @@
   {
     "name": "Малкольм Икс",
     "src": "assets/signs/portraits/malcolm-x.webp",
-    "caption": "Малкольм Икс · Eddie Adams · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Malcolm_X_1964_press_photo_(cropped)_(lighting_diff).jpg",
+    "caption": "Малкольм Икс",
+    "source": "https://entertainment.ie/person/malcolm-x/",
     "page": "https://en.wikipedia.org/wiki/Malcolm_X",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/3/33/Malcolm_X_1964_press_photo_%28cropped%29_%28lighting_diff%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://images.entertainment.ie/person/4gwdTBOA66KgCewZjERnGN9bJmf.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Eddie Adams"
+    "author": ""
   },
   {
     "name": "Уинстон Черчилль",
@@ -596,24 +596,24 @@
   {
     "name": "Мао Цзэдун",
     "src": "assets/signs/portraits/mao-zedong.webp",
-    "caption": "Мао Цзэдун · Chen Zhengqing (1917–1966) · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_(3x4_cropped)(2).jpg",
+    "caption": "Мао Цзэдун",
+    "source": "https://www.thecollector.com/mao-great-leap-forward-killed-millions/",
     "page": "https://en.wikipedia.org/wiki/Mao_Zedong",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Mao_Zedong_1950_Portrait_%283x4_cropped%29%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://cdn.thecollector.com/wp-content/uploads/2024/01/portrait-chairman-mao.jpg?quality=55&width=889",
+    "license": "",
     "licenseUrl": "",
-    "author": "Chen Zhengqing (1917–1966)"
+    "author": ""
   },
   {
     "name": "Нурлан Сабуров",
     "src": "assets/signs/portraits/nurlan-saburov.webp",
-    "caption": "Нурлан Сабуров · Yerlan Tanay · CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nurlan_saburov_(2018)_1.png",
+    "caption": "Нурлан Сабуров",
+    "source": "https://ananasposter.ru/nurlan-saburov",
     "page": "https://en.wikipedia.org/wiki/Nurlan_Saburov",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Nurlan_saburov_%282018%29_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "author": "Yerlan Tanay"
+    "original": "https://cdn.ananasposter.ru/image/cache/catalog/poster/film/76/36000-1000x830.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Джек Лондон",
@@ -629,145 +629,145 @@
   {
     "name": "Тильда Суинтон",
     "src": "assets/signs/portraits/tilda-swinton.webp",
-    "caption": "Тильда Суинтон · Elena Ternovaja · CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tilda_Swinton_at_Berlinale_2025-2.jpg",
+    "caption": "Тильда Суинтон",
+    "source": "https://medium.com/%40kate.raposo/shades-of-swinton-moulding-character-from-the-self-via-reinvention-53ad23751f49",
     "page": "https://en.wikipedia.org/wiki/Tilda_Swinton",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/Tilda_Swinton_at_Berlinale_2025-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "Elena Ternovaja"
+    "original": "https://miro.medium.com/v2/resize%3Afit%3A1400/1%2An_JEh__AchC-dCPz9334nA.jpeg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Аль Капоне",
     "src": "assets/signs/portraits/al-capone.webp",
-    "caption": "Аль Капоне · Chicago Bureau (Federal Bureau of Investigation) - Wide World Photos. · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Al_Capone_in_1930_(manually_dusted).jpg",
+    "caption": "Аль Капоне",
+    "source": "https://www.ebay.com/itm/236186442511",
     "page": "https://en.wikipedia.org/wiki/Al_Capone",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Al_Capone_in_1930_%28manually_dusted%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://i.ebayimg.com/00/s/MTYwMFgxMjA4/z/0Q0AAOSwA29Y4xYL/%24_57.JPG?set_id=8800005007",
+    "license": "",
     "licenseUrl": "",
-    "author": "Chicago Bureau (Federal Bureau of Investigation) - Wide World Photos."
+    "author": ""
   },
   {
     "name": "Иосиф Сталин",
     "src": "assets/signs/portraits/joseph-stalin.webp",
-    "caption": "Иосиф Сталин · Franklin D. Roosevelt Library Public Domain Photographs · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:StalinCropped1943.jpg",
+    "caption": "Иосиф Сталин",
+    "source": "https://www.alpersdentistry.com/dental-news/famous-people-died-from-tooth-infection",
     "page": "https://en.wikipedia.org/wiki/Joseph_Stalin",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/0/08/StalinCropped1943.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://cdn.prod.website-files.com/64e5774ca209968e9efd067c/67d74f4971bb430bfe7fa451_Joseph-Stalin-died-from-tooth-infection%20copy.webp",
+    "license": "",
     "licenseUrl": "",
-    "author": "Franklin D. Roosevelt Library Public Domain Photographs"
+    "author": ""
   },
   {
     "name": "Мишель Монахэн",
     "src": "assets/signs/portraits/michelle-monaghan.webp",
-    "caption": "Мишель Монахэн · https://www.flickr.com/photos/greg2600/ · CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Michelle_Monaghan_(42734734175)_(cropped).jpg",
+    "caption": "Мишель Монахэн",
+    "source": "https://www.mujerhoy.com/belleza/maquillaje/bases-maquillaje-niacinamida-efecto-antioxidante-iluminador-20250407173741-nt.html",
     "page": "https://en.wikipedia.org/wiki/Michelle_Monaghan",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/1/13/Michelle_Monaghan_%2842734734175%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "author": "https://www.flickr.com/photos/greg2600/"
+    "original": "https://s1.ppllstatics.com/mujerhoy/www/multimedia/202504/03/media/cortadas/base-maquillaje-niacinamida-sarahuslan-ku2B-U2301354030510opE-624x624%40MujerHoy.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Ошо",
     "src": "assets/signs/portraits/rajneesh.webp",
-    "caption": "Ошо · Sjakkelien Vollebregt · CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bhagwan_beweging_gekwetst_door_reclame-affiche_van_het_NRC_met_de_tekst_profeet,_Bestanddeelnr_933-0734-cropped.jpg",
+    "caption": "Ошо",
+    "source": "https://in.pinterest.com/pin/osho-photos-18--538039486747367257/",
     "page": "https://en.wikipedia.org/wiki/Osho",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Bhagwan_beweging_gekwetst_door_reclame-affiche_van_het_NRC_met_de_tekst_profeet%2C_Bestanddeelnr_933-0734-cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "author": "Sjakkelien Vollebregt"
+    "original": "https://i.pinimg.com/originals/5e/a4/f3/5ea4f3bbd550b4cfa30ecb7c25948036.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Дензел Вашингтон",
     "src": "assets/signs/portraits/denzel-washington.webp",
-    "caption": "Дензел Вашингтон · Gabriel Hutchinson · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Denzel_Washington_at_the_2025_Cannes_Film_Festival.jpg",
+    "caption": "Дензел Вашингтон",
+    "source": "https://entertainment.ie/person/denzel-washington/",
     "page": "https://en.wikipedia.org/wiki/Denzel_Washington",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Denzel_Washington_at_the_2025_Cannes_Film_Festival.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Gabriel Hutchinson"
+    "original": "https://images.entertainment.ie/person/jj2Gcobpopokal0YstuCQW0ldJ4.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Иван Тургенев",
     "src": "assets/signs/portraits/ivan-turgenev.webp",
-    "caption": "Иван Тургенев · Ilya Repin · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Turgenev_by_Repin.jpg",
+    "caption": "Иван Тургенев",
+    "source": "https://all.turgenev.ru/o-turgeneve/ikonografiya-i-s-turgeneva/",
     "page": "https://en.wikipedia.org/wiki/Ivan_Turgenev",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/7/72/Turgenev_by_Repin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://all.turgenev.ru/wp-content/uploads/2023/09/582611%402x-790x1024.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Ilya Repin"
+    "author": ""
   },
   {
     "name": "Сабин Тамбреа",
     "src": "assets/signs/portraits/sabin-tambrea.webp",
-    "caption": "Сабин Тамбреа · Martin Kraft · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:MJK_68689_Sabin_Tambrea_(Bayern-Empfang,_Berlinale_2020).jpg",
+    "caption": "Сабин Тамбреа",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Sabin_Tambrea",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a3/MJK_68689_Sabin_Tambrea_%28Bayern-Empfang%2C_Berlinale_2020%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Martin Kraft"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Мартин Лютер Кинг-младший",
     "src": "assets/signs/portraits/martin-luther-king-jr.webp",
-    "caption": "Мартин Лютер Кинг-младший · Hugo van Gelderen / Anefo · CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Martin_luther_king_2_cropped.jpg",
+    "caption": "Мартин Лютер Кинг-младший",
+    "source": "https://photogstory.com/2018/04/04/%E9%A6%AC%E4%B8%81%E8%B7%AF%E5%BE%B7%E9%87%91%E9%81%87%E5%88%BA%E4%BA%94%E5%8D%81%E9%80%B1%E5%B9%B4-portrait-by-yousuf-karsh/",
     "page": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Martin_luther_king_2_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "author": "Hugo van Gelderen / Anefo"
+    "original": "https://photogstory.com/wp-content/uploads/2018/04/yousuf-karsh-martin-luther-king-1962.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Борис Ельцин",
     "src": "assets/signs/portraits/boris-yeltsin.webp",
-    "caption": "Борис Ельцин · Presidential Press and Information Office · CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Boris_Yeltsin_(3x4_cropped).jpg",
+    "caption": "Борис Ельцин",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Boris_Yeltsin",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/Boris_Yeltsin_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "author": "Presidential Press and Information Office"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Кристина Хендрикс",
     "src": "assets/signs/portraits/christina-hendricks.webp",
-    "caption": "Кристина Хендрикс · Dominick D · CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Christina_Hendricks_at_PaleyFest_2014.jpg",
+    "caption": "Кристина Хендрикс",
+    "source": "https://commons.wikimedia.org/wiki/Category%3AChristina_Hendricks",
     "page": "https://en.wikipedia.org/wiki/Christina_Hendricks",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/2/26/Christina_Hendricks_at_PaleyFest_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "author": "Dominick D"
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/26/Christina_Hendricks_at_PaleyFest_2014.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Роберт Мозес",
     "src": "assets/signs/portraits/robert-moses.webp",
-    "caption": "Роберт Мозес · C.M. Stieglitz,  World Telegram staff photographer · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Robert_Moses_with_Battery_Bridge_model_(cropped).jpg",
+    "caption": "Роберт Мозес",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Robert_Moses",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Robert_Moses_with_Battery_Bridge_model_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "",
+    "license": "",
     "licenseUrl": "",
-    "author": "C.M. Stieglitz,  World Telegram staff photographer"
+    "author": ""
   },
   {
     "name": "Валентин Катаев",
     "src": "assets/signs/portraits/valentin-katayev.webp",
-    "caption": "Валентин Катаев · Unknown authorUnknown author · CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Valentin_Kataev.jpg",
+    "caption": "Валентин Катаев",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Valentin_Kataev",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/1/14/Valentin_Kataev.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "author": "Unknown authorUnknown author"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Борис Пастернак",
@@ -783,79 +783,79 @@
   {
     "name": "Рената Литвинова",
     "src": "assets/signs/portraits/renata-litvinova.webp",
-    "caption": "Рената Литвинова · Photo of press-service of Russian President · CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D0%BD%D0%B0%D1%82%D0%B0.jpg",
+    "caption": "Рената Литвинова",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Renata_Litvinova",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/8/83/%D0%A0%D0%B5%D0%BD%D0%B0%D1%82%D0%B0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "author": "Photo of press-service of Russian President"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Шадэ",
     "src": "assets/signs/portraits/sade-singer.webp",
-    "caption": "Шадэ · Thilo Parg · CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sade_Adu_1_(cropped).jpg",
+    "caption": "Шадэ",
+    "source": "https://soundcloud.com/skeptic212/sade-like-a-tattoo-skeps-jungle-edit",
     "page": "https://en.wikipedia.org/wiki/Sade_(singer)",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Sade_Adu_1_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "Thilo Parg"
+    "original": "https://i1.sndcdn.com/artworks-7NqTXxfyaBBCrvzR-okhznA-t1080x1080.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Манмохан Сингх",
     "src": "assets/signs/portraits/manmohan-singh.webp",
-    "caption": "Манмохан Сингх · Prime Minister's Office · GODL-India",
-    "source": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_the_Prime_Minister_Dr._Manmohan_Singh_(3x4_cropped).jpg",
+    "caption": "Манмохан Сингх",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Manmohan_Singh",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/7/73/Official_Portrait_of_the_Prime_Minister_Dr._Manmohan_Singh_%283x4_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "GODL-India",
-    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
-    "author": "Prime Minister's Office"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Михаил Горбачёв",
     "src": "assets/signs/portraits/mikhail-gorbachev.webp",
-    "caption": "Михаил Горбачёв · RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev.jpg: Vladimir Vyatkin / Владимир Вяткин\nderivative work: Jbarta · CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev_(crop).jpg",
+    "caption": "Михаил Горбачёв",
+    "source": "https://blogs.timesofisrael.com/the-tragedy-of-a-great-leader/",
     "page": "https://en.wikipedia.org/wiki/Mikhail_Gorbachev",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/5/57/RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev_%28crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev.jpg: Vladimir Vyatkin / Владимир Вяткин\nderivative work: Jbarta"
+    "original": "https://static.timesofisrael.com/blogs/uploads/2022/09/%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%93%D0%BE%D1%80%D0%B1%D0%B0%D1%87%D1%91%D0%B2_03-12-1989.png",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Вайнона Райдер",
     "src": "assets/signs/portraits/winona-ryder.webp",
-    "caption": "Вайнона Райдер · Harald Krichel · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Winona_Ryder-63849_(cropped).jpg",
+    "caption": "Вайнона Райдер",
+    "source": "https://www.ynet.co.il/fashion/article/bjg1ka6ja",
     "page": "https://en.wikipedia.org/wiki/Winona_Ryder",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/3/39/Winona_Ryder-63849_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Harald Krichel"
+    "original": "https://ynet-pic1.yit.co.il/picserver5/wcm_upload/2024/08/29/HJZAS52aoA/GettyImages_2168974514______________2024___Vittorio_Zunino_CelottoGetty_Images.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Леброн Джеймс",
     "src": "assets/signs/portraits/lebron-james.webp",
-    "caption": "Леброн Джеймс · Erik Drost · CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(51959977144)_(cropped2).jpg",
+    "caption": "Леброн Джеймс",
+    "source": "https://www.championat.ru/basketball/article-5808352-lebron-dzhejms-pokazal-kak-vyglyadit-ego-predmatchevaya-rutina-video.html",
     "page": "https://en.wikipedia.org/wiki/LeBron_James",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LeBron_James_%2851959977144%29_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "author": "Erik Drost"
+    "original": "https://img.championat.ru/i/e/h/17330582441175352615.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Николай Гоголь",
     "src": "assets/signs/portraits/nikolai-gogol.webp",
-    "caption": "Николай Гоголь · Sergey Lvovich Levitsky · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:NV_Gogol.png",
+    "caption": "Николай Гоголь",
+    "source": "https://www.modernista.se/bocker/petersburgsnoveller",
     "page": "https://en.wikipedia.org/wiki/Nikolai_Gogol",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/3/31/NV_Gogol.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://www.modernista.se/sites/default/files/forfattare/nikolaj_gogol_av_fyodor_antonovich_moller_1840.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Sergey Lvovich Levitsky"
+    "author": ""
   },
   {
     "name": "Михаил Булгаков",
@@ -871,111 +871,176 @@
   {
     "name": "Эмма Уотсон",
     "src": "assets/signs/portraits/emma-watson.webp",
-    "caption": "Эмма Уотсон · Georges Biard · CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg",
+    "caption": "Эмма Уотсон",
+    "source": "https://life.ru/p/979651",
     "page": "https://en.wikipedia.org/wiki/Emma_Watson",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emma_Watson_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "Georges Biard"
+    "original": "https://static.life.ru/posts/2017/03/979651/705b85de058c83d0dee18e60a8d077d0.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Джейн Гудолл",
     "src": "assets/signs/portraits/jane-goodall.webp",
-    "caption": "Джейн Гудолл · U.S. Department of State from United States · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Deputy_Secretary_Higginbottom_Poses_for_a_Photo_With_Dr._Jane_Goodall_and_the_State_Department%27s_Global_Health_Diplomacy_Director_Jordan_in_Washington_(22365513310)_(2)_(cropped_2).jpg",
+    "caption": "Джейн Гудолл",
+    "source": "https://www.herbsofgrace.co.uk/blogs/news/what-does-an-inspirational-woman-look-like",
     "page": "https://en.wikipedia.org/wiki/Jane_Goodall",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/9/98/Deputy_Secretary_Higginbottom_Poses_for_a_Photo_With_Dr._Jane_Goodall_and_the_State_Department%27s_Global_Health_Diplomacy_Director_Jordan_in_Washington_%2822365513310%29_%282%29_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://www.herbsofgrace.co.uk/cdn/shop/files/Jane_Goodall.jpg?v=1772039225&width=807",
+    "license": "",
     "licenseUrl": "",
-    "author": "U.S. Department of State from United States"
+    "author": ""
   },
   {
     "name": "Патриарх Афинагор I",
     "src": "assets/signs/portraits/athenagoras-i-of-constantinople.webp",
-    "caption": "Патриарх Афинагор I · Los Angeles Times · CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Archbishop_Athenagoras_1936.jpg",
+    "caption": "Патриарх Афинагор I",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Athenagoras_I_of_Constantinople",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Archbishop_Athenagoras_1936.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "author": "Los Angeles Times"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Анджелина Джоли",
     "src": "assets/signs/portraits/angelina-jolie.webp",
-    "caption": "Анджелина Джоли · Harald Krichel · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Angelina_Jolie-643531_(cropped).jpg",
+    "caption": "Анджелина Джоли",
+    "source": "https://celebbio.org/foreign/angelina-jolie/",
     "page": "https://en.wikipedia.org/wiki/Angelina_Jolie",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/1/12/Angelina_Jolie-643531_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Harald Krichel"
+    "original": "https://celebbio.org/wp-content/uploads/2022/11/angelina-jolie-foto-16.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Джоэл Паркинсон",
     "src": "assets/signs/portraits/joel-parkinson.webp",
-    "caption": "Джоэл Паркинсон · mpwnelson (https://www.flickr.com/people/27665308@N08/) · CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Joelparkinson.jpg",
+    "caption": "Джоэл Паркинсон",
+    "source": "https://www.billabong.com/blogs/team-mens/joel-parkinson",
     "page": "https://en.wikipedia.org/wiki/Joel_Parkinson",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Joelparkinson.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "author": "mpwnelson (https://www.flickr.com/people/27665308@N08/)"
+    "original": "https://www.billabong.com/cdn/shop/files/Joel_Parkinson_750x.jpg?v=1751478078",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   },
   {
     "name": "Ханс Кристиан Андерсен",
     "src": "assets/signs/portraits/hans-christian-andersen.webp",
-    "caption": "Ханс Кристиан Андерсен · Thora Hallager · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:HCA_by_Thora_Hallager_1869_crop.jpg",
+    "caption": "Ханс Кристиан Андерсен",
+    "source": "https://commons.wikimedia.org/wiki/File%3AC.A._Jensen_1836_-_HC_Andersen.jpg",
     "page": "https://en.wikipedia.org/wiki/Hans_Christian_Andersen",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1c/HCA_by_Thora_Hallager_1869_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c2/C.A._Jensen_1836_-_HC_Andersen.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Thora Hallager"
+    "author": ""
   },
   {
     "name": "Альберт Эйнштейн",
     "src": "assets/signs/portraits/albert-einstein.webp",
-    "caption": "Альберт Эйнштейн · Oren Jack Turner · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+    "caption": "Альберт Эйнштейн",
+    "source": "https://quotepark.com/authors/albert-einstein/",
     "page": "https://en.wikipedia.org/wiki/Albert_Einstein",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/2/28/Albert_Einstein_Head_cleaned.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://quotepark.com/media/authors/albert-einstein.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Oren Jack Turner"
+    "author": ""
   },
   {
     "name": "Эния",
     "src": "assets/signs/portraits/enya.webp",
-    "caption": "Эния · Orlando Sentinel/ Associated Press · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Enya_-_The_Orlando_Sentinel_(1989)_(cropped).jpg",
+    "caption": "Эния",
+    "source": "https://hu.pinterest.com/pin/632333603900466408/",
     "page": "https://en.wikipedia.org/wiki/Enya",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Enya_-_The_Orlando_Sentinel_%281989%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "https://i.pinimg.com/originals/5b/2d/63/5b2d636c420466836543d15baa8446df.jpg",
+    "license": "",
     "licenseUrl": "",
-    "author": "Orlando Sentinel/ Associated Press"
+    "author": ""
   },
   {
     "name": "Рамана Махарши",
     "src": "assets/signs/portraits/ramana-maharshi.webp",
-    "caption": "Рамана Махарши · G. G. Welling · Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Sri_Ramana_Maharshi_-_Portrait_-_G._G_Welling_-_1948.jpg",
+    "caption": "Рамана Махарши",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Ramana_Maharshi",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Sri_Ramana_Maharshi_-_Portrait_-_G._G_Welling_-_1948.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "Public domain",
+    "original": "",
+    "license": "",
     "licenseUrl": "",
-    "author": "G. G. Welling"
+    "author": ""
   },
   {
     "name": "Николь Кидман",
     "src": "assets/signs/portraits/nicole-kidman.webp",
-    "caption": "Николь Кидман · Martin Kraft · CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:MKr384262_Nicole_Kidman_(Women_In_Motion,_Cannes_2025).jpg",
+    "caption": "Николь Кидман",
+    "source": "",
     "page": "https://en.wikipedia.org/wiki/Nicole_Kidman",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9e/MKr384262_Nicole_Kidman_%28Women_In_Motion%2C_Cannes_2025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Martin Kraft"
+    "original": "",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
+  },
+  {
+    "name": "Джордж Буш-младший со школьниками",
+    "src": "assets/signs/portraits/bush-students.webp",
+    "caption": "Джордж Буш-младший подписывает закон No Child Left Behind в присутствии школьников, 2002 год.",
+    "source": "https://www.chalkbeat.org/2017/8/4/21102738/no-child-left-behind-is-dead-but-have-states-learned-from-it/",
+    "original": "https://www.chalkbeat.org/resizer/v2/UONT7BKAANBTDMNAAU3GEEQGEY.jpg?auth=63409b91bcee9ed49614c9bd2401af59e7c3e53bd8edfed47c1d65f8c68eaf11&height=1080&smart=true&width=1440",
+    "author": "",
+    "license": "",
+    "licenseUrl": ""
+  },
+  {
+    "name": "Дебби Аллен",
+    "src": "assets/signs/portraits/debbie-allen.webp",
+    "caption": "Дебби Аллен",
+    "source": "https://www.televisionacademy.com/bios/debbie-allen",
+    "page": "https://www.televisionacademy.com/bios/debbie-allen",
+    "original": "https://www.televisionacademy.com/files/assets/bios/debbie-allen-bio-2021-450x600.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
+  },
+  {
+    "name": "Дебби Аллен",
+    "src": "assets/signs/portraits/debbie-allen-rehearsal.webp",
+    "caption": "Дебби Аллен с ученицами на репетиции · Netflix",
+    "source": "https://www.shondaland.com/shondaland-series/debbie-allen-helped-april-watson-s-dance-dreams-come-true",
+    "page": "https://www.televisionacademy.com/bios/debbie-allen",
+    "original": "https://www.shondaland.com/api/media/file/dance-dreams-hot-chocolate-nutcracker-03-1605129020-1738296773479.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
+  },
+  {
+    "name": "Долли Партон",
+    "src": "assets/signs/portraits/dolly-parton.webp",
+    "caption": "Долли Партон",
+    "source": "https://www.countrymusichalloffame.org/hall-of-fame/dolly-parton",
+    "page": "https://www.dollyparton.com/",
+    "original": "https://cmhof.imgix.net/wp-content/uploads/2022/05/27145311/6-Rubenstein_PartonDolly_19990922_trans_03.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
+  },
+  {
+    "name": "Долли Партон",
+    "src": "assets/signs/portraits/dolly-parton-family.webp",
+    "caption": "Долли Партон с родителями",
+    "source": "https://www.dollyparton.com/news/honoring-robert-lee-parton-one-book-at-a-time",
+    "page": "https://www.dollyparton.com/",
+    "original": "https://static.dollyparton.com/f/cp/6a30ca4b409f3cc314ae21be/6a922d13c4c3270826a81405_6a5721f6216ed23b538d9af3_DadDPIL-Feature2.avif",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
+  },
+  {
+    "name": "Долли Партон",
+    "src": "assets/signs/portraits/dolly-parton-reading.webp",
+    "caption": "Долли Партон читает детям книгу «Кордурой»",
+    "source": "https://www.dollyparton.com/",
+    "page": "https://www.dollyparton.com/",
+    "original": "https://static.dollyparton.com/f/cp/6a2d1be93dcc124cd94a13b5/6a79b5477e966ba243ef09a8_DOLLY_PARTON-12-08-25_ASHTRONOT-0162.jpg",
+    "license": "",
+    "licenseUrl": "",
+    "author": ""
   }
 ]

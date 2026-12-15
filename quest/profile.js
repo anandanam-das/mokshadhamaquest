@@ -23,9 +23,6 @@ function getCharacterById(id) {
   return MOKSHA_CHARACTERS.find((item) => item.id === id) || null;
 }
 
-// Учебные блоки платформы — каждый следующий назван через санскритский
-// термин "-таттва" (см. заметку в памяти проекта). Пока построен только
-// первый; следующие два показываем как "скоро", ещё не начатые.
 const TATTVA_BLOCKS = [
   {
     id: 'graha',
@@ -55,17 +52,41 @@ const TATTVA_BLOCKS = [
   },
 ];
 
+function signsProgress(telegramId) {
+  let progress;
+  try {
+    progress = JSON.parse(localStorage.getItem(window.MOKSHA_SIGNS_WORLD.storageKey + ':' + telegramId));
+  } catch { /* Invalid local data should not block the cabinet. */ }
+  const rooms = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
+  const restored = rooms.filter(key => progress?.[key + 'Restored'] === true).length;
+  const teachers = Number(progress?.bhriguFinished === true) + Number(progress?.varunaFinished === true);
+  return { restored, teachers, percent: Math.round(100 * (restored + teachers) / (rooms.length + 2)) };
+}
+
 function renderTattvaPath(percent, courseComplete) {
+  const state = getUserState();
   const container = document.getElementById('tattvaPath');
   container.innerHTML = TATTVA_BLOCKS.map((block) => {
-    if (block.locked) {
+    if (block.id === 'rashi' && state.hasSignsAccess) {
+      const signs = signsProgress(state.telegramId);
+      return `
+        <div class="tattva-block is-active">
+          <span class="tattva-block-sanskrit">${block.sanskrit}</span>
+          <strong class="tattva-block-title">${block.title}</strong>
+          <span class="tattva-block-subtitle">${block.subtitle}</span>
+          <div class="tattva-block-progress"><div class="tattva-block-progress-fill" style="width:${signs.percent}%"></div></div>
+          <span class="tattva-block-status">Вводные уроки · ${signs.teachers}/2<br>Залы · ${signs.restored}/12</span>
+          <small>Прогресс в этом браузере</small>
+        </div>`;
+    }
+    if (block.locked || (block.id === 'graha' && state.hasPlanetsAccess === false && !courseComplete && !percent)) {
       return `
         <div class="tattva-block is-locked">
           <span class="tattva-block-lock">🔒</span>
           <span class="tattva-block-sanskrit">${block.sanskrit}</span>
           <strong class="tattva-block-title">${block.title}</strong>
           <span class="tattva-block-subtitle">${block.subtitle}</span>
-          <span class="tattva-block-status">Откроется позже</span>
+          <span class="tattva-block-status">${block.id === 'bhava' ? 'Откроется позже' : 'Нет доступа'}</span>
         </div>
       `;
     }
@@ -322,44 +343,47 @@ function renderCharacterPreview(candidateId, currentPlanetId, onConfirm) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const state = getUserState();
+document.addEventListener('DOMContentLoaded', async () => {
+  let state = getUserState();
   if (!state.telegramId) {
     window.location.href = 'login.html';
     return;
   }
-
-  const currentBlock = state.activeBlock === 'signs' ? 'signs' : 'planets';
-  const returnPath = currentBlock === 'signs' ? 'signs-preview.html' : 'village.html';
-  document.querySelectorAll('[data-return-to-course]').forEach(link => {
-    link.href = returnPath;
-  });
-  document.getElementById(currentBlock === 'signs' ? 'signsCourseLink' : 'planetsCourseLink')
-    .setAttribute('aria-current', 'true');
 
   if (!isLocalDevHost()) {
     const panel = document.getElementById('courseAccessPanel');
     const status = document.getElementById('courseAccessStatus');
     panel.hidden = false;
     status.textContent = 'Проверяем доступ к блокам…';
-    checkSubscription().then((access) => {
-      document.getElementById('planetsCourseLink').hidden = !access.hasPlanetsAccess;
-      document.getElementById('signsCourseLink').hidden = !access.hasSignsAccess;
-      document.getElementById('signsCourseStatus').hidden = !access.hasSignsAccess;
-      if (access.signsPaused && currentBlock === 'signs' && access.hasPlanetsAccess) {
-        document.querySelectorAll('[data-return-to-course]').forEach(link => {
-          link.href = 'village.html';
-        });
-        document.getElementById('signsCourseLink').removeAttribute('aria-current');
-        document.getElementById('planetsCourseLink').setAttribute('aria-current', 'true');
+    try {
+      const access = await checkSubscription();
+      const { hasPlanetsAccess, hasSignsAccess } = access;
+      if (String(access.telegramId) !== String(state.telegramId) || (!hasPlanetsAccess && !hasSignsAccess)) {
+        location.replace('checking.html');
+        return;
       }
-      status.textContent = access.unavailableBlocks?.length
-        ? 'Доступ к одному из блоков сейчас не удалось проверить.'
-        : access.hasPlanetsAccess || access.hasSignsAccess ? '' : 'Доступ к учебным блокам закрыт.';
-    }).catch(() => {
-      status.textContent = 'Не удалось проверить доступ. Попробуй обновить страницу.';
-    });
+      const activeBlock = hasSignsAccess && (!hasPlanetsAccess || state.activeBlock === 'signs') ? 'signs' : 'planets';
+      state = setUserState({ hasPlanetsAccess, hasSignsAccess, activeBlock });
+      document.getElementById('planetsCourseLink').hidden = !hasPlanetsAccess;
+      document.getElementById('signsCourseLink').hidden = !hasSignsAccess;
+      status.textContent = access.unavailableBlocks?.length ? 'Участие в одном из чатов сейчас не удалось проверить.' : '';
+      if (!hasPlanetsAccess && !Object.keys(state.taskProgress || {}).length) {
+        document.querySelector('.cabinet-layout').hidden = true;
+        document.getElementById('certificatePanel').hidden = true;
+      }
+    } catch (error) {
+      if (error.status === 401) location.replace('login.html');
+      status.textContent = 'Не удалось проверить доступ. Обнови страницу.';
+      document.querySelectorAll('[data-return-to-course]').forEach(link => link.href = 'checking.html');
+      return;
+    }
   }
+  const currentBlock = state.activeBlock === 'signs' ? 'signs' : 'planets';
+  document.querySelectorAll('[data-return-to-course]').forEach(link => {
+    link.href = currentBlock === 'signs' ? 'signs-preview.html' : 'village.html';
+  });
+  document.getElementById(currentBlock === 'signs' ? 'signsCourseLink' : 'planetsCourseLink')
+    .setAttribute('aria-current', 'true');
 
   const greeting = document.getElementById('cabinetGreeting');
   const { courseComplete, percent } = renderProgress(state);

@@ -109,6 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   if ((requestedBlock === 'signs' && access.hasSignsAccess) || !access.hasPlanetsAccess) {
+    setUserState({activeBlock: 'signs'});
     window.location.href = 'signs-preview.html';
     return;
   }
@@ -119,6 +120,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  setUserState({activeBlock: 'planets'});
   if (!updated.hasSeenPrologue && hasStartedQuest(updated)) {
     updated = setUserState({ hasSeenPrologue: true });
   }
