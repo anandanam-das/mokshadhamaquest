@@ -270,15 +270,18 @@
         ui.mistake('Посмотри, какой знак стоит перед пустым сектором, и попробуй ещё раз.');
         return;
       }
+      const keyboardFocus = item.matches(':focus-visible');
+      const neighbor = item.nextElementSibling || item.previousElementSibling;
       place();
-      item.disabled = true;
+      item.remove();
       if (index === signs.length) {
+        options.remove();
         prompt.textContent = 'Круг собран';
         ui.success('Двенадцать секторов по 30° образуют круг в 360°.');
       } else {
         prompt.textContent = 'Заполни сектор ' + index * 30 + '°–' + (index + 1) * 30 + '°';
         ui.note('Сектор на месте.');
-        [...options.children].find(node => !node.disabled)?.focus();
+        if (keyboardFocus) neighbor?.focus({ preventScroll: true });
       }
     });
     ui.board.append(options);
