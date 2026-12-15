@@ -33,7 +33,7 @@ function response() {
 test('private bot offers only one Mini App button and signed launch establishes a session', async t => {
   const old = process.env;
   process.env = { ...old, TELEGRAM_BOT_TOKEN:'bot', TELEGRAM_WEBHOOK_SECRET:'hook',
-    SESSION_SECRET:'test-key', SITE_URL:'https://example.org' };
+    SESSION_SECRET:'test-key', SITE_URL:'https://moksha-education.com' };
   t.after(() => { process.env = old; });
   let buttons;
   t.mock.method(global,'fetch',async (_,options) => {
@@ -42,7 +42,7 @@ test('private bot offers only one Mini App button and signed launch establishes 
   });
   await webhook({ method:'POST',headers:{'x-telegram-bot-api-secret-token':'hook'},
     body:{message:{chat:{type:'private',id:123},from:{id:123,first_name:'Test'},text:'/start auth'}}},response());
-  assert.deepEqual(buttons, [[{text:'Открыть сайт', web_app:{url:'https://example.org/quest/checking.html?from=telegram'}}]]);
+  assert.deepEqual(buttons, [[{text:'Открыть сайт', web_app:{url:'https://www.moksha-education.com/quest/checking.html?from=telegram'}}]]);
   const mini = response();
   callback({method:'POST',headers:{'content-type':'application/json'},body:{initData:launch()}},mini);
   assert.equal(mini.code,204);

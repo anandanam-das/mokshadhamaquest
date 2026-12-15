@@ -19,9 +19,10 @@ module.exports = async (req, res) => {
   const text = message && message.text;
 
   if (message?.chat?.type === 'private' && typeof text === 'string' && text.startsWith('/start')) {
-    const appUrl = new URL('/quest/checking.html?from=telegram', SITE_URL).href;
+    const appUrl = new URL('/quest/checking.html?from=telegram', SITE_URL);
+    if (appUrl.hostname === 'moksha-education.com') appUrl.hostname = 'www.moksha-education.com';
     await sendMessage(TELEGRAM_BOT_TOKEN, message.chat.id, 'Нажмите кнопку ниже, чтобы войти в MOKSHA EDUCATION.', {
-      inline_keyboard: [[{ text: 'Открыть сайт', web_app: { url: appUrl } }]],
+      inline_keyboard: [[{ text: 'Открыть сайт', web_app: { url: appUrl.href } }]],
     });
   }
 
