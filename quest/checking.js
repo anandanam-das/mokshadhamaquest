@@ -24,16 +24,53 @@ document.addEventListener('DOMContentLoaded', async () => {
   // в state.js) доступ считается всегда выданным, без обращения к
   // серверу. На проде этот блок не выполняется, реальная проверка не
   // меняется.
-  if (params.get('from') === 'telegram') {
+  // The short-lived ticket travels in the fragment, outside HTTP logs.
+  const ticket = new URLSearchParams(location.hash.slice(1)).get('browserTicket');
+  if (ticket) {
+    history.replaceState({}, '', location.pathname);
+    try {
+      const login = await fetch('/api/auth/telegram-callback', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ browserTicket: ticket }),
+      });
+      if (!login.ok) throw Error('login_failed');
+      sessionStorage.removeItem(QUEST_TOKEN_KEY);
+    } catch {
+      checkingView.querySelector('.checking-spinner').hidden = true;
+      checkingView.querySelector('.checking-text').textContent =
+        'Не удалось войти. Открой «Открыть сайт» в боте ещё раз.';
+      return;
+    }
+  } else if (params.get('from') === 'telegram') {
     try {
       const app = await window.mokshaMiniReady;
       if (!app?.initData) throw Error('missing_launch');
       const result = await fetch('/api/auth/telegram-callback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ initData: app.initData }),
+        body: JSON.stringify({ initData: app.initData, openInBrowser: !!window.mokshaDesktopTelegram }),
       });
       if (!result.ok) throw Error('login_failed');
+      if (window.mokshaDesktopTelegram) {
+        const { browserTicket } = await result.json();
+        if (!browserTicket) throw Error('missing_ticket');
+        const url = new URL('/quest/checking.html', location.origin);
+        url.hash = new URLSearchParams({browserTicket}).toString();
+        const loader = checkingView.querySelector('.checking-loader');
+        const heading = document.createElement('h1');
+        heading.textContent = 'MOKSHA EDUCATION';
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'btn btn-primary';
+        open.textContent = 'Открыть в браузере';
+        open.addEventListener('click', () => app.openLink(url.href));
+        loader.replaceChildren(heading, open);
+        setTimeout(() => {
+          open.disabled = true;
+          open.textContent = 'Для входа снова нажми «Открыть сайт» в боте';
+        }, 115000);
+        return;
+      }
       sessionStorage.removeItem(QUEST_TOKEN_KEY);
       params.delete('from');
       history.replaceState({}, '', location.pathname + (params.size ? '?' + params : ''));

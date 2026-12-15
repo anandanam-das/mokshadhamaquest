@@ -6,10 +6,22 @@
   try { active ||= sessionStorage.getItem(marker) === '1'; } catch {}
   if (!active) return;
 
+  function isMobile(app) {
+    if (['ios', 'android', 'android_x'].includes(app.platform)) return true;
+    if (['tdesktop', 'macos', 'unigram'].includes(app.platform)) return false;
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  }
+
   function prepare() {
     const app = window.Telegram?.WebApp;
     if (!app?.initData) return null;
     try { sessionStorage.setItem(marker, '1'); } catch {}
+    if (!isMobile(app)) {
+      window.mokshaDesktopTelegram = true;
+      app.ready();
+      if (app.isFullscreen && app.isVersionAtLeast('8.0')) app.exitFullscreen?.();
+      return app;
+    }
     const root = document.documentElement;
     root.dataset.telegramMini = '';
     const supportsFullscreen = app.isVersionAtLeast('8.0');

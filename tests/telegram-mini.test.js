@@ -23,6 +23,7 @@ test('only fresh signed launches are accepted', () => {
 
 function response() {
   return {
+    json(data) { this.data = data; },
     setHeader(k,v) { this[k] = v; },
     status(code) { this.code = code; return this; },
     writeHead(code) { this.code = code; },
@@ -47,4 +48,26 @@ test('private bot offers only one Mini App button and signed launch establishes 
   callback({method:'POST',headers:{'content-type':'application/json'},body:{initData:launch()}},mini);
   assert.equal(mini.code,204);
   assert.equal(jwt.verify(mini['Set-Cookie'].split(';')[0].split('=')[1],'test-key').id,123);
+});
+
+test('desktop hands a short-lived verified identity to the browser', t => {
+  const old = process.env;
+  process.env = {...old, TELEGRAM_BOT_TOKEN:'bot', SESSION_SECRET:'test-key'};
+  t.after(() => { process.env = old; });
+  const post = body => {
+    const res = response();
+    callback({method:'POST',headers:{'content-type':'application/json'},body},res);
+    return res;
+  };
+  assert.equal(post({initData:'invalid',openInBrowser:true}).code,401);
+  const desktop = post({initData:launch(),openInBrowser:true});
+  assert.equal(desktop.code,200);
+  assert.equal(desktop['Set-Cookie'],undefined);
+  const {browserTicket} = desktop.data;
+  const payload = jwt.verify(browserTicket,'test-key',{audience:'quest-browser'});
+  assert.equal(payload.exp-payload.iat,120);
+  assert.equal(post({browserTicket:browserTicket+'invalid'}).code,401);
+  const browser = post({browserTicket});
+  assert.equal(browser.code,204);
+  assert.equal(jwt.verify(browser['Set-Cookie'].split(';')[0].split('=')[1],'test-key').id,'123');
 });

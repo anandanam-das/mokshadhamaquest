@@ -10,8 +10,28 @@ module.exports = (req, res) => {
   if (req.method === 'POST') {
     if (!SESSION_SECRET || !process.env.TELEGRAM_BOT_TOKEN) return res.status(500).end();
     if (req.headers['content-type']?.split(';')[0] !== 'application/json') return res.status(415).end();
+    if (typeof req.body?.browserTicket === 'string') {
+      try {
+        const ticket = jwt.verify(req.body.browserTicket, SESSION_SECRET, {
+          algorithms: ['HS256'], audience: 'quest-browser', maxAge: '2m',
+        });
+        if (!ticket.sub || typeof ticket.first_name !== 'string') return res.status(401).end();
+        setSession(res, { ...ticket, id: ticket.sub }, SESSION_SECRET);
+        return res.status(204).end();
+      } catch {
+        return res.status(401).end();
+      }
+    }
     const user = verifyLaunch(req.body?.initData, process.env.TELEGRAM_BOT_TOKEN);
     if (!user) return res.status(401).end();
+    if (req.body.openInBrowser === true) {
+      const browserTicket = jwt.sign(
+        { first_name: user.first_name, username: user.username },
+        SESSION_SECRET,
+        { subject: String(user.id), audience: 'quest-browser', expiresIn: '2m' }
+      );
+      return res.status(200).json({ browserTicket });
+    }
     setSession(res, user, SESSION_SECRET);
     return res.status(204).end();
   }
