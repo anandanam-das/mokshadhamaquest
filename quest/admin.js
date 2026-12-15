@@ -149,6 +149,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  document.getElementById('adminSignsReturn').hidden = state.activeBlock !== 'signs';
+
   try {
     const overview = await fetchAdminOverview();
     renderAdminTable(overview);

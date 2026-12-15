@@ -22,11 +22,17 @@ if (!local) {
     }
     storageKey = world.storageKey + ':' + access.telegramId;
     document.getElementById('onlinePreviewLabel').hidden = false;
-    document.getElementById('signsCabinetLink').hidden = false;
     if (String(getUserState().telegramId) !== String(access.telegramId)) {
       location.replace('checking.html?block=signs');
       return;
     }
+    const cabinet = document.getElementById('signsCabinetLink');
+    if (isAdminTelegramId(access.telegramId)) {
+      cabinet.href = 'admin.html';
+      cabinet.setAttribute('aria-label', 'Кабинет администратора');
+      cabinet.querySelector('span').textContent = 'Админка';
+    }
+    cabinet.hidden = false;
   } catch (error) {
     if (error.status === 401) location.replace('login.html');
     else root.textContent = 'Не удалось проверить доступ. Обнови страницу или попробуй позже.';
