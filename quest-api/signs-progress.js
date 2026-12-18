@@ -26,6 +26,14 @@ function normalize(value) {
     if (!data[done] && Number.isInteger(value[key]) && value[key] > 0 && value[key] <= limit) {
       data[key] = value[key];
     }
+    const step = data[key] || 0;
+    const round = value[name + 'Round'];
+    const total = name === 'varuna' ? [4, 3, 3, 2, 4][step] : name === 'kailash' ? (step === 1 ? 9 : 0) : 3;
+    if (!data[done] && step < limit && round?.step === step && round.total === total &&
+        Number.isInteger(round.done) && round.done >= 0 && round.done < total &&
+        Number.isSafeInteger(round.attempt) && round.attempt >= 0) {
+      data[name + 'Round'] = { step, total, done: round.done, attempt: round.attempt };
+    }
   }
   return data;
 }
@@ -40,8 +48,14 @@ function merge(current, incoming, revision) {
     const key = name + 'LessonStep';
     if (merged[done]) delete merged[key];
     else if (previous[key]) merged[key] = Math.max(previous[key], next[key] || 0);
+    const field = name + 'Round';
+    const step = merged[key] || 0;
+    const candidates = [previous[field], next[field]].filter(item => item?.step === step);
+    if (merged[done] || !candidates.length) delete merged[field];
+    else merged[field] = candidates.sort((a, b) => b.attempt - a.attempt || b.done - a.done)[0];
   }
-  const covers = data => Object.keys(merged).every(k => merged[k] === data[k]);
+  const covers = data => Object.keys(merged).every(k => merged[k] === data[k] ||
+    (k.endsWith('Round') && JSON.stringify(merged[k]) === JSON.stringify(data[k])));
   const version = current.revision || 0;
   const stage = stages.has(incoming.stage) && covers(next) &&
     (!current.stage || !covers(previous) || revision === version)
@@ -92,6 +106,7 @@ function summarizeSigns(value) {
   if (!value?.stage && !Object.keys(progress).length) return null;
   const items = lessons.map(([key, flag, total]) => ({
     key, total,
+    round: progress[key + "Round"] || null,
     heard: !!progress[key + 'LectureHeard'],
     complete: !!progress[flag],
     done: progress[flag] ? total : progress[key + 'LessonStep'] || 0,

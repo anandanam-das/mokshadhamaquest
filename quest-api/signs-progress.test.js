@@ -70,3 +70,30 @@ test('first save creates a profile only for the authenticated player and keeps p
   await save({ stage: 'kailash', kailashLessonStep: 2 });
   assert.equal((await save({})).kailashLessonStep, 6);
 });
+
+test('rounds resume without counting the entire task or rolling back on older devices', () => {
+  const round = (done, attempt = 0) => ({ step: 0, done, total: 4, attempt });
+  const initial = merge({}, { stage: 'coast', varunaRound: round(1) });
+  const saved = merge(initial, { varunaRound: round(3) });
+  assert.equal(summarizeSigns(saved).doneTasks, 0);
+  assert.deepEqual(summarizeSigns(saved).lessons[1].round, round(3));
+  assert.equal(merge(saved, initial), saved);
+  assert.equal(merge(saved, {stage: 'coast'}), saved);
+  const restart = merge(saved, {varunaRound: round(0, 1)});
+  assert.equal(merge(restart, saved), restart);
+  const finished = merge(restart, {varunaLessonStep: 1});
+  assert.equal(finished.varunaRound, undefined);
+  assert.equal(merge(finished, saved), finished);
+  assert.equal(summarizeSigns(finished).doneTasks, 1);
+});
+
+test('round counts match the active task, including sign quizzes and the zodiac wheel', () => {
+  const round = {step: 1, done: 2, total: 3, attempt: 0};
+  const progress = merge({}, {ariesLessonStep: 1, ariesRound: round, varunaRound: round,
+    kailashLessonStep: 1, kailashRound: {...round, total: 9}, leoRound: {...round, step: 0, done: 3}});
+  assert.deepEqual(progress.ariesRound, round);
+  assert.equal(progress.varunaRound, undefined);
+  assert.equal(progress.kailashRound.done, 2);
+  assert.equal(progress.leoRound, undefined);
+  assert.equal(merge(progress, {ariesRestored: true}).ariesRound, undefined);
+});

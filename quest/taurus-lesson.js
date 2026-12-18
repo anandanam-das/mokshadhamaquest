@@ -593,7 +593,7 @@
           card.timeline.forEach(row=>list.append(element('dt','',row.period),element('dd','',row.text)));
           timeline.append(list); ui.board.append(timeline);
         }
-        ui.board.append(window.MokshaSignLessons.interpretation(card),window.MokshaLessons.navigationButton('Перейти к тесту',()=>showQuestion(0),true));
+        ui.board.append(window.MokshaSignLessons.interpretation(card),window.MokshaLessons.navigationButton('Перейти к тесту',()=>showQuestion(ui.resume(card.questions.length)),true));
       }
       function showQuestion(index) {
         ui.board.replaceChildren(); ui.note('');
@@ -606,6 +606,7 @@
           if(selected!==question.answer){ ui.mistake('Неверно. Попробуй другой вариант.'); return; }
           answered=true;
           if(index<card.questions.length-1){
+            ui.checkpoint(index + 1, card.questions.length);
             ui.note(question.explanation ? 'Верно! '+question.explanation : 'Верно!');
             const next=window.MokshaLessons.navigationButton('Следующий вопрос',()=>showQuestion(index+1),true);
             ui.board.append(next); ui.focusNext(next);
@@ -616,7 +617,8 @@
         group.classList.add('lesson-answer-list');
         ui.board.append(group,window.MokshaLessons.navigationButton('← Вернуться к материалу',showMaterial));
       }
-      showMaterial();
+      const resume = ui.resume(card.questions.length);
+      if (resume) showQuestion(resume); else showMaterial();
     }};
   }
   window.taurusLesson=create({

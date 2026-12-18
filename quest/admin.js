@@ -24,7 +24,7 @@ function escapeText(value) {
 function signsCell(signs) {
   if (!signs) return 'Нет данных';
   const rows = signs.lessons.map(item =>
-    `<div><span>${lessonNames[item.key]}</span><span>${item.heard ? '✓' : '—'} · ${item.done}/${item.total}</span></div>`
+    `<div><span>${lessonNames[item.key]}${item.round?.done ? '<small>Задание ' + (item.done + 1) + ' · ' + item.round.done + ' из ' + item.round.total + '</small>' : ''}</span><span>${item.heard ? '✓' : '—'} · ${item.done}/${item.total}</span></div>`
   ).join('');
   return `<details>
     <summary>${signs.doneTasks || signs.heard ? 'Задания ' + signs.doneTasks + '/' + signs.totalTasks : 'Блок открыт'}</summary>

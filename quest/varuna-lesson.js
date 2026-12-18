@@ -10,7 +10,7 @@
 
   function stages(taskList) {
     return { play(ui) {
-      let round = 0;
+      let round = ui.resume(taskList.length);
       function show() {
         ui.board.replaceChildren();
         ui.board.append(element('p', 'lesson-kicker', 'Раунд ' + (round + 1) + ' из ' + taskList.length));
@@ -22,6 +22,7 @@
               return;
             }
             [...ui.board.children].forEach(node => { node.inert = true; });
+            ui.checkpoint(round + 1, taskList.length);
             ui.note(message);
             const next = window.MokshaLessons.navigationButton('Следующий раунд', () => { round++; ui.note(''); show(); }, true);
             ui.board.append(next);

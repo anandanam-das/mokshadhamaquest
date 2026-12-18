@@ -70,7 +70,7 @@ function signsProgress(telegramId) {
     const step = progress?.[key + 'LessonStep'];
     const complete = progress?.[flag] === true;
     const count = complete ? total : Number.isInteger(step) ? Math.max(0, Math.min(total, step)) : 0;
-    return { name, count, total, complete, heard: progress?.[key + 'LectureHeard'] === true };
+    return { name, count, total, complete, round: progress?.[key + 'Round'], heard: progress?.[key + 'LectureHeard'] === true };
   });
   const heard = lessons.filter(lesson => lesson.heard).length;
   const restored = lessons.slice(2).filter(item => item.complete).length;
@@ -99,6 +99,11 @@ function renderSignsProgress(signs) {
       const heard = document.createElement('small');
       heard.textContent = 'Лекция прослушана';
       name.append(document.createElement('br'), heard);
+    }
+    if (lesson.round?.done && lesson.round.step === lesson.count && !lesson.complete) {
+      const detail = document.createElement('small');
+      detail.textContent = 'Задание ' + (lesson.count + 1) + ' · пройдено ' + lesson.round.done + ' из ' + lesson.round.total;
+      name.append(document.createElement('br'), detail);
     }
     const mark = document.createElement('span');
     mark.className = 'cabinet-planet-mark';

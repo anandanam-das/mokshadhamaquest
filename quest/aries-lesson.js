@@ -476,7 +476,7 @@
 
           ui.board.append(window.MokshaSignLessons.interpretation(card),window.MokshaLessons.navigationButton('Перейти к тесту', () => {
             stage = 1;
-            renderQuestion(0);
+            renderQuestion(ui.resume(card.questions.length));
           }, true));
         }
 
@@ -494,6 +494,7 @@
             if (oi === q.answer) {
               answered = true;
               if (qi < card.questions.length - 1) {
+                ui.checkpoint(qi + 1, card.questions.length);
                 ui.note(q.explanation ? 'Верно! '+q.explanation : 'Верно!');
                 const nextBtn = window.MokshaLessons.navigationButton('Следующий вопрос', () => renderQuestion(qi + 1), true);
                 ui.board.append(nextBtn);
@@ -513,7 +514,8 @@
           ui.board.append(backBtn);
         }
 
-        renderMaterial();
+        const resume = ui.resume(card.questions.length);
+        if (resume) renderQuestion(resume); else renderMaterial();
       }
     };
   }

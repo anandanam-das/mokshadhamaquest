@@ -260,11 +260,12 @@
       index++;
       label.textContent = (index * 30) + '° / 360°';
     }
-    place(); place(); place();
+    const placed = ui.resume(9);
+    for (let i = 0; i < 3 + placed; i++) place();
     ui.board.append(wheel);
-    const prompt = element('p', 'lesson-reading', 'Заполни сектор 90°–120°');
+    const prompt = element('p', 'lesson-reading', 'Заполни сектор ' + index * 30 + '°–' + (index + 1) * 30 + '°');
     ui.board.append(prompt);
-    const pool = [8, 4, 10, 6, 3, 9, 5, 11, 7];
+    const pool = [8, 4, 10, 6, 3, 9, 5, 11, 7].filter(i => i >= index);
     const options = choiceButtons(pool.map(i => glyphs[i] + ' ' + signs[i]), (choice, item) => {
       if (pool[choice] !== index) {
         ui.mistake('Посмотри, какой знак стоит перед пустым сектором, и попробуй ещё раз.');
@@ -280,6 +281,7 @@
         ui.success('Двенадцать секторов по 30° образуют круг в 360°.');
       } else {
         prompt.textContent = 'Заполни сектор ' + index * 30 + '°–' + (index + 1) * 30 + '°';
+        ui.checkpoint(index - 3, 9);
         ui.note('Сектор на месте.');
         if (keyboardFocus) neighbor?.focus({ preventScroll: true });
       }
@@ -565,7 +567,7 @@
       return Number.isInteger(value) && value >= 0 && value <= steps.length ? value : 0;
     }
 
-    const createTaskList = function ({ progress, completed, onSelect, open, preview = false }) {
+    const createTaskList = function ({ progress, completed, round, onSelect, open, preview = false }) {
       const available = completed ? steps.length : validProgress(progress);
       const panel = element('details', 'kailash-tasks', '');
       panel.open = open;
@@ -576,7 +578,9 @@
         const item = element('li', '', '');
         const done = index < available;
         const next = index === available;
-        const status = done ? 'Пройдено' : next ? 'Текущее' : preview ? 'Пробное' : 'Закрыто';
+        const status = done ? 'Пройдено' : next && round?.step === index && round.done
+          ? 'Пройдено ' + round.done + ' из ' + round.total
+          : next ? 'Текущее' : preview ? 'Пробное' : 'Закрыто';
         // Replays count again only once the learner reaches the current task.
         const progressFrom = completed || index > available ? Infinity : available;
         const entry = navigationButton('', () => onSelect(index, progressFrom), next);
@@ -595,7 +599,7 @@
       return panel;
     };
 
-    const render = function (root, { onTasks, onFinish, onProgress, onSuccess, startAt, progressFrom = 0 }) {
+    const render = function (root, { onTasks, onFinish, onProgress, getRound, onRound, onSuccess, startAt, progressFrom = 0 }) {
       let index = validProgress(startAt);
       async function returnToTasks() {
         await onTasks();
@@ -606,6 +610,11 @@
         const target = item && !item.disabled ? item : panel.querySelector('summary');
         target.focus({preventScroll:true});
         target.scrollIntoView({block:'center',behavior:'instant'});
+      }
+      function restart(message) {
+        const saved = getRound?.(index);
+        if (saved?.done && index >= progressFrom) onRound(index, 0, saved.total);
+        render(message);
       }
       function render(notice = '') {
         const page = element('section', 'kailash-lesson', '');
@@ -623,7 +632,7 @@
           let mistakes = 0;
           const tools = element('div', 'lesson-attempts', '');
           const counter = element('span', '', 'Ошибки: 0 из ' + maxMistakes);
-          tools.append(counter, navigationButton('Начать задание заново', () => render('Задание начато заново.')));
+          tools.append(counter, navigationButton('Начать задание заново', () => restart('Задание начато заново.')));
           const progress = document.createElement('progress');
           progress.max = steps.length;
           progress.value = index + 1;
@@ -682,12 +691,19 @@
           }
           const ui = {
             board,
+            resume(total) {
+              const saved = getRound?.(index);
+              return saved?.total === total && saved.done < total ? saved.done : 0;
+            },
+            checkpoint(done, total) {
+              if (index >= progressFrom && board.isConnected && !board.inert) onRound?.(index, done, total);
+            },
             note: feedback,
             focusNext,
             mistake(message) {
               mistakes++;
               if (mistakes === maxMistakes) {
-                render('Три неверных ответа. Задание начинается заново. ' + message);
+                restart('Три неверных ответа. Задание начинается заново. ' + message);
                 return;
               }
               counter.textContent = 'Ошибки: ' + mistakes + ' из ' + maxMistakes;

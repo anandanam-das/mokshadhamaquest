@@ -51,6 +51,7 @@ try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}');}catch{saved={};}
 if(local && new URLSearchParams(location.search).get('restart')==='1'){saved={};localStorage.removeItem(storageKey);history.replaceState({},'',location.pathname);}
 let state={entered:true,stage:['shiva','map','kailash','shiva-depths','coast','shiva-indra','indra','aries','mangala','indra-taurus','shukra','taurus','indra-gemini','budha','gemini','indra-cancer','cancer','indra-leo','leo','indra-virgo','virgo','indra-libra','libra','indra-scorpio','scorpio','indra-sagittarius','guru','sagittarius','shani','capricorn','aquarius','pisces','indra-capricorn','indra-aquarius','indra-pisces'].includes(saved.stage)?saved.stage:'shiva',bhriguFinished:(saved.bhriguFinished ?? saved.testBhriguFinished)===true,varunaFinished:(saved.varunaFinished ?? saved.testVarunaFinished)===true,indraJoined:saved.indraJoined===true,ariesRestored:saved.ariesRestored===true,taurusUnlocked:saved.taurusUnlocked===true,taurusRestored:saved.taurusRestored===true,geminiUnlocked:saved.geminiUnlocked===true,geminiRestored:saved.geminiRestored===true,cancerUnlocked:saved.cancerUnlocked===true,cancerRestored:saved.cancerRestored===true,leoUnlocked:saved.leoUnlocked===true,leoRestored:saved.leoRestored===true,virgoUnlocked:saved.virgoUnlocked===true,virgoRestored:saved.virgoRestored===true,libraUnlocked:saved.libraUnlocked===true,libraRestored:saved.libraRestored===true,scorpioUnlocked:saved.scorpioUnlocked===true,scorpioRestored:saved.scorpioRestored===true,sagittariusUnlocked:saved.sagittariusUnlocked===true,sagittariusRestored:saved.sagittariusRestored===true,capricornUnlocked:saved.capricornUnlocked===true,capricornRestored:saved.capricornRestored===true,aquariusUnlocked:saved.aquariusUnlocked===true,aquariusRestored:saved.aquariusRestored===true,piscesUnlocked:saved.piscesUnlocked===true,piscesRestored:saved.piscesRestored===true};
 for (const key of ['kailash', 'varuna', ...signOrder]) {
+  if (saved[key + 'Round']) state[key + 'Round'] = saved[key + 'Round'];
   if (saved[key + 'LectureHeard'] === true) state[key + 'LectureHeard'] = true;
 }
 state.kailashLessonStep = saved.kailashLessonStep;
@@ -176,8 +177,28 @@ const courseRooms={
   libra:{name:'Весов',next:'scorpio'},scorpio:{name:'Скорпиона',next:'sagittarius'},sagittarius:{name:'Стрельца',next:'capricorn'},
   capricorn:{name:'Козерога',next:'aquarius'},aquarius:{name:'Водолея',next:'pisces'},pisces:{name:'Рыб'}
 };
+function lessonProgress(key) {
+  const field = key + 'Round';
+  const stepKey = key + 'LessonStep';
+  return {
+    getRound: index => state[field]?.step === index ? state[field] : null,
+    onRound(index, done, total) {
+      if (index !== (state[stepKey] || 0)) return;
+      const attempt = (state[field]?.attempt || 0) + (done === 0 ? 1 : 0);
+      state[field] = { step: index, done, total, attempt };
+      save();
+    },
+    onProgress(step) {
+      if (step <= (state[stepKey] || 0)) return;
+      state[stepKey] = step;
+      delete state[field];
+      save();
+    },
+  };
+}
+
 function lessonList(game, key, options) {
-  const panel = game.createTaskList(options);
+  const panel = game.createTaskList({...options, round: state[key + 'Round']});
   const content = panel.querySelector('.kailash-tasks-content');
   const flag = key + 'LectureHeard';
   // Preserve access for pupils who started before lecture checks were added.
@@ -246,7 +267,7 @@ async function openCourseLesson(sign,renderRoom,startAt=state[sign+'LessonStep']
     setView(false);save();
     lesson.render(root,{startAt,progressFrom,onTasks:()=>showHallTasks(renderRoom),
       onSuccess:companion.celebrate,
-      onProgress:step=>{state[sign+'LessonStep']=step;save();},
+      ...lessonProgress(sign),
       onFinish:()=>{
         state[sign+'Restored']=true;delete state[sign+'LessonStep'];save();renderRoom();
         const scene=root.querySelector('.location-scene');const image=scene?.querySelector('img');
@@ -557,7 +578,7 @@ function openLocationLesson(id,startAt,progressFrom=0) {
    renderLocation(id,{tasksOpen:true});
   },
   onSuccess:companion.celebrate,
-  onProgress:step=>{state[lesson.progress]=step;save();},
+  ...lessonProgress(id === 'coast' ? 'varuna' : 'kailash'),
   onFinish:()=>{
    state[lesson.completed]=true;
    delete state[lesson.progress];
@@ -734,7 +755,7 @@ function openAriesLesson(startAt, progressFrom = 0) {
     progressFrom,
     onTasks:()=>showHallTasks(renderAriesHall),
     onSuccess:companion.celebrate,
-    onProgress:step=>{state.ariesLessonStep=step;save();},
+    ...lessonProgress('aries'),
     onFinish:()=>{
       state.ariesRestored=true;
       delete state.ariesLessonStep;
@@ -843,7 +864,7 @@ function openTaurusLesson(startAt, progressFrom = 0) {
     startAt,progressFrom,
     onTasks:()=>showHallTasks(renderTaurusKitchen),
     onSuccess:companion.celebrate,
-    onProgress:step=>{state.taurusLessonStep=step;save();},
+    ...lessonProgress('taurus'),
     onFinish:()=>{
       state.taurusRestored=true;
       delete state.taurusLessonStep;
@@ -953,7 +974,7 @@ function openGeminiLesson(startAt, progressFrom = 0) {
     startAt,progressFrom,
     onTasks:()=>showHallTasks(renderGeminiHall),
     onSuccess:companion.celebrate,
-    onProgress:step=>{state.geminiLessonStep=step;save();},
+    ...lessonProgress('gemini'),
     onFinish:()=>{
       state.geminiRestored=true;
       delete state.geminiLessonStep;

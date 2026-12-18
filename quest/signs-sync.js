@@ -22,13 +22,21 @@ function createSignsSync(telegramId, onUpdate) {
     const result = { ...base };
     for (const [field, value] of Object.entries(other)) {
       if (value === true && /(?:Finished|Restored|Unlocked|Joined|LectureHeard)$/.test(field)) result[field] = true;
+      if (field.endsWith('Round') && value) {
+        const prior = result[field];
+        if (!prior || value.step > prior.step || (value.step === prior.step &&
+            (value.attempt > prior.attempt || (value.attempt === prior.attempt && value.done > prior.done)))) {
+          result[field] = value;
+        }
+      }
       if (field.endsWith('LessonStep') && Number.isInteger(value)) {
         result[field] = Math.max(result[field] || 0, value);
       }
     }
     for (const field of Object.keys(result)) {
-      if (!field.endsWith('LessonStep')) continue;
-      const lesson = field.slice(0, -10);
+      if (!field.endsWith('LessonStep') && !field.endsWith('Round')) continue;
+      const lesson = field.replace(/(LessonStep|Round)$/, '');
+      if (field.endsWith('Round') && result[field]?.step !== (result[lesson + 'LessonStep'] || 0)) delete result[field];
       const flag = lesson === 'kailash' ? 'bhriguFinished' : lesson === 'varuna' ? 'varunaFinished' : lesson + 'Restored';
       if (result[flag]) delete result[field];
     }
