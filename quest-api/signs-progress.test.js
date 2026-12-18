@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { merge, summarizeSigns } = require('./signs-progress');
+const { merge, summarizeSigns, saveSigns } = require('./signs-progress');
 
 test('legacy device upload, new device, stale write and replay', () => {
   const saved = merge({}, { stage: 'aries', indraJoined: true, ariesLessonStep: 2, task_progress: {} });
@@ -45,4 +45,28 @@ test('admin overview distinguishes empty records, lectures, steps and restoratio
   assert.equal(result.doneTasks, 21);
   assert.equal(result.doneLessons, 2);
   assert.equal(result.heard, 1);
+});
+
+test('first save creates a profile only for the authenticated player and keeps previous results', async () => {
+  let row;
+  const client = {
+    release() {},
+    async query(sql, args) {
+      if (sql.startsWith('INSERT')) {
+        assert.equal(args[0], '42');
+        assert.match(sql, /ON CONFLICT .* DO NOTHING/);
+        row ??= { signs_progress: {} };
+      }
+      if (sql.startsWith('SELECT')) return { rows: row ? [row] : [] };
+      if (sql.startsWith('UPDATE')) row.signs_progress = args[1];
+    },
+  };
+  const save = (progress, telegramId = '42') => saveSigns({ connect: async () => client },
+    { telegramId: '42', body: { telegramId, progress } }, { json: x => x, sendStatus: x => x });
+  assert.equal(await save({ stage: 'map' }, '77'), 403);
+  assert.deepEqual(await save({}), {});
+  assert.equal(row, undefined);
+  await save({ stage: 'kailash', kailashLessonStep: 6 });
+  await save({ stage: 'kailash', kailashLessonStep: 2 });
+  assert.equal((await save({})).kailashLessonStep, 6);
 });

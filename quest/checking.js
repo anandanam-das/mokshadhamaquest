@@ -138,7 +138,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!isLocalDevHost() && !isAdminTelegramId(updated.telegramId)) {
     try {
       const profile = await fetchQuestProfile();
-      if (!profile) {
+      // A progress sync can create a row before registration.
+      if (!profile || (!profile.first_name && !profile.email)) {
         window.location.href = 'profile-setup.html' + (requestedBlock ? '?block=' + encodeURIComponent(requestedBlock) : '');
         return;
       }

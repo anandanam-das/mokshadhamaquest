@@ -57,11 +57,19 @@ async function saveSigns(pool, req, res) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    // A signed-in player can reach the map before profile setup (e.g. an admin).
+    // Do not create records for a read-only sync with an empty cache.
+    const hasProgress = stages.has(progress.stage) || Object.keys(normalize(progress)).length > 0;
+    if (hasProgress) {
+      await client.query('INSERT INTO users (telegram_id) VALUES ($1) ON CONFLICT (telegram_id) DO NOTHING',
+        [req.telegramId]);
+    }
     const { rows } = await client.query(
       'SELECT signs_progress FROM users WHERE telegram_id = $1 FOR UPDATE', [req.telegramId]);
     if (!rows.length) {
       await client.query('ROLLBACK');
-      return res.sendStatus(404);
+      if (hasProgress) throw new Error('missing_signs_profile');
+      return res.json({});
     }
     const current = rows[0].signs_progress;
     const result = merge(current, progress, revision);
@@ -70,7 +78,7 @@ async function saveSigns(pool, req, res) {
         [req.telegramId, result]);
     }
     await client.query('COMMIT');
-    res.json(result);
+    return res.json(result);
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;
