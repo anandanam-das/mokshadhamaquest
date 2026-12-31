@@ -70,8 +70,8 @@ async function syncQuestProgress(taskProgress, stepProgress) {
   return response.json();
 }
 
-async function issueQuestCertificate() {
-  const response = await questApiFetch('/api/certificate', { method: 'POST' });
+async function issueQuestCertificate(block) {
+  const response = await questApiFetch('/api/certificate' + (block === 'signs' ? '?block=signs' : ''), { method: 'POST' });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) return { ok: false, error: data.error || 'unknown_error' };
   return { ok: true, ...data };
@@ -84,8 +84,8 @@ async function sendEmailVerification() {
   return { ok: true, ...data };
 }
 
-async function emailCertificate() {
-  const response = await questApiFetch('/api/certificate/email', { method: 'POST' });
+async function emailCertificate(block) {
+  const response = await questApiFetch('/api/certificate/email' + (block === 'signs' ? '?block=signs' : ''), { method: 'POST' });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) return { ok: false, error: data.error || 'unknown_error' };
   return { ok: true, ...data };

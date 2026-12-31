@@ -7,7 +7,7 @@ const stages = new Set([
   ...signs.slice(1).map(sign => 'indra-' + sign),
 ]);
 const milestones = [
-  'bhriguFinished', 'varunaFinished', 'indraJoined',
+  'bhriguFinished', 'varunaFinished', 'indraJoined', 'ganeshaIntroSeen',
   ...signs.slice(1).map(sign => sign + 'Unlocked'),
   ...signs.map(sign => sign + 'Restored'),
 ];
@@ -16,10 +16,12 @@ const lessons = [
   ...signs.map(sign => [sign, sign + 'Restored', 7]),
 ];
 
+const tracks = [...lessons, ['ganesha', 'ganeshaFinished', 12]];
+
 function normalize(value) {
   const data = {};
   for (const key of milestones) if (value[key] === true) data[key] = true;
-  for (const [name, done, limit] of lessons) {
+  for (const [name, done, limit] of tracks) {
     const lecture = name + 'LectureHeard';
     if (value[lecture] === true) data[lecture] = true;
     const key = name + 'LessonStep';
@@ -28,7 +30,7 @@ function normalize(value) {
     }
     const step = data[key] || 0;
     const round = value[name + 'Round'];
-    const total = name === 'varuna' ? [4, 3, 3, 2, 4][step] : name === 'kailash' ? (step === 1 ? 9 : 0) : 3;
+    const total = name === 'ganesha' ? 4 : name === 'varuna' ? [4, 3, 3, 2, 4][step] : name === 'kailash' ? (step === 1 ? 9 : 0) : 3;
     if (!data[done] && step < limit && round?.step === step && round.total === total &&
         Number.isInteger(round.done) && round.done >= 0 && round.done < total &&
         Number.isSafeInteger(round.attempt) && round.attempt >= 0) {
@@ -40,11 +42,31 @@ function normalize(value) {
 
 // Only a current client can move the resume point. Older devices can
 // still contribute newly completed work, never undo a later milestone.
+const exam = require('./durga-engine.js');
 function merge(current, incoming, revision) {
+  const base = mergeLessons(current, incoming, revision);
+  if (!exam.ready(base)) return base;
+  const old = current.durga;
+  let next = old;
+  if (incoming.durga?.version > (old?.version || 0)) {
+    const value = exam.normalize(incoming.durga);
+    if (value && (!old?.award || value.award) && (!old || (value.attempt >= old.attempt &&
+        old.complete.every(j => value.complete.includes(j) || (value.attempt > old.attempt && value.j === j))))) {
+      if (old?.award) value.award = old.award;
+      if (value.award && !value.award.certificateId) {
+        value.award = { ...value.award, certificateId: 'signs-' + require('node:crypto').randomUUID() };
+      }
+      next = value;
+    }
+  }
+  if (!next || base.durga === next) return base;
+  return { ...base, durga: next, revision: (current.revision || 0) + 1 };
+}
+function mergeLessons(current, incoming, revision) {
   const previous = normalize(current);
   const next = normalize(incoming);
   const merged = { ...previous, ...next };
-  for (const [name, done] of lessons) {
+  for (const [name, done] of tracks) {
     const key = name + 'LessonStep';
     if (merged[done]) delete merged[key];
     else if (previous[key]) merged[key] = Math.max(previous[key], next[key] || 0);
@@ -113,6 +135,7 @@ function summarizeSigns(value) {
   }));
   return {
     lessons: items,
+    ganesha: { done: progress.ganeshaLessonStep || 0, round: progress.ganeshaRound || null },
     heard: items.filter(item => item.heard).length,
     doneLessons: items.filter(item => item.complete).length,
     doneTasks: items.reduce((sum, item) => sum + item.done, 0),

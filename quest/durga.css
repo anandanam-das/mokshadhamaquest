@@ -1,0 +1,95 @@
+.ma-stage{position:fixed;inset:0;z-index:110;overflow:auto;overscroll-behavior:contain;color:#ffedbb;background:linear-gradient(#130d29aa,#140e2ad9),url(durga-hall.webp) center/cover #17122d;font:17px/1.5 Inter,Arial,sans-serif;text-align:left;isolation:isolate}
+.ma-stage.ganesha{background:radial-gradient(ellipse at 50% 36%,#693582,#1c1644 51%,#080923)}
+.ma-area{max-width:790px;padding:10px 12px calc(50px + env(safe-area-inset-bottom));margin:auto}
+.ma-bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;background:#201734f7;padding:12px 16px;border-radius:16px;border:1px solid #eaba7059;position:sticky;top:0;z-index:4;font-size:16px}
+.ma-stage small{display:block;font-size:15px;margin-top:5px}
+.ma-rail{display:flex;gap:5px;grid-column:1/-1}
+.ma-rail i{flex:1;height:6px;background:#574761;border-radius:5px}
+.ma-rail .now{background:#ff9460}
+.ma-stage i.lit,.ma-rooms i{background:#ffdb69;box-shadow:0 0 9px #ffb725}
+.ma-stage button,.ma-stage input,.ma-stage textarea,.ma-stage select{font:inherit;min-width:0;max-width:100%;border-radius:12px;padding:11px 14px;border:1px solid #baa787;color:#34223b;background:#fffef6;min-height:46px}
+.ma-stage button{font-weight:600;cursor:pointer;box-shadow:0 3px #a88a68;transition:transform .14s,background .16s;touch-action:manipulation}
+.ma-stage button:active{transform:translateY(3px);box-shadow:none}
+.ma-stage button[aria-pressed=true]{background:#493161;color:white;box-shadow:0 3px #251530;border-color:#c28432}
+.ma-stage button:disabled{opacity:.52;cursor:default}
+.ma-bar button{font-size:14px;background:#382b51;color:#ffedbb;box-shadow:none;padding:7px 12px;max-width:132px}
+.ma-card{background:#fff7e1;color:#2f2339;border:2px solid #b88b50;box-shadow:0 6px #100d26aa;border-radius:20px;padding:clamp(16px,4vw,30px);margin:18px auto;overflow-wrap:anywhere;animation:maEnter .38s ease-out}
+.ma-card h2,.ma-card h3{font:bold 21px/1.4 Inter,Arial,sans-serif;color:#51233b;margin:0 0 16px;white-space:pre-line}
+.ma-card p,.ma-card strong{white-space:pre-line;margin:10px 0}
+.ma-card>button{width:100%;margin:10px 0}
+.ma-stage .gold{background:linear-gradient(#ffdc73,#ffb047);box-shadow:0 4px #a55726;border-color:#cd7b34}
+.ma-field,.ma-card details{margin:14px 0;border-top:1px solid #d9c599;padding-top:12px;min-width:0}
+.ma-card summary{padding:8px 0;cursor:pointer;font-weight:bold}
+.ma-card .miss,.ma-card .note{border-left:4px solid #c45035;padding-left:12px}
+.ma-card .note{border-color:#678342}
+.ma-stage input,.ma-stage select,.ma-stage textarea{width:100%;margin-top:8px}
+.ma-stage textarea{min-height:140px}
+.ma-grid,.ma-cols,.ma-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(127px,46%),1fr));gap:11px 8px;margin:12px 0}
+.ma-list{grid-template-columns:100%}
+.ma-list button{text-align:left}
+.ma-grid button{padding:9px 5px}
+.ma-person{float:left;margin:0 16px 12px 0;background:url(durga-people.webp) left center/400% auto;width:min(31%,175px);aspect-ratio:1/2;border-radius:14px}
+.ma-chart{display:flex;flex-wrap:wrap;gap:6px;clear:both}
+.ma-chart span{background:#efe2c4;padding:5px 10px;border-radius:10px}
+.ma-art{width:min(75vw,43vh,410px);aspect-ratio:1;margin:36px auto;position:relative}
+.ma-art img{width:100%;height:100%;object-fit:contain;position:relative;filter:drop-shadow(0 0 18px #ffba446b)}
+.ma-art img.ma-shadow{position:absolute;right:-16%;bottom:0;filter:brightness(0);opacity:.25;width:30%;height:auto}
+.ma-art>i{position:absolute;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0}
+.ma-art>i.lit,.ma-art>i.now{opacity:.65;background:radial-gradient(#fffb9cab,transparent 70%);box-shadow:none;mix-blend-mode:screen}
+.ma-dialog{max-width:650px}
+.ma-dialog b{color:#913428}
+.ma-orbit{position:absolute;inset:-6%;border:1px solid #fadc99;border-radius:50%;animation:maSpin 80s linear infinite}
+.ma-orbit b,.ma-orbit i{position:absolute;left:50%;bottom:50%;width:1px;height:50%;transform-origin:50% 100%;transform:rotate(var(--a));font-size:24px;color:#ffc568}
+.ma-orbit i{background:#ffdb7799;height:100%;bottom:0;transform-origin:center}
+.ma-wheel{position:relative;max-width:430px;aspect-ratio:1;margin:14px auto;background:repeating-conic-gradient(from -15deg,#e9d4a9 0deg 1deg,#faf0d7 1deg 30deg);border:2px solid #be8844;border-radius:50%}
+.ma-wheel button{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,3.6vw,16px);padding:3px;min-height:40px;min-width:40px}
+.ma-wheel button:active{transform:translate(-50%,-46%)}
+.ma-badge{display:block;width:135px;margin:auto}
+.ma-teachers,.ma-rooms{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ma-teachers img{width:26%;height:110px;object-fit:contain;animation:maEnter 1.1s both}
+.ma-teachers img:nth-child(2){animation-delay:.4s}
+.ma-teachers img:last-child{animation-delay:.8s}
+.ma-rooms div{display:grid;grid-template-columns:repeat(4,1fr);width:90px;background:#372443;padding:8px;gap:4px;color:#ffe690;text-align:center;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%);padding-top:18px}
+.ma-rooms strong{grid-column:1/-1;font-size:13px}
+.ma-rooms i{height:10px;animation:maEnter 2s both}
+.ma-gate{position:fixed;inset:0;display:flex;pointer-events:none;z-index:5}
+.ma-gate:before,.ma-gate:after,.ma-door{content:'✦';flex:1;display:grid;place-items:center;color:gold;font-size:60px;border:5px double #da984d;background:repeating-linear-gradient(90deg,#341930,#631e32 60px,#381632 66px);animation:maGate 1.7s both}
+.ma-gate:after{--side:100%}
+.ma-door{animation:none;height:36vh;border-radius:180px 180px 0 0;margin:20px auto;max-width:370px}
+.ma-stage.final{animation:maEnter 1.4s}
+@keyframes maGate{from,20%{transform:none}to{transform:translateX(var(--side,-100%))}}
+@keyframes maSpin{to{transform:rotate(360deg)}}
+@keyframes maEnter{from{opacity:0;translate:0 9px}to{opacity:1;translate:none}}
+@media(max-width:500px){.ma-bar{font-size:14px;padding:9px}.ma-bar button{max-width:103px}.ma-card h2{font-size:18px}.ma-art{width:min(66vw,35vh)}.ma-bar small{font-size:13px}.ma-wheel{margin:22px 0}.ma-card{padding:14px}}
+@media(prefers-reduced-motion:reduce){.ma-stage *,.ma-gate:after,.ma-gate:before{animation-duration:.001s!important;animation-iteration-count:1!important}}
+
+.ma-stage .ma-bar small{color:#f3d9b2}
+.ma-rooms div{clip-path:none;border-radius:12px;padding-top:6px}
+.ma-rooms img{width:100%;height:67px;object-fit:contain;grid-column:1/-1}
+.ma-rooms strong{margin:0}
+.ma-earth{position:absolute;inset:28%;border-radius:50%;box-shadow:0 0 32px #7cfaff;background:radial-gradient(ellipse at 31% 45%,#4ac58c 0 14%,transparent 15%),radial-gradient(ellipse at 66% 22%,#91d985 0 13%,transparent 15%),radial-gradient(ellipse at 57% 88%,#65ac84 0 20%,transparent 21%),radial-gradient(circle at 25% 31%,#98f3ff,#2080bb 52%,#20154a);animation:maZoom 4s both}
+@keyframes maZoom{from{transform:scale(.2)}to{transform:scale(1.45)}}
+.ma-art.lit img{filter:drop-shadow(0 0 32px #ffcf51)}
+.ma-location{text-align:center;text-transform:uppercase;letter-spacing:2px;font-weight:bold}
+.ma-stage.welcome:has(.ma-gate) .ma-art{animation:maReveal 2.8s both}
+@keyframes maReveal{0%,33%{opacity:0;filter:brightness(3) blur(15px);transform:scale(.72)}to{opacity:1;filter:none;transform:none}}
+.ma-stage.welcome:has(.ma-gate) .ma-art:before,.ma-stage.welcome:has(.ma-gate) .ma-art:after{content:'';position:absolute;bottom:5%;left:-16%;width:15%;height:20%;border-radius:90% 0 60% 40%;background:radial-gradient(at bottom,#fff6b2,#ff9724 43%,#e54e13 67%,transparent 72%);border-bottom:14px ridge #a56f37;transform:rotate(-6deg);box-shadow:0 13px 24px #ff9b37}
+.ma-stage.welcome:has(.ma-gate) .ma-art:after{left:101%;transform:scaleX(-1)}
+
+.ma-wheel span{position:absolute;transform:translate(-50%,-50%);z-index:1;font-size:clamp(12px,3.4vw,16px);background:#fff3d9;border-radius:6px;padding:3px}
+.ma-wheel i{position:absolute;transform-origin:left center;height:2px;background:#a25539}
+.ma-stage.ganesha .ma-orbit i{animation:maEnter 2.2s both}
+.ma-stage.ganesha .ma-orbit b{transform:rotate(var(--a)) translateY(-15px)}
+
+.ma-stage .ma-bar small{color:#ffeac2!important;opacity:1}
+.ma-wheel button,.ma-wheel span{white-space:nowrap;width:max-content;max-width:none;padding:3px 4px;line-height:1.2}
+.ma-wheel{background:repeating-conic-gradient(#e9d4a9 0deg 1deg,#faf0d7 1deg 30deg)}
+@media(max-width:470px){.ma-wheel button,.ma-wheel span{font-size:clamp(11px,3.4vw,14px);padding:3px 2px}.ma-wheel{margin:20px 0}}
+.signs-map-heading .ganesha-portal + button{display:block;margin:6px auto 15px}
+.ma-stage .ma-dialog b,.ma-location{font-family:"Press Start 2P",monospace;font-size:13px;line-height:1.7}
+.ma-eyes{position:absolute;inset:0;display:flex;place-content:center;align-items:center;gap:38px;background:radial-gradient(#321728,transparent 70%);animation:maEyes 2.4s both}
+.ma-eyes:before,.ma-eyes:after{content:'';width:24px;height:12px;border-radius:1px 80%;background:#ffffa1;box-shadow:0 0 22px #ff9800}
+.ma-eyes:after{transform:scaleX(-1)}
+@keyframes maEyes{0%,22%,100%{opacity:0}43%,65%{opacity:1}}
+
+.ma-certificate{border-block:1px solid #c69961;margin:18px 0;padding:12px 0}.ma-certificate a,.ma-certificate button{display:inline-block;margin:6px 14px 6px 0;color:#492953}

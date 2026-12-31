@@ -10,8 +10,11 @@ const previewTaurus = local && new URLSearchParams(location.search).get('taurus'
 const previewGemini = local && new URLSearchParams(location.search).get('gemini') === '1';
 const signOrder=['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
 const requestedSign=new URLSearchParams(location.search).get('sign');
-const previewSign = local && signOrder.includes(requestedSign) ? requestedSign : null;
-let storageKey=world.storageKey + (previewSign ? ':'+previewSign+'-walkthrough' : previewGemini ? ':gemini-walkthrough' : previewTaurus ? ':taurus-walkthrough' : directLocation ? ':' + directLocation + '-walkthrough' : '');
+const ganeshaPreview=local && new URLSearchParams(location.search).get('ganesha');
+const examPreview=local && new URLSearchParams(location.search).get("durga")==="1";
+const previewFinale = examPreview || !!ganeshaPreview || local && new URLSearchParams(location.search).get('finale') === '1';
+const previewSign = previewFinale ? 'pisces' : local && signOrder.includes(requestedSign) ? requestedSign : null;
+let storageKey=world.storageKey + (examPreview ? ":durga-test" : ['2','3','4','5','6','7','8','9','10','11','12'].includes(ganeshaPreview) ? ':ganesha-test-'+ganeshaPreview : previewFinale ? ':finale' : previewSign ? ':'+previewSign+'-walkthrough' : previewGemini ? ':gemini-walkthrough' : previewTaurus ? ':taurus-walkthrough' : directLocation ? ':' + directLocation + '-walkthrough' : '');
 document.getElementById('resetPreview').hidden = !local;
 if (!local) {
   try {
@@ -54,6 +57,10 @@ for (const key of ['kailash', 'varuna', ...signOrder]) {
   if (saved[key + 'Round']) state[key + 'Round'] = saved[key + 'Round'];
   if (saved[key + 'LectureHeard'] === true) state[key + 'LectureHeard'] = true;
 }
+state.ganeshaLessonStep=saved.ganeshaLessonStep || 0;
+state.ganeshaRound=saved.ganeshaRound;
+state.durga=saved.durga;
+state.ganeshaIntroSeen=saved.ganeshaIntroSeen===true;
 state.kailashLessonStep = saved.kailashLessonStep;
 state.varunaLessonStep = saved.varunaLessonStep;
 state.ariesLessonStep = saved.ariesLessonStep;
@@ -150,7 +157,8 @@ function startStory(kind) {
     'indra-sagittarius':world.indraSagittarius,
     'indra-capricorn':world.indraCapricorn,
     'indra-aquarius':world.indraAquarius,
-    'indra-pisces':world.indraPisces
+    'indra-pisces':world.indraPisces,
+    'indra-ganesha':GaneshaScene.dialogue
   };
   dialogue={kind,index:0,lines:scenes[kind]};
   renderStory();
@@ -244,6 +252,7 @@ function mountCourseTasks(sign,renderRoom,card){
   if(state[sign+'Restored']){
     card.querySelectorAll('.btn').forEach(node=>node.remove());
     if(info.next)card.append(button('Продолжить с Индрой',()=>continueWithIndra('indra-'+info.next),'primary'));
+    else if(sign==='pisces')card.append(button('Поговорить с Индрой',openFinale,'primary'));
     else card.append(button('Вернуться в обитель',()=>{state.stage='map';save();renderMap();},'primary'));
   }
   const notice=el('p','course-load-status','Загружаем список заданий…');notice.setAttribute('role','status');card.append(notice);
@@ -278,12 +287,38 @@ async function openCourseLesson(sign,renderRoom,startAt=state[sign+'LessonStep']
           setTimeout(()=>{magic.remove();scene.classList.remove('is-restoring');},1650);
         }
         const next=courseRooms[sign].next;if(next)afterRestoration(sign,'indra-'+next);
+        else if(sign==='pisces'){
+          const ticket=++revealGeneration;
+          setTimeout(()=>{if(ticket===revealGeneration && state.stage==='pisces')openFinale();},1800);
+        }
       }
     });
   }catch{
     if(state.stage!==sign)return;
     const message=el('p','lesson-feedback','Не удалось открыть урок. Попробуй ещё раз.');message.setAttribute('role','status');root.prepend(message);
   }
+}
+
+function openFinale(){
+  if(!state.piscesRestored)return;
+  ++revealGeneration;
+  stopTyping();
+  root.replaceChildren();
+  window.scrollTo(0,0);
+  GaneshaScene.prepare();
+  dialog.setAttribute('aria-label','Индра и Шива');
+  startStory('indra-ganesha');
+}
+function enterExam(){
+ setView(true);
+ openDurga(root,{state,save,typeText,stopTyping,completeText:()=>{if(!finishTyping)return false;finishTyping();return true},
+ back:()=>{state.stage='map';save();renderMap()}});
+}
+function enterGanesha(preview,replay=false){
+  setView(true);
+  window.scrollTo(0,0);
+  GaneshaScene.enter(root,{typeText,stopTyping,preview,replay,state,save,progress:lessonProgress('ganesha'),completeText:()=>{if(!finishTyping)return false;finishTyping();return true;},
+    back:()=>{stopTyping();state.stage='map';save();renderMap();}});
 }
 
 function renderStory() {
@@ -301,7 +336,7 @@ function renderStory() {
   indra.classList.toggle('facing-shiva',speaker==='indra-dialogue');
   if(meeting)indra.src='assets/signs/characters/'+(addressingPlayer?'indra-idle':'indra-dialogue')+'.webp';
   const next=document.getElementById('storyNext');
-  const lastLabels={'shiva-indra':'Призвать Индру',indra:'К обители','indra-taurus':'К обители','indra-gemini':'К обители','indra-cancer':'К обители','indra-leo':'К обители','indra-virgo':'К обители','indra-libra':'К обители','indra-scorpio':'К обители','indra-sagittarius':'К обители','indra-capricorn':'К обители','indra-aquarius':'К обители','indra-pisces':'К обители'};
+  const lastLabels={'indra-ganesha':'К Ганеше','shiva-indra':'Призвать Индру',indra:'К обители','indra-taurus':'К обители','indra-gemini':'К обители','indra-cancer':'К обители','indra-leo':'К обители','indra-virgo':'К обители','indra-libra':'К обители','indra-scorpio':'К обители','indra-sagittarius':'К обители','indra-capricorn':'К обители','indra-aquarius':'К обители','indra-pisces':'К обители'};
   next.textContent='Показать весь текст';
   typeText(document.getElementById('storyText'),meeting?line.text:line,()=>{
     next.textContent=dialogue.index<dialogue.lines.length-1?'Далее':(lastLabels[dialogue.kind]||'Открыть обитель');
@@ -320,6 +355,11 @@ document.getElementById('storyNext').addEventListener('click',()=>{
   }
   dialog.close();
   dialogue=null;
+  if(kind==='indra-ganesha'){
+    dialog.setAttribute('aria-label','Начало пути');
+    enterGanesha(null,true);
+    return;
+  }
   if(kind==='indra')state.indraJoined=true;
   if(kind==='indra-taurus')state.taurusUnlocked=true;
   if(kind==='indra-gemini')state.geminiUnlocked=true;
@@ -411,7 +451,13 @@ async function renderMap(reveal=false){
   addMapLabel(revisit,markerLabel[id]);
   map.append(revisit);
  }
- if(!target)return;
+ if(!target){
+   const portal=button('✦  Пространство Ганеши',()=>{setView(true);GaneshaScene.prepare();enterGanesha();},'primary');
+   portal.classList.add('ganesha-portal');
+   heading.append(portal);
+   if(DurgaExam.ready(state))heading.append(button(state.durga?.award?'Итоги Ма Дурги':'Экзамен Ма Дурги',enterExam,'primary'));
+   return;
+ }
  const marker=button('',()=>{
   if(target==='coast' && pendingDepths){
    pendingDepths=false;
@@ -1340,5 +1386,11 @@ function renderLateHall(id) {
 const previewRoute=directLocation||previewSign||previewAries||previewTaurus||previewGemini||varunaStepParam!==null;
 let pendingDepths=state.stage==='shiva-depths';
 if(!previewRoute && state.stage!=='shiva')state.stage='map';
-if(directLocation)renderLocation(directLocation,{tasksOpen:true});else render();
+if(previewFinale){
+  state.piscesRestored=true;state.stage='pisces';
+  if(examPreview){state.ganeshaLessonStep=12;state.ganeshaIntroSeen=true;enterExam()}
+  else if(ganeshaPreview){GaneshaScene.prepare();enterGanesha(ganeshaPreview);}
+  else openFinale();
+}
+else if(directLocation)renderLocation(directLocation,{tasksOpen:true});else render();
 })();

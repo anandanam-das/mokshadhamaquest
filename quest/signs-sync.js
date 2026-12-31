@@ -21,7 +21,7 @@ function createSignsSync(telegramId, onUpdate) {
   function combine(base, other) {
     const result = { ...base };
     for (const [field, value] of Object.entries(other)) {
-      if (value === true && /(?:Finished|Restored|Unlocked|Joined|LectureHeard)$/.test(field)) result[field] = true;
+      if (value === true && /(?:Finished|Restored|Unlocked|Joined|IntroSeen|LectureHeard)$/.test(field)) result[field] = true;
       if (field.endsWith('Round') && value) {
         const prior = result[field];
         if (!prior || value.step > prior.step || (value.step === prior.step &&
@@ -40,6 +40,7 @@ function createSignsSync(telegramId, onUpdate) {
       const flag = lesson === 'kailash' ? 'bhriguFinished' : lesson === 'varuna' ? 'varunaFinished' : lesson + 'Restored';
       if (result[flag]) delete result[field];
     }
+    if(other.durga && (!result.durga || other.durga.version>result.durga.version || (other.durga.award&&!result.durga.award)))result.durga=other.durga;
     return result;
   }
 

@@ -26,9 +26,11 @@ function signsCell(signs) {
   const rows = signs.lessons.map(item =>
     `<div><span>${lessonNames[item.key]}${item.round?.done ? '<small>Задание ' + (item.done + 1) + ' · ' + item.round.done + ' из ' + item.round.total + '</small>' : ''}</span><span>${item.heard ? '✓' : '—'} · ${item.done}/${item.total}</span></div>`
   ).join('');
+  const g = signs.ganesha;
+  const extra = g ? '<div>Ганеша · ' + g.done + '/12' + (g.round?.done ? ' · Тест ' + g.round.done + '/3' : '') + '</div>' : '';
   return `<details>
     <summary>${signs.doneTasks || signs.heard ? 'Задания ' + signs.doneTasks + '/' + signs.totalTasks : 'Блок открыт'}</summary>
-    <div class="admin-lessons"><small>✓ — лекция отмечена · задания</small>${rows}</div>
+    <div class="admin-lessons"><small>✓ — лекция отмечена · задания</small>${rows}${extra}</div>
   </details>
   <small>Уроки ${signs.doneLessons}/${signs.lessons.length} · Лекции ${signs.heard}/${signs.lessons.length}</small>`;
 }

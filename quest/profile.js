@@ -77,7 +77,7 @@ function signsProgress(telegramId) {
   const teachers = lessons.slice(0, 2).filter(item => item.complete).length;
   const done = lessons.reduce((sum, item) => sum + item.count, 0);
   const total = lessons.reduce((sum, item) => sum + item.total, 0);
-  return { indraJoined: progress?.indraJoined === true, lessons, heard, restored, teachers, done, total, percent: Math.round(100 * done / total) };
+  return { durga: progress?.durga, ganesha: progress?.ganeshaLessonStep || 0, ganeshaRound: progress?.ganeshaRound, indraJoined: progress?.indraJoined === true, lessons, heard, restored, teachers, done, total, percent: Math.round(100 * done / total) };
 }
 
 function renderSignsProgress(signs) {
@@ -115,6 +115,24 @@ function renderSignsProgress(signs) {
     const item = document.createElement('li');
     item.className = 'cabinet-planet-item';
     item.textContent = title;
+    if (title === 'Экзамен Дурги' && signs.durga) {
+      const {complete,award,attempt}=signs.durga;
+      item.append(' · '+complete.length+'/10 · Попытка '+attempt);
+      if (award) {
+        const badge=new Image(76,76);
+        badge.src='durga-badge.svg';badge.alt='Лотос Ма Дурги';
+        const info=document.createElement('details');
+        const summary=document.createElement('summary');
+        summary.textContent=award.title+' · '+Number(award.total.toFixed(2))+'% · '+new Date(award.date).toLocaleDateString('ru');
+        info.append(summary,'Знающий природу знаков зодиака',document.createElement('br'),award.blessing);
+        award.scores.forEach((n,i)=>info.append(document.createElement('br'),'Испытание '+(i+1)+' · '+Number(n.toFixed(2))+'/'+[10,12,7,14,14,14,7,12,6,4][i]));
+        item.append(badge,info);
+      }
+    }
+    if (title === 'Уроки Ганеши' && signs.ganesha !== undefined) {
+      const done = signs.ganeshaRound?.done;
+      item.append(document.createTextNode(' · ' + signs.ganesha + '/12' + (done ? ' · Тест ' + done + '/3' : '')));
+    }
     list.append(item);
   }
 }
@@ -243,6 +261,10 @@ function renderProgress(state) {
 
 function renderCertificatePanel(courseComplete, profile) {
   const panel = document.getElementById('certificatePanel');
+  const signs = getUserState().activeBlock === 'signs';
+  const block = signs ? 'signs' : 'planets';
+  if (signs) courseComplete = !!profile?.signs_progress?.durga?.award?.certificateId;
+  panel.hidden = !courseComplete;
   if (!courseComplete) {
     panel.innerHTML = '';
     return;
@@ -251,7 +273,7 @@ function renderCertificatePanel(courseComplete, profile) {
   const emailReady = !!(profile && profile.email && profile.email_verified);
 
   panel.innerHTML = `
-    <h3>Сертификат</h3>
+    <h3>Сертификат ${signs ? "«Раси-таттва»" : "«Граха-таттва»"}</h3>
     <p class="cabinet-progress-text">Курс полностью пройден — можно получить сертификат с QR-кодом для проверки подлинности.</p>
     <div class="cabinet-certificate-actions">
       <button type="button" class="btn btn-primary" id="issueCertificateBtn">Получить сертификат</button>
@@ -262,10 +284,10 @@ function renderCertificatePanel(courseComplete, profile) {
   document.getElementById('issueCertificateBtn').addEventListener('click', async (event) => {
     event.target.disabled = true;
     event.target.textContent = 'Готовим…';
-    const result = await issueQuestCertificate();
+    const result = await issueQuestCertificate(block).catch(() => ({ ok: false }));
     if (!result.ok) {
       event.target.disabled = false;
-      event.target.textContent = 'Получить сертификат';
+      event.target.textContent = 'Не удалось получить. Повторить';
       return;
     }
     const links = document.getElementById('certificateLinks');
@@ -276,12 +298,13 @@ function renderCertificatePanel(courseComplete, profile) {
       ${emailReady ? '<button type="button" class="btn btn-secondary" id="emailCertificateBtn">Отправить на почту</button>' : ''}
     `;
     event.target.hidden = true;
+    if (!emailReady) links.insertAdjacentHTML('beforeend','<a href="#emailPanel">Подтвердить почту для отправки</a>');
 
     if (emailReady) {
       document.getElementById('emailCertificateBtn').addEventListener('click', async (sendEvent) => {
         sendEvent.target.disabled = true;
         sendEvent.target.textContent = 'Отправляем…';
-        const sendResult = await emailCertificate();
+        const sendResult = await emailCertificate(block).catch(() => ({ ok: false }));
         sendEvent.target.textContent = sendResult.ok ? 'Отправлено ✓' : 'Не удалось отправить';
         if (!sendResult.ok) sendEvent.target.disabled = false;
       });
@@ -465,7 +488,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById(currentBlock === 'signs' ? 'signsCourseLink' : 'planetsCourseLink')
     .setAttribute('aria-current', 'true');
 
-  document.getElementById('certificatePanel').hidden = currentBlock === 'signs';
+
   const greeting = document.getElementById('cabinetGreeting');
   const { courseComplete, percent } = renderProgress(state);
   renderTattvaPath(percent, courseComplete);
@@ -490,6 +513,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const result = renderProgress(serverState);
         renderTattvaPath(result.percent, result.courseComplete);
         renderCertificatePanel(result.courseComplete, profile);
+        if(location.hash === '#certificatePanel')document.getElementById('certificatePanel').scrollIntoView();
       } else {
         renderCertificatePanel(courseComplete, profile);
       }

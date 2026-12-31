@@ -26,15 +26,15 @@ async function sendVerificationEmail(to, verifyUrl) {
   });
 }
 
-async function sendCertificateEmail(to, pdfBytes, fileName) {
-  await resend.emails.send({
+async function sendCertificateEmail(to, pdfBytes, fileName, block) {
+  const { error } = await resend.emails.send({
     from: FROM,
     to,
-    subject: 'Твой сертификат — MOKSHA Quest',
+    subject: block === 'signs' ? 'Сертификат «Раси-таттва» — MOKSHA Quest' : 'Твой сертификат — MOKSHA Quest',
     html: `
       <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
         <h2 style="color:#1a1a2e;">MOKSHA QUEST</h2>
-        <p>Поздравляем с завершением курса «Обитель богов»! Сертификат — во вложении.</p>
+        <p>Поздравляем с завершением ${block === 'signs' ? 'второго блока «Раси-таттва»' : 'курса «Обитель богов»'}! Сертификат — во вложении.</p>
       </div>
     `,
     attachments: [
@@ -44,6 +44,7 @@ async function sendCertificateEmail(to, pdfBytes, fileName) {
       },
     ],
   });
+  if (error) throw new Error('certificate_delivery_failed');
 }
 
 module.exports = { sendVerificationEmail, sendCertificateEmail };

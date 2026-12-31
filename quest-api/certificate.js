@@ -23,13 +23,13 @@ function wrapText(text, font, size, maxWidth) {
   return lines;
 }
 
-async function generateCertificatePdf({ id, firstName, lastName, completedAt, issuedAt }) {
+async function generateCertificatePdf({ id, block, firstName, lastName, completedAt, issuedAt }) {
   // issuedAt is a stable fallback for certificates created before completion tracking.
   const completionDate = new Date(completedAt || issuedAt);
   if (!Number.isFinite(completionDate.getTime())) throw new Error('certificate_completion_date_required');
   const pdfDoc = await PDFDocument.create();
   pdfDoc.registerFontkit(fontkit);
-  pdfDoc.setTitle('MOKSHA EDUCATION — Граха-таттва');
+  pdfDoc.setTitle(block === 'signs' ? 'MOKSHA EDUCATION — Раси-таттва' : 'MOKSHA EDUCATION — Граха-таттва');
   pdfDoc.setAuthor('MOKSHA EDUCATION');
   const regular = await pdfDoc.embedFont(regularFontBytes, { subset: true });
   const italic = await pdfDoc.embedFont(italicFontBytes, { subset: true });
@@ -52,7 +52,9 @@ async function generateCertificatePdf({ id, firstName, lastName, completedAt, is
   const nameLines = wrapText(fullName, italic, nameSize, 400);
   nameLines.forEach((line, i) => centered(line, nameLines.length > 1 ? 323 - i * 33 : 300, nameSize, italic, 400));
   page.drawLine({ start: { x: 92, y: 271 }, end: { x: 476, y: 271 }, thickness: 0.65, color: rgb(0.69, 0.52, 0.27) });
-  const body = 'успешно завершил первый блок обучения «Граха-таттва — природа планет», прослушал 11 лекций и сдал все экзамены на образовательной платформе MOKSHA EDUCATION. Присвоен статус «Граха-таттва-гья» — познавший природу планет.';
+  const body = block === 'signs'
+    ? 'завершил(а) второй блок «Раси-таттва — знаки зодиака» на платформе MOKSHA EDUCATION и сдал(а) финальный экзамен Ма Дурги. Присвоено звание «Раси-таттва-джня» — знающий природу знаков зодиака.'
+    : 'успешно завершил первый блок обучения «Граха-таттва — природа планет», прослушал 11 лекций и сдал все экзамены на образовательной платформе MOKSHA EDUCATION. Присвоен статус «Граха-таттва-гья» — познавший природу планет.';
   const bodyLines = wrapText(body, regular, 16.5, 438);
   bodyLines.forEach((line, i) => centered(line, 233 - i * 22.5, 16.5, regular, 438));
 

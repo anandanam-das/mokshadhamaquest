@@ -1,3 +1,4 @@
+const { certificate: signsCertificate, publicCertificate } = require('./signs-certificate');
 require('dotenv').config();
 const crypto = require('crypto');
 const { saveSigns, summarizeSigns } = require('./signs-progress');
@@ -185,27 +186,25 @@ app.post(
   '/api/certificate/email',
   requireAuth,
   ah(async (req, res) => {
-    const { rows: userRows } = await pool.query('SELECT email, email_verified FROM users WHERE telegram_id = $1', [
+    const { rows: userRows } = await pool.query('SELECT first_name, last_name, signs_progress, email, email_verified FROM users WHERE telegram_id = $1', [
       req.telegramId,
     ]);
     if (!userRows.length || !userRows[0].email) return res.status(400).json({ error: 'no_email' });
     if (!userRows[0].email_verified) return res.status(409).json({ error: 'email_not_verified' });
 
-    const { rows: certRows } = await pool.query(
+    const cert = req.query.block === 'signs' ? signsCertificate(userRows[0]) : (await pool.query(
       'SELECT c.id, c.issued_at, COALESCE(u.course_completed_at, c.issued_at) AS completed_at, u.first_name, u.last_name FROM certificates c JOIN users u ON u.telegram_id = c.telegram_id WHERE c.telegram_id = $1 ORDER BY c.issued_at ASC LIMIT 1',
       [req.telegramId]
-    );
-    if (!certRows.length) return res.status(409).json({ error: 'no_certificate' });
-
-    const cert = certRows[0];
+    )).rows[0];
+    if (!cert) return res.status(409).json({ error: 'no_certificate' });
     const pdfBytes = await generateCertificatePdf({
-      id: cert.id,
+      id: cert.id, block: cert.block,
       firstName: cert.first_name,
       lastName: cert.last_name,
       issuedAt: cert.issued_at,
       completedAt: cert.completed_at,
     });
-    await sendCertificateEmail(userRows[0].email, pdfBytes, `moksha-quest-certificate-${cert.id}.pdf`);
+    await sendCertificateEmail(userRows[0].email, pdfBytes, `moksha-quest-certificate-${cert.id}.pdf`, cert.block);
     res.json({ ok: true });
   })
 );
@@ -234,6 +233,12 @@ app.post(
   '/api/certificate',
   requireAuth,
   ah(async (req, res) => {
+    if (req.query.block === 'signs') {
+      const { rows } = await pool.query('SELECT first_name, last_name, signs_progress FROM users WHERE telegram_id = $1', [req.telegramId]);
+      const cert = signsCertificate(rows[0]);
+      if (!cert) return res.status(409).json({ error: 'course_not_complete' });
+      return res.json(cert);
+    }
     const { rows: userRows } = await pool.query('SELECT task_progress, course_completed_at FROM users WHERE telegram_id = $1', [
       req.telegramId,
     ]);
@@ -262,14 +267,9 @@ app.post(
 app.get(
   '/api/certificate/:id',
   ah(async (req, res) => {
-    const { rows } = await pool.query(
-      `SELECT c.id, c.issued_at, COALESCE(u.course_completed_at, c.issued_at) AS completed_at, u.first_name, u.last_name
-       FROM certificates c JOIN users u ON u.telegram_id = c.telegram_id
-       WHERE c.id = $1`,
-      [req.params.id]
-    );
-    if (!rows.length) return res.status(404).json({ error: 'not_found' });
-    res.json(rows[0]);
+    const cert = await publicCertificate(pool, req.params.id);
+    if (!cert) return res.status(404).json({ error: 'not_found' });
+    res.json(cert);
   })
 );
 
@@ -278,17 +278,11 @@ app.get(
 app.get(
   '/api/certificate/:id/pdf',
   ah(async (req, res) => {
-    const { rows } = await pool.query(
-      `SELECT c.id, c.issued_at, COALESCE(u.course_completed_at, c.issued_at) AS completed_at, u.first_name, u.last_name
-       FROM certificates c JOIN users u ON u.telegram_id = c.telegram_id
-       WHERE c.id = $1`,
-      [req.params.id]
-    );
-    if (!rows.length) return res.status(404).json({ error: 'not_found' });
+    const cert = await publicCertificate(pool, req.params.id);
+    if (!cert) return res.status(404).json({ error: 'not_found' });
 
-    const cert = rows[0];
     const pdfBytes = await generateCertificatePdf({
-      id: cert.id,
+      id: cert.id, block: cert.block,
       firstName: cert.first_name,
       lastName: cert.last_name,
       issuedAt: cert.issued_at,
@@ -414,6 +408,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'internal_error' });
 });
 
-app.listen(PORT, () => {
+module.exports = app;
+if (require.main === module) app.listen(PORT, () => {
   console.log(`quest-api listening on :${PORT}`);
 });
