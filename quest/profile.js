@@ -118,16 +118,7 @@ function renderSignsProgress(signs) {
     if (title === 'Экзамен Дурги' && signs.durga) {
       const {complete,award,attempt}=signs.durga;
       item.append(' · '+complete.length+'/10 · Попытка '+attempt);
-      if (award) {
-        const badge=new Image(76,76);
-        badge.src='durga-badge.svg';badge.alt='Лотос Ма Дурги';
-        const info=document.createElement('details');
-        const summary=document.createElement('summary');
-        summary.textContent=award.title+' · '+Number(award.total.toFixed(2))+'% · '+new Date(award.date).toLocaleDateString('ru');
-        info.append(summary,'Знающий природу знаков зодиака',document.createElement('br'),award.blessing);
-        award.scores.forEach((n,i)=>info.append(document.createElement('br'),'Испытание '+(i+1)+' · '+Number(n.toFixed(2))+'/'+[10,12,7,14,14,14,7,12,6,4][i]));
-        item.append(badge,info);
-      }
+      if (award) item.classList.add('is-done');
     }
     if (title === 'Уроки Ганеши' && signs.ganesha !== undefined) {
       const done = signs.ganeshaRound?.done;
@@ -137,7 +128,36 @@ function renderSignsProgress(signs) {
   }
 }
 
+function renderZodiacGift(award) {
+  const gift = document.getElementById('zodiacGift');
+  gift.hidden = !award;
+  if (!award) { gift.replaceChildren(); return; }
+  if (gift.dataset.date === award.date && gift.childElementCount) return;
+  gift.dataset.date = award.date;
+  gift.className = 'ma-prize';
+  gift.innerHTML = `
+    <details>
+      <summary>
+        <img class="ma-badge" alt="Золотой зодиак" src="durga-badge.svg?v=2">
+        <strong>Раси-таттва-гья</strong>
+        <span>Знающий природу знаков зодиака</span>
+        <small>Подарок Шакти и Шивы · <b></b></small>
+      </summary>
+      <div class="ma-gift-info"><p></p><div></div></div>
+    </details>`;
+  gift.querySelector('b').textContent = new Date(award.date).toLocaleDateString('ru-RU');
+  const info = gift.querySelector('.ma-gift-info');
+  info.querySelector('p').textContent = award.blessing;
+  info.querySelector('div').textContent = 'Экзамен · '+Number(award.total.toFixed(2))+'% · Попытка '+award.attempt;
+  award.scores.forEach((n,i)=>{
+    const line=document.createElement('div');
+    line.textContent=['Раковина','Лотос','Чакра','Меч','Лук','Булава','Копьё','Трезубец','Петля','Благословение'][i]+' · '+Number(n.toFixed(2))+'/'+[10,12,7,14,14,14,7,12,6,4][i];
+    info.append(line);
+  });
+}
+
 function renderTattvaPath(percent, courseComplete) {
+  renderZodiacGift(signsProgress(getUserState().telegramId).durga?.award);
   const state = getUserState();
   const container = document.getElementById('tattvaPath');
   container.innerHTML = TATTVA_BLOCKS.map((block) => {

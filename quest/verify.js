@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     result.innerHTML = `
       <p class="task-content-done" style="font-size: 1.1rem;">✓ Сертификат подлинный</p>
-      <p class="login-gate-hint"><strong>${fullName}</strong> успешно завершил(а) ${cert.block==='signs'?'второй блок «Раси-таттва — знаки зодиака» на платформе MOKSHA EDUCATION и получил(а) звание «Раси-таттва-джня»':'первый блок «Граха-таттва — природа планет» на платформе MOKSHA EDUCATION и получил(а) статус «Граха-таттва-гья»'}.</p>
+      <p class="login-gate-hint"><strong>${fullName}</strong> успешно завершил(а) ${cert.block==='signs'?'второй блок «Раси-таттва — знаки зодиака» на платформе MOKSHA EDUCATION и получил(а) звание «Раси-таттва-гья»':'первый блок «Граха-таттва — природа планет» на платформе MOKSHA EDUCATION и получил(а) статус «Граха-таттва-гья»'}.</p>
       <p class="login-gate-hint">Дата завершения: ${dateStr}</p>
     `;
   } catch (error) {

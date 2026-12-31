@@ -11,7 +11,7 @@ const previewGemini = local && new URLSearchParams(location.search).get('gemini'
 const signOrder=['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
 const requestedSign=new URLSearchParams(location.search).get('sign');
 const ganeshaPreview=local && new URLSearchParams(location.search).get('ganesha');
-const examPreview=local && new URLSearchParams(location.search).get("durga")==="1";
+const examPreview=local && ['1','gift'].includes(new URLSearchParams(location.search).get('durga'));
 const previewFinale = examPreview || !!ganeshaPreview || local && new URLSearchParams(location.search).get('finale') === '1';
 const previewSign = previewFinale ? 'pisces' : local && signOrder.includes(requestedSign) ? requestedSign : null;
 let storageKey=world.storageKey + (examPreview ? ":durga-test" : ['2','3','4','5','6','7','8','9','10','11','12'].includes(ganeshaPreview) ? ':ganesha-test-'+ganeshaPreview : previewFinale ? ':finale' : previewSign ? ':'+previewSign+'-walkthrough' : previewGemini ? ':gemini-walkthrough' : previewTaurus ? ':taurus-walkthrough' : directLocation ? ':' + directLocation + '-walkthrough' : '');
@@ -455,7 +455,13 @@ async function renderMap(reveal=false){
    const portal=button('✦  Пространство Ганеши',()=>{setView(true);GaneshaScene.prepare();enterGanesha();},'primary');
    portal.classList.add('ganesha-portal');
    heading.append(portal);
-   if(DurgaExam.ready(state))heading.append(button(state.durga?.award?'Итоги Ма Дурги':'Экзамен Ма Дурги',enterExam,'primary'));
+   if(DurgaExam.ready(state)){
+     const exam=state.durga;
+     const label=!exam?'Экзамен Ма Дурги':exam.phase==='results'?'Итоги Ма Дурги':
+       exam.phase==='play'||exam.phase==='intro'?'Продолжить · '+DurgaData.trials[exam.j].attr+' · Задание '+(exam.i+1):
+       exam.phase==='review'?'Разбор · '+DurgaData.trials[exam.j].attr:'Продолжить у Ма Дурги';
+     heading.append(button(label,enterExam,'primary'));
+   }
    return;
  }
  const marker=button('',()=>{

@@ -5,26 +5,27 @@ const E=DurgaExam,D=DurgaData,T=D.trials;
 if(!E.ready(state))return;
 stopTyping();
 const d=state.durga||{version:0,attempt:1,phase:'ganesha',page:0,j:0,i:0,answers:{},complete:[],drafts:{},runs:{}};
+const previewGift=['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('durga')==='gift';
 const keep=()=>{d.version++;state.durga=d;save()};
 const add=(p,tag,text='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;p.append(el);return el};
 const btn=(p,s,fn,cls='')=>{const b=add(p,'button',s,cls);b.type='button';b.onclick=fn;return b};
 const img=(p,src,alt,cls='')=>{const x=add(p,'img','',cls);x.src=src;x.alt=alt;return x};
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[b[k],b[i]]=[b[i],b[k]]}return b};
 const fmt=x=>+x.toFixed(2);
-const exit=()=>{stopTyping();keep();back()};
+const exit=()=>{stopTyping();if(previewGift){location.assign('signs-preview.html?durga=1');return}keep();back()};
 const go=(phase,page=0)=>{d.phase=phase;d.page=page;keep();draw()};
 const symbols=Array.from('♈♉♊♋♌♍♎♏♐♑♒♓');
 let area, panel;
 function frame(){
  stopTyping();root.replaceChildren();
- const stage=add(root,'section','','ma-stage '+d.phase);
+ const stage=add(root,'section','','ma-stage '+(previewGift?'victory':d.phase));
  area=add(stage,'div','','ma-area');
  const bar=add(area,'header','','ma-bar');
  const t=T[d.j], n=d.complete.reduce((n,j)=>n+T[j].tasks.length,0)+(d.phase==='play'?d.i:0);
  const label=add(bar,'div');
- add(label,'strong',['play','intro','review'].includes(d.phase)?t.attr+' · '+t.name:'Десять рук Великой Матери');
- add(label,'small',(d.phase==='play'?'Задание '+(d.i+1)+'/'+t.tasks.length+'  ·  ':'')+n+'/100  ·  Испытания '+d.complete.length+'/10');
- btn(bar,'Сохранить и выйти',exit);
+ add(label,'strong',previewGift?'Шакти и Шива':['play','intro','review'].includes(d.phase)?t.attr+' · '+t.name:'Десять рук Великой Матери');
+ add(label,'small',previewGift?'Просмотр награды':(d.phase==='play'?'Задание '+(d.i+1)+'/'+t.tasks.length+'  ·  ':'')+n+'/100  ·  Испытания '+d.complete.length+'/10');
+ btn(bar,previewGift?'К экзамену':'Сохранить и выйти',exit);
  const rail=add(bar,'div','','ma-rail');
  T.forEach((t,j)=>{const x=add(rail,'i','',d.complete.includes(j)?'lit':j===d.j?'now':'');x.title=t.attr});
  window.scrollTo({top:0,behavior:'instant'});
@@ -63,7 +64,16 @@ function story(pages,end,next){
  if(last)next();else go(d.phase,d.page+1);
  },'gold');
  typeText(line,pages[d.page],()=>b.textContent=last?end:'Далее');
- if(d.phase==='intro'&&!d.j)add(card,'small','100 заданий · 90–150 минут без таймера. Можно прерваться. Для зачёта нужно 80 баллов и минимум 60% в каждом испытании. Разбор откроется в конце каждого испытания.');
+ if(d.phase==='intro'){
+   const tip=add(card,'div','','ma-tip');
+   add(tip,'strong','Испытание '+(d.j+1)+' из 10 · '+T[d.j].tasks.length+(T[d.j].tasks.length===4?' задания':' заданий'));
+   add(tip,'p','Проходи в своём темпе. '+(T[d.j].tasks.length>5?'После каждых пяти заданий можно отдохнуть. ':'')+'Каждый ответ сохраняется. Выйти можно в любой момент.');
+   const parts=add(tip,'details');
+   add(parts,'summary','Все части экзамена и условия зачёта');
+   T.forEach((trial,j)=>add(parts,'div',(d.complete.includes(j)?'✓ ':'')+trial.name+' · '+trial.tasks.length));
+   add(parts,'small','Всего 100 заданий без ограничения времени. Для зачёта нужно 80 баллов и минимум 60% в каждом испытании. Разбор откроется после каждого испытания.');
+   card.insertBefore(tip,b);
+ }
 }
 function rooms(p){
  const hall=add(p,'div','','ma-rooms');
@@ -130,6 +140,51 @@ function explain(t,j){
  if(j===1)return nature[t.id-11]+'. Стихия связывает варну и цель · '+[2,5,6].map(k=>t.fields[k].c[0]).join(' → ');
  if(j>=3&&j<=6)return t.fields.filter(f=>f.type==='scene').map(f=>f.c[0]+' · '+(j===6?functionOf[D.grahas.indexOf(f.c[0])]:nature[D.signs.indexOf(f.c[0])])).join('\n');
  if(j===7)return 'Кету показывает привычный навык · '+t.fields[2].c[0]+'. Раху указывает, что развивать · '+t.fields[3].c[0]+'. Крайность этого стремления · '+t.fields[4].c[0]+'.';
+}
+function checkpoint(){
+ frame();
+ const t=T[d.j],left=t.tasks.length-d.i;
+ const p=add(area,'section','','ma-card ma-stop');
+ add(p,'b','✦  Часть '+d.i/5+' пройдена');
+ add(p,'h2',t.attr+' · '+d.i+' из '+t.tasks.length);
+ const meter=add(p,'progress');meter.max=t.tasks.length;meter.value=d.i;
+ add(p,'p','Ответы сохранены на этом устройстве. Если остановишься сейчас, продолжишь с задания '+(d.i+1)+'. Разбор откроется в конце испытания.');
+ btn(p,'Продолжить · '+Math.min(5,left)+' '+(left===1?'задание':left<5?'задания':'заданий'),draw,'gold');
+ btn(p,'Сделать перерыв и выйти',exit);
+}
+function celebration(){
+ const stage=add(area,'div','','ma-blessing');
+ img(stage,'durga.webp','Шакти в образе Ма Дурги');
+ img(stage,'assets/prologue/shiva.webp','Шива');
+ const p=add(area,'section','','ma-card ma-dialog');
+ const words=[
+ ['Шакти','Поздравляю тебя, дитя моё! Ты узнал мою силу в двенадцати знаках. Когда встретишь человека, чьи поступки тебе непонятны, вспомни, как по-разному одна и та же сила звучала в каждом зале.'],
+ ['Шива','А я поздравляю тебя с тем, что ты научился видеть за этими различиями единство. Сохрани эту ясность. Мы с Шакти дарим тебе зодиак и звание «Раси-таттва-гья».']
+ ];
+ let k=0;
+ const name=add(p,'b'),line=add(p,'p');
+ function speak(){
+   name.textContent=words[k][0];
+   stage.dataset.speaker=k;
+   b.textContent='Показать текст';
+   typeText(line,words[k][1],()=>b.textContent=k?'Открыть подарок':'Выслушать Шиву');
+ }
+ const b=btn(p,'',()=>{
+   if(completeText())return;
+   if(!k){k++;speak();return}
+   if(previewGift){
+     frame();
+     const p=add(area,'section','','ma-card');
+     reward(p);
+     btn(p,'Вернуться к экзамену',()=>location.assign('signs-preview.html?durga=1'),'gold');
+   }else go('results');
+   const prize=area.querySelector('.ma-prize');
+   if(prize){
+     prize.classList.add('unseal');
+     for(let n=0;n<24;n++)add(prize,'i','','ma-spark').style.setProperty('--angle',15*n+'deg');
+   }
+ },'gold');
+ speak();
 }
 function play(){
  const t=scenario(T[d.j].tasks[d.i],d.j,d.runs[d.j]), fields=t.fields, row=d.answers[t.id]??=[];
@@ -202,7 +257,7 @@ function play(){
  }
  const n=add(panel,'small');
  const submit=btn(panel,d.i+1===T[d.j].tasks.length?'Завершить испытание':'Принять ответ',()=>{
- if(d.i+1<T[d.j].tasks.length){d.i++;go('play');return}
+ if(d.i+1<T[d.j].tasks.length){d.i++;if(d.i%5===0){keep();checkpoint()}else go('play');return}
  d.complete.push(d.j);
  const r=E.result(d);
  if(r.pass)d.award={title:'RĀŚI-TATTVA-JÑA',date:new Date().toISOString(),scores:r.scores,total:r.total,attempt:d.attempt,blessing:D.victory[5]};
@@ -274,12 +329,19 @@ function certificatePanel(p){
    }
  });
 }
+function reward(p){
+ const prize=add(p,'div','','ma-prize');
+ img(prize,'durga-badge.svg?v=2','Золотой зодиак Ма Дурги','ma-badge');
+ add(prize,'strong','Раси-таттва-гья');
+ add(prize,'span','Знающий природу знаков зодиака');
+ add(prize,'small','✦ Награда в личном кабинете');
+}
 function results(){
  const r=E.result(d),p=add(area,'section','','ma-card');
  if(r.pass){
- img(p,'durga-badge.svg','Лотос Ма Дурги','ma-badge');
+ reward(p);
  add(p,'h2','Глава II завершена · Знаки зодиака');
- add(p,'strong','RĀŚI-TATTVA-JÑA · Знающий природу знаков зодиака');
+
  add(p,'p','Благословение Великой Матери получено.');
  certificatePanel(p);
  btn(p,'К вратам следующей главы',()=>go('next'),'gold');
@@ -318,17 +380,21 @@ function draw(){
  btn(p,d.complete.length===10?'Итоги экзамена':'К следующему испытанию',()=>{
  if(d.complete.length===10)return go('final');
  d.j=T.findIndex((_,j)=>!d.complete.includes(j));d.i=0;go('intro');
- },'gold');break}
+ },'gold');
+ if(d.complete.length<10)btn(p,'Отдохнуть и продолжить позже',()=>{
+   d.j=T.findIndex((_,j)=>!d.complete.includes(j));d.i=0;d.page=0;d.phase='intro';exit();
+ });
+ break}
  case 'final':{
  deity();const p=add(area,'section','','ma-card');
  const teachers=add(p,'div','','ma-teachers');
  ['bhrigu-seated','varuna-standing','ganesha'].forEach(x=>img(teachers,'assets/signs/characters/'+x+'.webp',x));
  rooms(p);btn(p,'Выслушать Ма Дургу',()=>go(E.result(d).pass?'victory':'results'),'gold');break}
- case 'victory':return story(D.victory,'Получить благословение',()=>go('results'));
+ case 'victory':return d.page===7?celebration():story(D.victory,'Получить благословение',()=>go('victory',7));
  case 'next':return story(D.next,'Вернуться в мир MOKSHA',()=>{d.phase='results';exit()});
  default:results();
  }
 }
 
-keep();draw();
+if(previewGift){frame();celebration()}else{keep();draw()}
 };

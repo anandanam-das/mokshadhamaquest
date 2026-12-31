@@ -53,7 +53,7 @@ async function generateCertificatePdf({ id, block, firstName, lastName, complete
   nameLines.forEach((line, i) => centered(line, nameLines.length > 1 ? 323 - i * 33 : 300, nameSize, italic, 400));
   page.drawLine({ start: { x: 92, y: 271 }, end: { x: 476, y: 271 }, thickness: 0.65, color: rgb(0.69, 0.52, 0.27) });
   const body = block === 'signs'
-    ? 'завершил(а) второй блок «Раси-таттва — знаки зодиака» на платформе MOKSHA EDUCATION и сдал(а) финальный экзамен Ма Дурги. Присвоено звание «Раси-таттва-джня» — знающий природу знаков зодиака.'
+    ? 'завершил(а) второй блок «Раси-таттва — знаки зодиака» на платформе MOKSHA EDUCATION и сдал(а) финальный экзамен Ма Дурги. Присвоено звание «Раси-таттва-гья» — знающий природу знаков зодиака.'
     : 'успешно завершил первый блок обучения «Граха-таттва — природа планет», прослушал 11 лекций и сдал все экзамены на образовательной платформе MOKSHA EDUCATION. Присвоен статус «Граха-таттва-гья» — познавший природу планет.';
   const bodyLines = wrapText(body, regular, 16.5, 438);
   bodyLines.forEach((line, i) => centered(line, 233 - i * 22.5, 16.5, regular, 438));

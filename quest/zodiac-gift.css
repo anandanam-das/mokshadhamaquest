@@ -1,0 +1,31 @@
+.ma-prize {
+  isolation:isolate;position:relative;overflow:hidden;text-align:center;
+  border:2px solid #fbc65f;border-radius:19px;padding:18px 12px;
+  background:radial-gradient(ellipse at 50% 35%,#723168,#311e51 59%,#19162e);
+  color:#fff3cd;box-shadow:inset 0 0 0 4px #30183d,inset 0 0 0 5px #af7240,0 4px #28153544;
+  margin:0 auto 18px;width:100%;box-sizing:border-box
+}
+.ma-prize[hidden]{display:none}
+.ma-prize::before,.ma-prize::after{content:"✦";position:absolute;left:10%;top:42px;color:#fff2a5;font-size:22px;text-shadow:25px 52px 0 #ef9673,-18px 96px 0 #fcdca0,48px -34px 0 #ead2ff;animation:giftStar 2.8s ease-in-out infinite alternate;z-index:-1}
+.ma-prize::after{left:auto;right:13%;transform:scaleX(-1);animation-delay:-2s}
+.ma-prize .ma-badge{display:block;position:relative;width:min(46%,155px);height:auto;margin:0 auto 13px;filter:drop-shadow(0 4px 0 #421143) drop-shadow(0 0 16px #ffb53166);animation:giftFloat 4s ease-in-out infinite}
+.ma-prize strong,.ma-prize span,.ma-prize small{display:block;color:inherit;line-height:1.5}
+.ma-prize strong{font:clamp(14px,3.5vw,19px)/1.6 "Press Start 2P",monospace;color:#ffda72;margin:8px auto;text-shadow:0 3px #811e39}
+.ma-prize small{color:#ebc7fc;font-size:14px;margin-top:7px}
+.ma-prize summary{cursor:pointer;list-style:none}
+.ma-prize summary::-webkit-details-marker{display:none}
+.ma-prize summary:after{content:'Благословение и результаты  ▾';display:inline-block;margin:13px auto 2px;padding:8px 14px;border:1px solid #ffe58470;border-radius:12px;color:#ffdf8f;font-size:15px}
+.ma-prize details[open] summary:after{content:'Свернуть  ▴'}
+.ma-prize details[open] .ma-badge,.ma-prize.unseal .ma-badge{animation:giftOpen 1s ease-out both}
+.ma-gift-info{line-height:1.6;max-width:430px;margin:auto}
+.ma-gift-info p{color:#ffefbc;white-space:pre-line;line-height:1.4}
+.ma-gift-info div{color:#ffefbc}
+.ma-spark{position:absolute;top:35%;left:50%;width:6px;height:6px;pointer-events:none;background:#ffe991;box-shadow:0 0 10px gold;animation:giftBurst 1.35s both}
+.ma-spark:nth-child(odd){animation-delay:.18s;background:#ffaba7}
+@keyframes giftBurst{from{transform:rotate(var(--angle)) translateY(-30px);opacity:0}35%{opacity:1}to{opacity:0;transform:rotate(var(--angle)) translateY(-192px)}}
+@keyframes giftOpen{from{transform:scale(.2) rotate(-100deg);opacity:0}65%{transform:scale(1.14) rotate(6deg)}to{transform:none;opacity:1}}
+@keyframes giftFloat{50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes giftStar{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ma-prize .ma-badge,.ma-prize.unseal .ma-badge,.ma-prize details[open] .ma-badge,.ma-prize:after,.ma-prize:before{animation:none}.ma-spark{display:none}}
+
+.ma-prize small,.ma-stage .ma-prize small{color:#f4d6ff!important;opacity:1}.ma-prize{grid-column:1/-1}

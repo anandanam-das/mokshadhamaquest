@@ -93,3 +93,14 @@
 @keyframes maEyes{0%,22%,100%{opacity:0}43%,65%{opacity:1}}
 
 .ma-certificate{border-block:1px solid #c69961;margin:18px 0;padding:12px 0}.ma-certificate a,.ma-certificate button{display:inline-block;margin:6px 14px 6px 0;color:#492953}
+
+.ma-tip{padding:15px 16px;margin:14px auto;background:#f4e6c6;border-radius:14px}
+.ma-tip details{margin:0;padding:0}
+.ma-tip summary{color:#653051}
+.ma-tip details div{padding:5px 0}
+.ma-stop{text-align:center;margin-top:12vh}
+.ma-stop b{display:block;color:#83402a;margin-bottom:12px}
+.ma-stop progress{width:100%;accent-color:#9d5425}
+.ma-blessing{display:flex;justify-content:center;align-items:end;margin:24px auto 0;background:radial-gradient(ellipse,#fbbb4f55,transparent 70%)}
+.ma-blessing img{width:48%;height:min(44vh,53vw);object-fit:contain;object-position:center bottom;transition:filter .4s,transform .4s;filter:brightness(.85)}
+.ma-blessing[data-speaker="0"] img:first-child,.ma-blessing[data-speaker="1"] img:last-child{filter:drop-shadow(0 0 15px #ffcb63);transform:translateY(-5px)}
